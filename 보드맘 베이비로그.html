@@ -1,0 +1,3433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta id="metaThemeColor" name="theme-color" content="#f2f4f6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>보드맘 베이비로그 · TDS Mobile</title>
+
+  <!-- Fonts: IBM Plex Sans + Pretendard Variable + Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Toss Product Sans"', '"IBM Plex Sans"', '"Pretendard Variable"', '"Noto Sans KR"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       1. TDS MOBILE OFFICIAL COLOR SCALES (50–900) & SURFACE TOKENS
+       ======================================================================== */
+    :root {
+      font-size: 16px; /* Base 1rem = 16px; fluidly scales with Android OS font settings */
+
+      /* Grey Scale */
+      --grey50: #f9fafb;
+      --grey100: #f2f4f6;
+      --grey200: #e5e8eb;
+      --grey300: #d1d6db;
+      --grey400: #b0b8c1;
+      --grey500: #8b95a1;
+      --grey600: #6b7684;
+      --grey700: #4e5968;
+      --grey800: #333d4b;
+      --grey900: #191f28;
+
+      /* Blue Scale */
+      --blue50: #e8f3ff;
+      --blue100: #c9e2ff;
+      --blue200: #90c2ff;
+      --blue300: #64a8ff;
+      --blue400: #4593fc;
+      --blue500: #3182f6;
+      --blue600: #2272eb;
+      --blue700: #1b64da;
+      --blue800: #1957c2;
+      --blue900: #194aa6;
+
+      /* Red Scale */
+      --red50: #ffeeee;
+      --red100: #ffd4d6;
+      --red200: #feafb4;
+      --red300: #fb8890;
+      --red400: #f66570;
+      --red500: #f04452;
+      --red600: #e42939;
+      --red700: #d22030;
+      --red800: #bc1b2a;
+      --red900: #a51926;
+
+      /* Orange & Yellow Scales */
+      --orange50: #fff3e0;
+      --orange100: #ffe0b0;
+      --orange400: #ffa927;
+      --orange500: #fe9800;
+      --orange700: #f57800;
+      --yellow50: #fff9e7;
+      --yellow500: #ffc342;
+      --yellow900: #dd7d02;
+
+      /* Green, Teal & Purple Scales */
+      --green50: #f0faf6;
+      --green500: #03b26c;
+      --green700: #029359;
+      --teal50: #edf8f8;
+      --teal500: #18a5a5;
+      --teal700: #0c8585;
+      --purple50: #f9f0fc;
+      --purple300: #c770e4;
+      --purple500: #a234c7;
+      --purple700: #8222a2;
+
+      /* Semantic Product Tokens */
+      --primary: #3182f6;
+      --primary-hover: #2272eb;
+      --canvas: #ffffff;
+      --foreground: #191f28;
+      --body: #4e5968;
+      --muted: #8b95a1;
+      --surface: #f2f4f6;
+      --elevated: #f9fafb;
+      --border: #e5e8eb;
+      --border-strong: #d1d6db;
+      --on-primary: #ffffff;
+      --weak-background: #e8f3ff;
+      --weak-foreground: #1b64da;
+      --danger: #e42939;
+
+      --outer-backdrop: #e6e9ee;
+      --dim-overlay: rgba(0, 12, 30, 0.46);
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Midnight Dark Mode Palette (3 AM Feeding Low-Glare Mode) */
+    [data-theme="dark"] {
+      --outer-backdrop: #08080a;
+      --surface: #101013;
+      --canvas: #17171c;
+      --elevated: #202027;
+      --foreground: #f2f4f6;
+      --body: #b0b8c1;
+      --muted: #6b7684;
+      --border: #2c2c35;
+      --border-strong: #3e3e4a;
+      --primary: #3182f6;
+      --primary-hover: #2272eb;
+
+      --weak-background: rgba(49, 130, 246, 0.18);
+      --weak-foreground: #64a8ff;
+
+      --blue50: rgba(49, 130, 246, 0.18);
+      --blue100: rgba(49, 130, 246, 0.32);
+      --blue700: #64a8ff;
+
+      --red50: rgba(240, 68, 82, 0.18);
+      --red600: #fb8890;
+      --danger: #fb8890;
+
+      --orange50: rgba(254, 152, 0, 0.18);
+      --orange700: #ffbd51;
+
+      --yellow50: rgba(255, 195, 66, 0.18);
+      --yellow900: #ffdd78;
+
+      --green50: rgba(3, 178, 108, 0.18);
+      --green700: #3fd599;
+
+      --teal50: rgba(24, 165, 165, 0.18);
+      --teal700: #58c7c7;
+
+      --purple50: rgba(162, 52, 199, 0.22);
+      --purple700: #da9bef;
+
+      --dim-overlay: rgba(0, 0, 0, 0.74);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Toss Product Sans', 'IBM Plex Sans', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+      background-color: var(--outer-backdrop);
+      color: var(--foreground);
+      letter-spacing: -0.02em;
+      overscroll-behavior-y: contain;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile-First Centered Toss App Shell */
+    .toss-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ========================================================================
+       2. TDS FLUID REM TYPOGRAPHY SCALE (t1–t7, st10–st13)
+       ======================================================================== */
+    .t1   { font-size: 1.875rem; line-height: 2.5rem;     font-weight: 700; letter-spacing: -0.025em; } /* 30/40 */
+    .t2   { font-size: 1.625rem; line-height: 2.1875rem;  font-weight: 700; letter-spacing: -0.02em;  } /* 26/35 */
+    .t3   { font-size: 1.375rem; line-height: 1.9375rem;  font-weight: 700; letter-spacing: -0.02em;  } /* 22/31 */
+    .t4   { font-size: 1.25rem;  line-height: 1.8125rem;  font-weight: 700; letter-spacing: -0.02em;  } /* 20/29 */
+    .t5   { font-size: 1.0625rem;line-height: 1.59375rem; font-weight: 600; letter-spacing: -0.015em; } /* 17/25.5 */
+    .st10 { font-size: 1rem;     line-height: 1.5rem;     font-weight: 400; letter-spacing: -0.01em;  } /* 16/24 */
+    .t6   { font-size: 0.9375rem;line-height: 1.40625rem; font-weight: 600; letter-spacing: -0.01em;  } /* 15/22.5 */
+    .st11 { font-size: 0.875rem; line-height: 1.3125rem;  font-weight: 400; letter-spacing: -0.01em;  } /* 14/21 */
+    .t7   { font-size: 0.8125rem;line-height: 1.21875rem; font-weight: 500; letter-spacing: -0.01em;  } /* 13/19.5 */
+    .st12 { font-size: 0.75rem;  line-height: 1.125rem;   font-weight: 500; }                           /* 12/18 */
+    .st13 { font-size: 0.6875rem;line-height: 1.03125rem; font-weight: 600; }                           /* 11/16.5 */
+
+    /* ========================================================================
+       3. TDS FLAT SURFACE LAYERING & VERIFIED COMPONENT CONTRACTS
+       ======================================================================== */
+    .tds-card {
+      background-color: var(--canvas);
+      border-radius: 1.25rem; /* 20px flat layering — no generic drop shadow */
+      padding: 1.25rem 1.125rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .tds-sub-box {
+      background-color: var(--elevated);
+      border-radius: 1rem; /* 16px */
+    }
+
+    /* TDS Button (small 32px/8px, medium 38px/10px, large 48px/14px, xlarge 56px/16px) */
+    .tds-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: transform 0.2s var(--spring-ease), opacity 0.15s ease;
+    }
+    .tds-btn:active:not(:disabled) {
+      transform: scale(0.96); /* Verified TDS geometric press feedback; no hover tonal shift */
+    }
+    .tds-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 1px #8ac0ff, 0 0 0 3px #b8d9ff; /* Verified TDS focus ring */
+    }
+    .tds-btn:disabled {
+      background-color: var(--border) !important;
+      color: var(--muted) !important;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .tds-btn-xlarge { height: 3.5rem;   border-radius: 1rem;     padding: 0 1.25rem;  font-size: 1.0625rem; line-height: 1.59375rem; }
+    .tds-btn-large  { height: 3rem;     border-radius: 0.875rem; padding: 0 1rem;     font-size: 0.9375rem; line-height: 1.40625rem; }
+    .tds-btn-medium { height: 2.375rem; border-radius: 0.625rem; padding: 0 0.875rem; font-size: 0.875rem;  line-height: 1.3125rem; }
+    .tds-btn-small  { height: 2rem;     border-radius: 0.5rem;   padding: 0 0.75rem;  font-size: 0.8125rem; line-height: 1.21875rem; }
+
+    .tds-btn-primary   { background-color: var(--primary); color: var(--on-primary); }
+    .tds-btn-weak-blue { background-color: var(--weak-background); color: var(--weak-foreground); }
+    .tds-btn-weak-grey { background-color: var(--elevated); color: var(--body); }
+    .tds-btn-weak-red  { background-color: var(--red50); color: var(--danger); }
+    .tds-btn-danger    { background-color: var(--danger); color: #ffffff; }
+    .tds-btn-dark      { background-color: var(--foreground); color: var(--canvas); }
+
+    /* Loading Spinner preserving button geometry */
+    .tds-btn-spinner {
+      width: 1.125rem;
+      height: 1.125rem;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 9999px;
+      animation: tdsSpin 0.75s linear infinite;
+    }
+    @keyframes tdsSpin { to { transform: rotate(360deg); } }
+
+    /* TDS Badge (Descriptive status metadata, non-interactive) */
+    .tds-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.4375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .tds-badge-xs { height: 1.3125rem; padding: 0 0.375rem; font-size: 0.6875rem; }
+    .tds-badge-sm { height: 1.5625rem; padding: 0 0.5rem;   font-size: 0.75rem; }
+    .tds-badge-md { height: 1.75rem;   padding: 0 0.625rem; font-size: 0.8125rem; }
+
+    /* TDS SegmentedControl */
+    .tds-segmented {
+      position: relative;
+      display: flex;
+      background-color: var(--border);
+      border-radius: 0.875rem;
+      padding: 0.1875rem;
+      overflow-x: auto;
+    }
+    .tds-segmented-pill {
+      position: absolute;
+      top: 0.1875rem;
+      bottom: 0.1875rem;
+      left: 0.1875rem;
+      background-color: var(--canvas);
+      border-radius: 0.6875rem;
+      transition: transform 0.28s var(--spring-ease), width 0.28s var(--spring-ease);
+      pointer-events: none;
+    }
+    .tds-segmented-item {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 5.25rem;
+      height: 2.25rem;
+      border: none;
+      background: transparent;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      padding: 0 0.625rem;
+      transition: color 0.2s ease;
+    }
+    .tds-segmented-item.is-active {
+      color: var(--foreground);
+    }
+
+    /* TDS ListRow */
+    .tds-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8125rem 0.5rem;
+      margin: 0 -0.5rem;
+      border-radius: 1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s var(--spring-ease), background-color 0.15s ease;
+    }
+    .tds-list-row:active {
+      transform: scale(0.985);
+      background-color: var(--elevated);
+    }
+
+    /* TDS TextField (box variant) */
+    .tds-field {
+      width: 100%;
+      height: 3rem;
+      background-color: var(--elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 0.875rem;
+      padding: 0 0.875rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--foreground);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tds-field:focus {
+      outline: none;
+      background-color: var(--canvas);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px #8ac0ff, 0 0 0 3px #b8d9ff;
+    }
+
+    /* TDS FixedBottomCTA */
+    .tds-fixed-bottom-cta {
+      position: relative;
+      padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      background-color: var(--canvas);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tds-fixed-bottom-cta::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1.25rem;
+      height: 1.25rem;
+      background: linear-gradient(to top, var(--canvas), transparent);
+      pointer-events: none;
+    }
+
+    /* ========================================================================
+       4. TDS BOTTOM SHEET & CONFIRM DIALOG
+       ======================================================================== */
+    .tds-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--dim-overlay);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .tds-sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .tds-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      background-color: var(--canvas);
+      border-radius: 1.75rem 1.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(100%);
+      transition: transform 0.34s var(--spring-ease);
+      will-change: transform;
+    }
+    .tds-sheet-backdrop.is-open .tds-sheet {
+      transform: translateY(0);
+    }
+    .tds-sheet.is-dragging {
+      transition: none !important;
+    }
+    .tds-sheet-handle-zone {
+      padding: 0.75rem 0 0.375rem;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .tds-sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+    }
+
+    /* TDS ConfirmDialog */
+    .tds-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--dim-overlay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .tds-dialog-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .tds-dialog-box {
+      width: 100%;
+      max-width: 340px;
+      background-color: var(--canvas);
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.25rem 1.25rem;
+      transform: scale(0.92);
+      transition: transform 0.26s var(--spring-ease);
+    }
+    .tds-dialog-backdrop.is-open .tds-dialog-box {
+      transform: scale(1);
+    }
+
+    /* ========================================================================
+       5. TDS CAPSULE TOAST & SKELETON & REDUCED MOTION
+       ======================================================================== */
+    .tds-toast {
+      position: fixed;
+      bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      z-index: 80;
+      width: calc(100% - 2rem);
+      max-width: 448px;
+      background-color: rgba(25, 31, 40, 0.92);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 0.8125rem 1.125rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transform: translate(-50%, 1.5rem) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s var(--spring-ease), opacity 0.2s ease;
+    }
+    .tds-toast.is-visible {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes tdsShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .tds-skeleton {
+      background: linear-gradient(90deg, var(--elevated) 25%, var(--border) 50%, var(--elevated) 75%);
+      background-size: 200% 100%;
+      animation: tdsShimmer 1.3s infinite linear;
+      border-radius: 0.75rem;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .tab-pane-active {
+      animation: tabFadeIn 0.22s var(--spring-ease);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       CENTERED MOBILE TOSS APP SHELL
+       ====================================================================== -->
+  <div class="toss-shell">
+
+    <!-- TDS TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-30 px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2 backdrop-blur-md"
+      style="background-color: color-mix(in srgb, var(--surface) 92%, transparent);">
+      <button type="button" onclick="openSheet('settingsSheet')" class="flex items-center gap-2.5 text-left min-w-0 touch-manipulation">
+        <div id="headerBabyAsset" class="w-10 h-10 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="topBabyName" class="t5 truncate" style="color: var(--foreground);">보드맘 베이비로그</span>
+            <span id="topWeekBadge" class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">생후 3주차</span>
+          </div>
+          <p id="topSubLabel" class="st12 truncate" style="color: var(--body);">D+16일 · 완모·유축 화이트보드</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Midnight Dark Mode Toggle -->
+        <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode()" aria-label="새벽 수유 저조도 모드 전환"
+          class="tds-btn tds-btn-small !w-8 !px-0" style="background-color: var(--canvas); color: var(--body);">
+        </button>
+
+        <!-- Copy Pediatrician Summary -->
+        <button type="button" id="copySummaryBtn" onclick="copyPediatricSummary()"
+          class="tds-btn tds-btn-small tds-btn-weak-blue !px-2.5">
+        </button>
+
+        <!-- Settings Gear -->
+        <button type="button" id="settingsHeaderBtn" onclick="openSheet('settingsSheet')" aria-label="설정 열기"
+          class="tds-btn tds-btn-small !w-8 !px-0" style="background-color: var(--canvas); color: var(--body);">
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         TAB 1: 홈 (Home Dashboard, Dual Timer, Quick Actions, Timeline)
+         ==================================================================== -->
+    <main id="tab-home" class="flex-1 px-4 space-y-3 tab-pane-active">
+
+      <!-- TDS SegmentedControl for Date Switching -->
+      <section class="flex items-center gap-2">
+        <div class="tds-segmented flex-1 no-scrollbar">
+          <div id="dateSegmentedPill" class="tds-segmented-pill"></div>
+          <div id="dateSegmentedButtons" class="flex w-full relative z-10"></div>
+        </div>
+        <button type="button" id="datePickerHeaderBtn" onclick="openSheet('dateAddSheet')" aria-label="날짜 선택 및 추가"
+          class="tds-btn tds-btn-medium !w-[42px] !h-[42px] !px-0 !rounded-[14px] shrink-0"
+          style="background-color: var(--canvas); color: var(--body);">
+        </button>
+      </section>
+
+      <!-- Hero Feeding Interval & Side Recommendation Card -->
+      <section class="tds-card space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="t7" style="color: var(--body);">직전 수유 후 경과</span>
+              <span id="heroStatusBadge" class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">수유 적기</span>
+            </div>
+            <div id="heroElapsedText" class="t1 tabular-nums mt-0.5" style="color: var(--foreground);">
+              39분 지났어요
+            </div>
+          </div>
+
+          <div class="text-right shrink-0">
+            <span class="st12 block" style="color: var(--muted);">다음 추천 방향</span>
+            <span id="heroNextSideBadge" class="tds-badge tds-badge-sm mt-1" style="background-color: var(--red50); color: var(--danger);">
+              오른쪽 (오) 추천
+            </span>
+          </div>
+        </div>
+
+        <!-- TDS ProgressBar for Feeding Interval (Target 150m) -->
+        <div class="space-y-1.5">
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--elevated);">
+            <div id="hungerProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 30%; background-color: var(--primary);"></div>
+          </div>
+          <div class="flex justify-between st13 tabular-nums" style="color: var(--muted);">
+            <span>직전 수유 완료</span>
+            <span>권장 수유텀 2시간 30분</span>
+          </div>
+        </div>
+
+        <div class="tds-sub-box px-3.5 py-2.5 flex items-center gap-2">
+          <span id="heroGuideIcon" class="w-4 h-4 shrink-0" style="color: var(--primary);"></span>
+          <p id="heroGuideMessage" class="t7" style="color: var(--body);">
+            21:40 왼쪽(왼) 7분 수유 후 똥 기저귀를 갈았어요.
+          </p>
+        </div>
+
+        <!-- Dual Left / Right Exclusive Breastfeeding Stopwatch -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div id="leftTimerBox" class="tds-sub-box p-3.5 flex flex-col items-center border-2 border-transparent transition-colors">
+            <div class="flex items-center gap-1.5">
+              <span id="leftTimerAsset" class="w-5 h-5 shrink-0"></span>
+              <span class="t7 font-bold" style="color: var(--weak-foreground);">왼쪽 (왼)</span>
+              <span id="leftRecTag" class="hidden tds-badge tds-badge-xs" style="background-color: var(--primary); color: #ffffff;">추천</span>
+            </div>
+            <div id="leftClockDisplay" class="t2 tabular-nums my-1.5" style="color: var(--foreground);">00:00</div>
+            <button id="leftClockBtn" type="button" onclick="toggleBreastTimer('left')"
+              class="tds-btn tds-btn-medium tds-btn-primary w-full">
+              왼쪽 시작
+            </button>
+          </div>
+
+          <div id="rightTimerBox" class="tds-sub-box p-3.5 flex flex-col items-center border-2 border-transparent transition-colors">
+            <div class="flex items-center gap-1.5">
+              <span id="rightTimerAsset" class="w-5 h-5 shrink-0"></span>
+              <span class="t7 font-bold" style="color: var(--danger);">오른쪽 (오)</span>
+              <span id="rightRecTag" class="hidden tds-badge tds-badge-xs" style="background-color: var(--danger); color: #ffffff;">추천</span>
+            </div>
+            <div id="rightClockDisplay" class="t2 tabular-nums my-1.5" style="color: var(--foreground);">00:00</div>
+            <button id="rightClockBtn" type="button" onclick="toggleBreastTimer('right')"
+              class="tds-btn tds-btn-medium tds-btn-danger w-full">
+              오른쪽 시작
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="timerCommitBtn" type="button" onclick="saveBreastTimerRecord()" disabled
+            class="tds-btn tds-btn-xlarge tds-btn-dark flex-1">
+            기록 저장
+          </button>
+          <button id="timerClearBtn" type="button" onclick="clearBreastTimers()" disabled
+            class="tds-btn tds-btn-xlarge tds-btn-weak-grey !px-4">
+            초기화
+          </button>
+        </div>
+      </section>
+
+      <!-- One-Tap Quick Logger Grid (Toss Custom Vector Assets) -->
+      <section class="tds-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="t5" style="color: var(--foreground);">원터치 빠른 기록</h2>
+          <span class="st12" style="color: var(--muted);">터치 즉시 저장돼요</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5">
+          <button type="button" onclick="quickLogDiaper('pee')"
+            class="tds-btn !h-[4.375rem] !rounded-[1rem] flex-col !gap-1.5 !px-1"
+            style="background-color: var(--teal50); color: var(--teal700);">
+            <span id="quickPeeAsset" class="w-6 h-6"></span>
+            <span class="st12 font-bold">쉬</span>
+          </button>
+
+          <button type="button" onclick="quickLogDiaper('poop')"
+            class="tds-btn !h-[4.375rem] !rounded-[1rem] flex-col !gap-1.5 !px-1"
+            style="background-color: var(--orange50); color: var(--orange700);">
+            <span id="quickPoopAsset" class="w-6 h-6"></span>
+            <span class="st12 font-bold">똥</span>
+          </button>
+
+          <button type="button" onclick="quickLogDiaper('both')"
+            class="tds-btn !h-[4.375rem] !rounded-[1rem] flex-col !gap-1.5 !px-1"
+            style="background-color: var(--green50); color: var(--green700);">
+            <span id="quickBothAsset" class="w-6 h-6"></span>
+            <span class="st12 font-bold">쉬+똥</span>
+          </button>
+
+          <button type="button" onclick="openSheet('pumpSheet')"
+            class="tds-btn !h-[4.375rem] !rounded-[1rem] flex-col !gap-1.5 !px-1"
+            style="background-color: var(--purple50); color: var(--purple700);">
+            <span id="quickPumpAsset" class="w-6 h-6"></span>
+            <span class="st12 font-bold">유축</span>
+          </button>
+
+          <button type="button" onclick="openNewRecordSheet()"
+            class="tds-btn !h-[4.375rem] !rounded-[1rem] flex-col !gap-1.5 !px-1"
+            style="background-color: var(--weak-background); color: var(--weak-foreground);">
+            <span id="quickManualAsset" class="w-6 h-6"></span>
+            <span class="st12 font-bold">직접입력</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Daily Summary 4-Grid Cards -->
+      <section class="grid grid-cols-2 gap-2.5 tabular-nums">
+        <div class="tds-card !p-4 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="st12 font-semibold" style="color: var(--body);">총 모유수유</span>
+            <span id="cardFeedCountBadge" class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">12회</span>
+          </div>
+          <div>
+            <div id="cardFeedDuration" class="t3" style="color: var(--foreground);">115분 30초</div>
+            <p id="cardFeedSides" class="st13 mt-1" style="color: var(--muted);">왼 14분 · 오 30분</p>
+          </div>
+        </div>
+
+        <div onclick="openSheet('diaperOverrideSheet')" class="tds-card !p-4 flex flex-col justify-between space-y-2 cursor-pointer active:scale-[0.98] transition-transform">
+          <div class="flex items-center justify-between">
+            <span class="st12 font-semibold" style="color: var(--body);">기저귀 합계</span>
+            <span class="tds-badge tds-badge-xs" style="background-color: var(--teal50); color: var(--teal700);">보정</span>
+          </div>
+          <div>
+            <div id="cardDiaperTotal" class="t3" style="color: var(--foreground);">7개</div>
+            <p id="cardDiaperSplit" class="st13 mt-1" style="color: var(--muted);">똥 4회 · 쉬 3회</p>
+          </div>
+        </div>
+
+        <div onclick="openSheet('pumpSheet')" class="tds-card !p-4 flex flex-col justify-between space-y-2 cursor-pointer active:scale-[0.98] transition-transform">
+          <div class="flex items-center justify-between">
+            <span class="st12 font-semibold" style="color: var(--body);">유축량</span>
+            <span id="cardPumpCount" class="tds-badge tds-badge-xs" style="background-color: var(--purple50); color: var(--purple700);">1회</span>
+          </div>
+          <div>
+            <div id="cardPumpMl" class="t3" style="color: var(--purple700);">100ml</div>
+            <p class="st13 mt-1" style="color: var(--muted);">터치해서 유축 추가</p>
+          </div>
+        </div>
+
+        <div class="tds-card !p-4 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="st12 font-semibold" style="color: var(--body);">평균 수유텀</span>
+            <span class="tds-badge tds-badge-xs" style="background-color: var(--green50); color: var(--green700);">양호</span>
+          </div>
+          <div>
+            <div id="cardAvgGap" class="t3" style="color: var(--foreground);">1시간 48분</div>
+            <p id="cardUnspecInfo" class="st13 mt-1" style="color: var(--muted);">방향 미지정 7회</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Section (TDS ListRow / Whiteboard Shorthand View) -->
+      <section class="tds-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="timelineTitle" class="t5" style="color: var(--foreground);">12월 16일 타임라인</h2>
+            <p class="st12 mt-0.5" style="color: var(--muted);">항목을 터치해 시간·방향·배변을 수정하세요</p>
+          </div>
+
+          <div class="p-1 rounded-[11px] flex items-center gap-1 shrink-0" style="background-color: var(--elevated);">
+            <button type="button" id="viewBtnList" onclick="setTimelineDisplayMode('list')"
+              class="px-2.5 py-1.5 rounded-[8px] st12 font-semibold touch-manipulation">
+              깔끔한 리스트
+            </button>
+            <button type="button" id="viewBtnBoard" onclick="setTimelineDisplayMode('board')"
+              class="px-2.5 py-1.5 rounded-[8px] st12 font-semibold touch-manipulation">
+              화이트보드 표기식
+            </button>
+          </div>
+        </div>
+
+        <div id="diaperOverrideAlert" class="hidden tds-sub-box px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span id="diaperOverrideAlertText" class="st12 font-semibold" style="color: var(--teal700);">
+            화이트보드 총 기저귀 15개 기준이 적용되어 있어요
+          </span>
+          <button type="button" onclick="openSheet('diaperOverrideSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !h-[1.75rem]">
+            수정
+          </button>
+        </div>
+
+        <div id="timelineListContainer" class="divide-y" style="border-color: var(--border);"></div>
+        <div id="timelineBoardContainer" class="hidden tds-sub-box p-4 space-y-1.5 tabular-nums"></div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         TAB 2: 화이트보드 (Camera AI OCR, Bulk Text Parser, Free API Key)
+         ==================================================================== -->
+    <main id="tab-board" class="hidden flex-1 px-4 space-y-3 tab-pane-active">
+
+      <section class="tds-card space-y-4">
+        <div class="space-y-1.5">
+          <span class="tds-badge tds-badge-sm" style="background-color: var(--weak-background); color: var(--weak-foreground);">갤럭시 카메라 자동 최적화 · AI 판독</span>
+          <h1 class="t3" style="color: var(--foreground);">하루 끝 화이트보드 사진 한 장으로 자동 정리</h1>
+          <p class="t7" style="color: var(--body);">
+            좌·우 2단 보드와 <span class="font-semibold">7분(왼)+똥</span>, <span class="font-semibold">유축100</span>, <span class="font-semibold">→ 기저귀 15개</span> 메모를 자동으로 읽어 정리합니다.
+          </p>
+        </div>
+
+        <label class="block tds-sub-box p-6 border-2 border-dashed text-center cursor-pointer transition-transform active:scale-[0.98] touch-manipulation"
+          style="border-color: var(--primary);">
+          <div id="boardCameraAsset" class="w-14 h-14 mx-auto mb-2.5"></div>
+          <p class="t5" style="color: var(--foreground);">화이트보드 사진 찍기 / 갤러리 선택</p>
+          <p class="st12 mt-1" style="color: var(--muted);">고화소 갤럭시 사진도 자동 압축되어 빠르게 분석돼요</p>
+          <input type="file" id="boardPhotoInput" accept="image/*" multiple onchange="onBoardPhotosSelected(event)" class="hidden" />
+        </label>
+
+        <div id="boardPreviewGrid" class="hidden grid grid-cols-2 gap-2.5"></div>
+
+        <!-- TDS Skeleton Loader -->
+        <div id="boardScanningSkeleton" class="hidden space-y-2.5 p-4 tds-sub-box">
+          <div class="flex items-center gap-2">
+            <div class="tds-btn-spinner" style="color: var(--primary);"></div>
+            <span class="t7 font-bold" style="color: var(--weak-foreground);">AI가 화이트보드 손글씨를 읽고 있어요...</span>
+          </div>
+          <div class="tds-skeleton h-9 w-full"></div>
+          <div class="tds-skeleton h-9 w-5/6"></div>
+          <div class="tds-skeleton h-9 w-4/6"></div>
+        </div>
+
+        <button type="button" id="boardAnalyzeCta" onclick="analyzeBoardWithGemini()" disabled
+          class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          사진을 선택하면 자동 분석이 시작돼요
+        </button>
+      </section>
+
+      <!-- Bulk Hand-Typed Text Shorthand Parser -->
+      <section class="tds-card space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="t5" style="color: var(--foreground);">손글씨 텍스트 일괄 입력기</h2>
+            <p class="st12 mt-0.5" style="color: var(--muted);">사진 없이 여러 줄을 붙여넣어도 즉시 분류돼요</p>
+          </div>
+          <button type="button" onclick="fillSampleBoardText()" class="tds-btn tds-btn-small tds-btn-weak-grey">
+            예시 채우기
+          </button>
+        </div>
+
+        <textarea id="bulkShorthandTextarea" rows="5"
+          class="w-full p-3.5 rounded-[1rem] t7 tabular-nums focus:outline-none"
+          style="background-color: var(--elevated); border: 1.5px solid var(--border); color: var(--foreground);"
+          placeholder="한 줄에 하나씩 적어주세요:
+06:40 7분 + 똥 + 유축100
+13:39 6분(오) + 쉬
+16:00 7분(왼) + 똥
+-> 기저귀 15개"></textarea>
+
+        <button type="button" onclick="parseBulkShorthandText()" class="tds-btn tds-btn-large tds-btn-weak-blue w-full">
+          텍스트 자동 분류 및 검수하기
+        </button>
+      </section>
+
+      <!-- Personal Gemini API Key Box (TDS TextField box variant) -->
+      <section class="tds-card space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="t5" style="color: var(--foreground);">개인 Gemini API 키 연결</h2>
+          <span id="apiKeyStatusBadge" class="tds-badge tds-badge-xs" style="background-color: var(--elevated); color: var(--muted);">미등록</span>
+        </div>
+        <p class="st12" style="color: var(--body);">
+          Google AI Studio에서 발급한 무료 등급 API 키를 등록하면 업로드한 화이트보드 사진을 실시간으로 판독합니다. 키는 카드 등록이 필요 없는 무료 등급이며 본인의 기기 내부에만 안전하게 저장됩니다.
+        </p>
+        <div class="flex items-center gap-2">
+          <input type="password" id="boardApiKeyInput" placeholder="AIzaSy... API 키 붙여넣기" class="tds-field !h-[3rem] !text-[14px]" />
+          <button type="button" onclick="saveBoardApiKey()" class="tds-btn tds-btn-large tds-btn-primary shrink-0">
+            저장
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span class="st13" style="color: var(--muted);">키가 없어도 샘플 미리보기 및 텍스트 입력기는 모두 작동해요</span>
+          <button type="button" onclick="clearBoardApiKey()" class="st13 font-semibold underline touch-manipulation" style="color: var(--muted);">
+            키 삭제
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         TAB 3: 통계·성장 (TDS BarChart, L/R ProgressBar, Weekly Weight, Backup)
+         ==================================================================== -->
+    <main id="tab-stats" class="hidden flex-1 px-4 space-y-3 tab-pane-active">
+
+      <section class="tds-card space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="st12 font-semibold" style="color: var(--body);">최근 7일 수유 추이</span>
+            <h2 id="statsHighlightHeadline" class="t3 tabular-nums mt-0.5" style="color: var(--foreground);">
+              12월 16일 · 115분 30초 (12회)
+            </h2>
+          </div>
+          <span class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">막대 터치</span>
+        </div>
+
+        <div id="sevenDayBarChart" class="tds-sub-box p-4 pt-6 flex items-end justify-between gap-2 h-[11.5rem] tabular-nums"></div>
+
+        <!-- TDS Segmented ProgressBar for Left vs Right Breastfeeding Balance -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between st12 font-semibold">
+            <span style="color: var(--body);">좌·우 수유 밸런스 (전체 누적)</span>
+            <span id="balanceRatioText" class="tabular-nums" style="color: var(--weak-foreground);">왼 32% : 오 68%</span>
+          </div>
+          <div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5" style="background-color: var(--elevated);">
+            <div id="statsLeftBar" class="h-full rounded-l-full transition-all duration-500" style="width: 32%; background-color: var(--primary);"></div>
+            <div id="statsRightBar" class="h-full rounded-r-full transition-all duration-500" style="width: 68%; background-color: var(--red500);"></div>
+          </div>
+          <div class="flex items-center justify-between st12 tabular-nums" style="color: var(--body);">
+            <span id="statsLeftDetail">왼쪽 총 14분 (2회)</span>
+            <span id="statsRightDetail">오른쪽 총 30분 (3회)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tds-card space-y-3 tabular-nums">
+        <h2 class="t5" style="color: var(--foreground);">기저귀 · 유축 일별 누적 현황</h2>
+        <div id="statsDiaperPumpList" class="space-y-2"></div>
+      </section>
+
+      <!-- Weekly Baby Weight Tracker -->
+      <section class="tds-card space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="weightGainBadge" class="tds-badge tds-badge-xs" style="background-color: var(--green50); color: var(--green700);">정상 성장 기준 20~35g/일</span>
+            <h2 id="weightGainHeadline" class="t4 tabular-nums mt-1.5" style="color: var(--foreground);">
+              일평균 +32.0g 증가 중이에요
+            </h2>
+          </div>
+          <button type="button" onclick="openSheet('weightAddSheet')" class="tds-btn tds-btn-medium tds-btn-primary shrink-0">
+            + 몸무게
+          </button>
+        </div>
+
+        <div id="weightLineChartBox" class="tds-sub-box p-3"></div>
+        <div id="weightRowsContainer" class="divide-y" style="border-color: var(--border);"></div>
+      </section>
+
+      <!-- JSON Data Export / Import / Reset -->
+      <section class="tds-card space-y-3">
+        <h2 class="t5" style="color: var(--foreground);">기록 백업 및 부부 공유 파일</h2>
+        <p class="st12" style="color: var(--body);">
+          전체 수유·기저귀·몸무게 데이터를 JSON 파일로 내보내 카카오톡으로 배우자에게 전달하거나 복원할 수 있습니다.
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="statsExportBtn" onclick="exportAllJson()" class="tds-btn tds-btn-large tds-btn-weak-grey">
+          </button>
+          <label id="statsImportLabel" class="tds-btn tds-btn-large tds-btn-weak-grey cursor-pointer">
+            <input type="file" accept=".json" onchange="importAllJson(event)" class="hidden" />
+          </label>
+        </div>
+        <button type="button" id="statsResetBtn" onclick="confirmResetToSampleWhiteboard()" class="tds-btn tds-btn-large tds-btn-weak-red w-full">
+        </button>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         TAB 4: 가이드 (Personalized Exclusive Breastfeeding Clinical Guide)
+         ==================================================================== -->
+    <main id="tab-guide" class="hidden flex-1 px-4 space-y-3 tab-pane-active">
+
+      <section class="tds-card space-y-2.5">
+        <span class="tds-badge tds-badge-sm" style="background-color: var(--green50); color: var(--green700);">완모 수유량 충분성 진단</span>
+        <h1 id="guideDynamicTitle" class="t4" style="color: var(--foreground);">
+          대변 4회 · 모유 12회로 섭취량이 아주 좋아요
+        </h1>
+        <p id="guideDynamicDesc" class="t7" style="color: var(--body);">
+          신생아기에는 하루 소변(쉬) 6~8회 이상, 대변(똥) 3~4회 이상, 일평균 체중 증가 20~35g이면 직수만으로도 전유와 후유를 충분히 먹고 있다는 신호입니다.
+        </p>
+      </section>
+
+      <section class="tds-card space-y-3">
+        <h2 class="t5" style="color: var(--foreground);">신생아 1~12주차 완모 표준 기준표</h2>
+        <div id="guideWeeksAccordion" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         TDS BOTTOM TAB NAVIGATION (Custom Vector Icons + Safe Area)
+         ==================================================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-[480px] border-t"
+      style="background-color: var(--canvas); border-color: var(--border); padding-bottom: env(safe-area-inset-bottom, 0px);">
+      <div class="grid grid-cols-4 h-[4.25rem]">
+        <button type="button" id="nav-home" onclick="switchMainTab('home')"
+          class="flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 touch-manipulation"
+          style="color: var(--primary);">
+          <span id="navIcon-home" class="w-6 h-6"></span>
+          <span class="st13">홈</span>
+        </button>
+        <button type="button" id="nav-board" onclick="switchMainTab('board')"
+          class="flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 touch-manipulation"
+          style="color: var(--muted);">
+          <span id="navIcon-board" class="w-6 h-6"></span>
+          <span class="st13">화이트보드</span>
+        </button>
+        <button type="button" id="nav-stats" onclick="switchMainTab('stats')"
+          class="flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 touch-manipulation"
+          style="color: var(--muted);">
+          <span id="navIcon-stats" class="w-6 h-6"></span>
+          <span class="st13">통계·성장</span>
+        </button>
+        <button type="button" id="nav-guide" onclick="switchMainTab('guide')"
+          class="flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 touch-manipulation"
+          style="color: var(--muted);">
+          <span id="navIcon-guide" class="w-6 h-6"></span>
+          <span class="st13">가이드</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       TDS CAPSULE TOAST WITH INLINE UNDO
+       ====================================================================== -->
+  <div id="tossToast" class="tds-toast">
+    <span id="tossToastMsg" class="t7 font-medium text-white">기록을 저장했어요</span>
+    <button id="tossToastUndo" type="button" onclick="triggerUndo()"
+      class="hidden shrink-0 font-bold t7 px-2 py-0.5 rounded-full touch-manipulation" style="color: #64a8ff;">
+      실행 취소
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       TDS CONFIRM DIALOG (Replaces window.confirm/alert)
+       ====================================================================== -->
+  <div id="tdsConfirmDialog" class="tds-dialog-backdrop" onclick="onDialogBackdropClick(event)">
+    <div class="tds-dialog-box space-y-4">
+      <div class="space-y-1.5">
+        <h3 id="tdsDialogTitle" class="t4" style="color: var(--foreground);">확인해 주세요</h3>
+        <p id="tdsDialogDesc" class="st11" style="color: var(--body);">이 작업은 되돌릴 수 있어요.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="tdsDialogCancelBtn" onclick="closeConfirmDialog()"
+          class="tds-btn tds-btn-large tds-btn-weak-grey">
+          취소
+        </button>
+        <button type="button" id="tdsDialogConfirmBtn"
+          class="tds-btn tds-btn-large tds-btn-danger">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 1: WHITEBOARD AI REVIEW (With Pinned Photo & FixedBottomCTA)
+       ====================================================================== -->
+  <div id="wbReviewSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'wbReviewSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+
+      <div class="px-5 pb-3 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="t4" style="color: var(--foreground);">화이트보드 분석 결과 확인</h3>
+          <p class="st12 mt-0.5" style="color: var(--body);">원본 사진과 대조해 틀린 숫자만 터치해 고치세요</p>
+        </div>
+        <button type="button" id="closeWbSheetBtn" onclick="closeSheet('wbReviewSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <!-- Pinned Uploaded Photo Reference Strip -->
+      <div id="wbPinnedPhotoStrip" class="hidden px-5 pb-3 shrink-0">
+        <div id="wbPinnedPhotoList" class="flex gap-2 overflow-x-auto no-scrollbar p-2 rounded-[14px]"
+          style="background-color: var(--elevated);"></div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-2 space-y-3">
+        <div class="tds-sub-box p-3.5 space-y-2.5 tabular-nums">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="st12 font-semibold block mb-1" style="color: var(--body);">기록 날짜</label>
+              <input type="date" id="wbModalDate" class="tds-field !h-[2.625rem] !text-[14px]" />
+            </div>
+            <div>
+              <label class="st12 font-semibold block mb-1" style="color: var(--body);">총 기저귀 보정 (선택)</label>
+              <input type="number" id="wbModalDiaperTotal" min="0" max="50" placeholder="예: 15" class="tds-field !h-[2.625rem] !text-[14px]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <span id="wbModalSummaryBadge" class="tds-badge tds-badge-sm" style="background-color: var(--weak-background); color: var(--weak-foreground);">
+              모유 0회 · 0분
+            </span>
+            <label class="flex items-center gap-1.5 st12 font-semibold cursor-pointer" style="color: var(--body);">
+              <input type="checkbox" id="wbModalOverwrite" checked class="w-4 h-4 accent-blue-500" />
+              <span>해당 날짜 덮어쓰기</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="t7 font-bold" style="color: var(--foreground);">추출된 항목 리스트</span>
+          <button type="button" onclick="appendWbDraftItem()" class="tds-btn tds-btn-small tds-btn-weak-blue">
+            + 줄 추가
+          </button>
+        </div>
+
+        <div id="wbModalRowsContainer" class="space-y-2 pb-4"></div>
+      </div>
+
+      <div class="tds-fixed-bottom-cta">
+        <button type="button" id="wbModalSaveBtn" onclick="commitWbDrafts()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          분석된 기록 저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 2: EDIT / ADD SINGLE TIMELINE RECORD
+       ====================================================================== -->
+  <div id="editRecordSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'editRecordSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+
+      <div class="px-5 pb-3 flex items-center justify-between shrink-0">
+        <h3 id="editRecHeader" class="t4" style="color: var(--foreground);">기록 수정</h3>
+        <button type="button" id="closeEditSheetBtn" onclick="closeSheet('editRecordSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <div class="px-5 py-2 space-y-3 tabular-nums overflow-y-auto">
+        <input type="hidden" id="editRecId" />
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">시작 시각</label>
+            <input type="time" id="editRecTime" class="tds-field !text-[14px]" />
+          </div>
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">수유 (분)</label>
+            <input type="number" id="editRecMin" min="0" max="120" class="tds-field text-center" />
+          </div>
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">수유 (초)</label>
+            <input type="number" id="editRecSec" min="0" max="59" class="tds-field text-center" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">수유 방향</label>
+            <select id="editRecSide" class="tds-field !text-[14px]">
+              <option value="none">미지정</option>
+              <option value="left">왼쪽 (왼)</option>
+              <option value="right">오른쪽 (오)</option>
+            </select>
+          </div>
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">유축량 (ml)</label>
+            <input type="number" id="editRecPump" min="0" max="500" step="5" class="tds-field" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pb-2">
+          <label class="h-[3rem] rounded-[0.875rem] font-semibold t7 flex items-center justify-center gap-2 cursor-pointer"
+            style="background-color: var(--orange50); color: var(--orange700);">
+            <input type="checkbox" id="editRecPoop" class="w-4 h-4 accent-orange-500" />
+            <span id="editPoopAsset" class="w-5 h-5"></span>
+            <span>똥 (대변)</span>
+          </label>
+          <label class="h-[3rem] rounded-[0.875rem] font-semibold t7 flex items-center justify-center gap-2 cursor-pointer"
+            style="background-color: var(--teal50); color: var(--teal700);">
+            <input type="checkbox" id="editRecPee" class="w-4 h-4 accent-teal-500" />
+            <span id="editPeeAsset" class="w-5 h-5"></span>
+            <span>쉬 (소변)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="tds-fixed-bottom-cta flex items-center gap-2">
+        <button type="button" id="editRecDeleteBtn" onclick="confirmDeleteEditedRecord()" class="tds-btn tds-btn-xlarge tds-btn-weak-red">
+          삭제
+        </button>
+        <button type="button" onclick="saveEditedRecord()" class="tds-btn tds-btn-xlarge tds-btn-primary flex-1">
+          저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 3: PUMPING QUICK CHIPS + CUSTOM
+       ====================================================================== -->
+  <div id="pumpSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'pumpSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+      <div class="px-5 pb-3 flex items-center justify-between">
+        <div>
+          <h3 class="t4" style="color: var(--foreground);">유축량 기록하기</h3>
+          <p class="st12 mt-0.5" style="color: var(--body);">용량을 누르면 바로 저장돼요</p>
+        </div>
+        <button type="button" id="closePumpSheetBtn" onclick="closeSheet('pumpSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <div class="px-5 py-2 space-y-3 tabular-nums">
+        <div class="grid grid-cols-5 gap-2">
+          <button type="button" onclick="quickLogPump(60)" class="tds-btn tds-btn-large !px-0" style="background-color: var(--purple50); color: var(--purple700);">60ml</button>
+          <button type="button" onclick="quickLogPump(80)" class="tds-btn tds-btn-large !px-0" style="background-color: var(--purple50); color: var(--purple700);">80ml</button>
+          <button type="button" onclick="quickLogPump(100)" class="tds-btn tds-btn-large !px-0" style="background-color: var(--purple500); color: #ffffff;">100ml</button>
+          <button type="button" onclick="quickLogPump(120)" class="tds-btn tds-btn-large !px-0" style="background-color: var(--purple50); color: var(--purple700);">120ml</button>
+          <button type="button" onclick="quickLogPump(150)" class="tds-btn tds-btn-large !px-0" style="background-color: var(--purple50); color: var(--purple700);">150ml</button>
+        </div>
+
+        <div class="flex items-center gap-2 pb-2">
+          <input type="time" id="pumpSheetTime" class="tds-field !w-[8rem] !text-[14px] shrink-0" />
+          <input type="number" id="pumpSheetCustomMl" min="5" max="500" step="5" placeholder="직접 입력 (ml)" class="tds-field" />
+        </div>
+      </div>
+
+      <div class="tds-fixed-bottom-cta">
+        <button type="button" onclick="saveCustomPumpFromSheet()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          직접 입력량 저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 4: DAILY DIAPER TOTAL OVERRIDE
+       ====================================================================== -->
+  <div id="diaperOverrideSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'diaperOverrideSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+      <div class="px-5 pb-3 flex items-center justify-between">
+        <div>
+          <h3 class="t4" style="color: var(--foreground);">하루 총 기저귀 개수 보정</h3>
+          <p class="st12 mt-0.5" style="color: var(--body);">화이트보드에 '→ 기저귀 15개'처럼 총합만 적었을 때 사용해요</p>
+        </div>
+        <button type="button" id="closeDiaperSheetBtn" onclick="closeSheet('diaperOverrideSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <div class="px-5 py-2 pb-3 tabular-nums">
+        <label class="st12 font-semibold block mb-1" style="color: var(--body);">총 기저귀 개수 (개)</label>
+        <input type="number" id="diaperOverrideInput" min="0" max="50" placeholder="예: 15 (비우면 개별 합산 모드)" class="tds-field" />
+      </div>
+
+      <div class="tds-fixed-bottom-cta flex items-center gap-2">
+        <button type="button" onclick="clearDiaperOverride()" class="tds-btn tds-btn-xlarge tds-btn-weak-grey">
+          자동 합산 복귀
+        </button>
+        <button type="button" onclick="saveDiaperOverride()" class="tds-btn tds-btn-xlarge tds-btn-primary flex-1">
+          보정값 적용하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 5: ADD WEEKLY WEIGHT
+       ====================================================================== -->
+  <div id="weightAddSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'weightAddSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+      <div class="px-5 pb-3 flex items-center justify-between">
+        <h3 class="t4" style="color: var(--foreground);">주차별 몸무게 기록</h3>
+        <button type="button" id="closeWeightSheetBtn" onclick="closeSheet('weightAddSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <div class="px-5 py-2 space-y-3 pb-3 tabular-nums">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">주차 선택</label>
+            <select id="weightWeekSel" class="tds-field !text-[14px]">
+              <option value="0">출생 시 (0주차)</option>
+              <option value="1">생후 1주차</option>
+              <option value="2">생후 2주차</option>
+              <option value="3" selected>생후 3주차</option>
+              <option value="4">생후 4주차</option>
+              <option value="5">생후 5주차</option>
+              <option value="6">생후 6주차</option>
+              <option value="8">생후 8주차</option>
+              <option value="12">생후 12주차</option>
+            </select>
+          </div>
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">측정 날짜</label>
+            <input type="date" id="weightDateSel" class="tds-field !text-[14px]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="st12 font-semibold block mb-1" style="color: var(--body);">몸무게 (kg)</label>
+          <input type="number" id="weightKgVal" step="0.01" min="1.5" max="15" placeholder="예: 3.92" class="tds-field" />
+        </div>
+
+        <div>
+          <label class="st12 font-semibold block mb-1" style="color: var(--body);">메모 (선택)</label>
+          <input type="text" id="weightMemoVal" placeholder="예: 소아과 영유아검진" class="tds-field !font-normal" />
+        </div>
+      </div>
+
+      <div class="tds-fixed-bottom-cta">
+        <button type="button" onclick="saveWeeklyWeight()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          몸무게 저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 6: DATE PICKER
+       ====================================================================== -->
+  <div id="dateAddSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'dateAddSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+      <div class="px-5 pb-3 flex items-center justify-between">
+        <h3 class="t4" style="color: var(--foreground);">날짜 선택 및 새 날짜 추가</h3>
+        <button type="button" id="closeDateSheetBtn" onclick="closeSheet('dateAddSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+      <div class="px-5 py-2 pb-3">
+        <input type="date" id="sheetDatePicker" class="tds-field tabular-nums" />
+      </div>
+      <div class="tds-fixed-bottom-cta">
+        <button type="button" onclick="applyPickedDate()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          이 날짜로 이동하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TDS BOTTOM SHEET 7: SETTINGS (Profile, Haptics, Fluid Font Scale)
+       ====================================================================== -->
+  <div id="settingsSheet" class="tds-sheet-backdrop" onclick="onBackdropClick(event, 'settingsSheet')">
+    <div class="tds-sheet">
+      <div class="tds-sheet-handle-zone"><div class="tds-sheet-handle"></div></div>
+      <div class="px-5 pb-3 flex items-center justify-between shrink-0">
+        <h3 class="t4" style="color: var(--foreground);">아기 프로필 및 앱 설정</h3>
+        <button type="button" id="closeSettingsSheetBtn" onclick="closeSheet('settingsSheet')" class="tds-btn tds-btn-small tds-btn-weak-grey !w-8 !px-0"></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-2 space-y-4 tabular-nums">
+        <div class="space-y-2.5">
+          <div>
+            <label class="st12 font-semibold block mb-1" style="color: var(--body);">아기 이름 / 태명</label>
+            <input type="text" id="profName" class="tds-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="st12 font-semibold block mb-1" style="color: var(--body);">출생일</label>
+              <input type="date" id="profBirth" class="tds-field !text-[14px]" />
+            </div>
+            <div>
+              <label class="st12 font-semibold block mb-1" style="color: var(--body);">출생 몸무게 (kg)</label>
+              <input type="number" id="profBirthKg" step="0.01" class="tds-field" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tds-sub-box p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="t6 block" style="color: var(--foreground);">갤럭시 진동(햅틱) 피드백</span>
+              <span class="st12" style="color: var(--muted);">버튼 터치·저장 시 미세한 진동 반응</span>
+            </div>
+            <input type="checkbox" id="settingHapticCheck" class="w-5 h-5 accent-blue-500" />
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border);">
+            <div>
+              <span class="t6 block" style="color: var(--foreground);">글자 크기 배율 (TDS 유동 스케일)</span>
+              <span class="st12" style="color: var(--muted);">새벽에 더 크게 보려면 115% 선택</span>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" id="fontScale100Btn" onclick="setFontScale(100)" class="tds-btn tds-btn-small">100%</button>
+              <button type="button" id="fontScale115Btn" onclick="setFontScale(115)" class="tds-btn tds-btn-small">115%</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tds-fixed-bottom-cta">
+        <button type="button" onclick="saveSettingsSheet()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+          설정 저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       APPLICATION ENGINE (BESPOKE TOSS SVG ASSETS, GALAXY UX, AI OCR)
+       ====================================================================== -->
+  <script>
+    const STORAGE_KEY = 'boardmom_tds_final_v6';
+
+    // ----------------------------------------------------------------------
+    // 1. BESPOKE TOSS-STYLE GEOMETRIC VECTOR SVG ASSETS & ICONS (ZERO EMOJIS)
+    // ----------------------------------------------------------------------
+    const ASSETS = {
+      babyProfile: () => `
+        <svg viewBox="0 0 40 40" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="14" fill="#e8f3ff"/>
+          <path d="M20 7.5C21.8 7.5 23 8.8 22.3 10.2C21.7 11.4 20 11.8 18.8 11.2" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20" cy="21" r="10.5" fill="#ffffff"/>
+          <circle cx="20" cy="21" r="10.5" stroke="#90c2ff" stroke-width="1.5"/>
+          <circle cx="16.3" cy="19.5" r="1.4" fill="#191f28"/>
+          <circle cx="23.7" cy="19.5" r="1.4" fill="#191f28"/>
+          <circle cx="14.2" cy="22.2" r="1.8" fill="#ffd4d6"/>
+          <circle cx="25.8" cy="22.2" r="1.8" fill="#ffd4d6"/>
+          <rect x="17.2" y="23.2" width="5.6" height="4.2" rx="2.1" fill="#3182f6"/>
+          <circle cx="20" cy="25.3" r="1.1" fill="#c9e2ff"/>
+        </svg>`,
+
+      nursingLeft: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3.5C12 3.5 6 10.1 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 10.1 12 3.5 12 3.5Z" fill="#3182f6"/>
+          <path d="M10.4 11.8V16.2H13.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+
+      nursingRight: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3.5C12 3.5 6 10.1 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 10.1 12 3.5 12 3.5Z" fill="#f04452"/>
+          <path d="M10.2 16.2V11.8H12.4C13.3 11.8 13.9 12.3 13.9 13.1C13.9 13.9 13.3 14.4 12.4 14.4H10.2M12.5 14.4L14 16.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+
+      nursingGeneral: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3.5C12 3.5 6 10.1 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 10.1 12 3.5 12 3.5Z" fill="#3182f6"/>
+          <path d="M9.5 14.2C9.5 12.8 10.6 11.7 12 11.7" stroke="#c9e2ff" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+
+      pee: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3.2C12 3.2 5.8 10.2 5.8 14.8C5.8 18.2242 8.57583 21 12 21C15.4242 21 18.2 18.2242 18.2 14.8C18.2 10.2 12 3.2 12 3.2Z" fill="#18a5a5"/>
+          <path d="M9.4 15.2C9.4 13.7 10.4 12.3 11.6 11.4" stroke="#bce9e9" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+
+      poop: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.2 4.5C13.6 4.5 14.5 5.6 14.1 6.8C13.9 7.4 13.3 7.8 12.6 7.8H11.2C9.6 7.8 8.4 9 8.4 10.5C8.4 10.8 8.5 11.1 8.6 11.3H15.4C16.9 11.3 18.1 12.5 18.1 14C18.1 14.4 18 14.8 17.8 15.1H18.4C19.8 15.1 21 16.3 21 17.7C21 19.1 19.8 20.3 18.4 20.3H5.6C4.2 20.3 3 19.1 3 17.7C3 16.3 4.2 15.1 5.6 15.1H6.2C6 14.8 5.9 14.4 5.9 14C5.9 12.5 7.1 11.3 8.6 11.3" fill="#f57800"/>
+          <rect x="6.5" y="13.2" width="11" height="2.4" rx="1.2" fill="#ffa927"/>
+        </svg>`,
+
+      bothDiaper: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.5 4.2C8.5 4.2 4.5 8.8 4.5 11.8C4.5 14.0091 6.29086 15.8 8.5 15.8C10.7091 15.8 12.5 14.0091 12.5 11.8C12.5 8.8 8.5 4.2 8.5 4.2Z" fill="#18a5a5"/>
+          <rect x="10.2" y="12.2" width="10.5" height="7.6" rx="3.8" fill="#f57800"/>
+          <rect x="12" y="14.5" width="6.9" height="2.2" rx="1.1" fill="#ffa927"/>
+        </svg>`,
+
+      pumping: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.5 3.5C10.5 2.67157 11.1716 2 12 2C12.8284 2 13.5 2.67157 13.5 3.5V5.5H10.5V3.5Z" fill="#c770e4"/>
+          <rect x="8.5" y="5.5" width="7" height="2.5" rx="1.25" fill="#8222a2"/>
+          <rect x="7.5" y="8" width="9" height="13.5" rx="3" fill="#a234c7"/>
+          <path d="M8.8 13.5H15.2V18.5C15.2 19.4 14.5 20.1 13.6 20.1H10.4C9.5 20.1 8.8 19.4 8.8 18.5V13.5Z" fill="#edccf8"/>
+          <path d="M13 11H15M13 14H15M13 17H15" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`,
+
+      manualPlus: () => `
+        <svg viewBox="0 0 24 24" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5.5" fill="#3182f6"/>
+          <path d="M12 8.2V15.8M8.2 12H15.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+
+      boardCameraHero: () => `
+        <svg viewBox="0 0 56 56" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="56" rx="18" fill="#e8f3ff"/>
+          <rect x="13" y="15" width="30" height="24" rx="5" fill="#ffffff" stroke="#3182f6" stroke-width="2.2"/>
+          <line x1="28" y1="16" x2="28" y2="38" stroke="#c9e2ff" stroke-width="1.8"/>
+          <line x1="17" y1="21" x2="24" y2="21" stroke="#3182f6" stroke-width="2" stroke-linecap="round"/>
+          <line x1="17" y1="26" x2="25" y2="26" stroke="#90c2ff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="31" y1="21" x2="39" y2="21" stroke="#3182f6" stroke-width="2" stroke-linecap="round"/>
+          <line x1="31" y1="26" x2="37" y2="26" stroke="#f04452" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="41" cy="37" r="7" fill="#3182f6"/>
+          <path d="M41 33.8V40.2M37.8 37H44.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    const ICONS = {
+      moon: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>`,
+      sun: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+      copy: `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 block" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>`,
+      gear: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
+      calendar: `<svg viewBox="0 0 24 24" class="w-5 h-5 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg>`,
+      info: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="11.2" x2="12" y2="16.2"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg>`,
+      close: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+      chevronRight: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`,
+      chevronDown: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,
+      export: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>`,
+      import: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>`,
+      refresh: `<svg viewBox="0 0 24 24" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.5-6l2.5 2.5M20.5 4v4.5H16"/><path d="M20.5 12a8.5 8.5 0 0 1-14.5 6L3.5 15.5M3.5 20v-4.5H8"/></svg>`,
+      navHome: active => `<svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="none"><path d="M4 10.5L12 4L20 10.5V19C20 19.8284 19.3284 20.5 18.5 20.5H5.5C4.67157 20.5 4 19.8284 4 19V10.5Z" ${active ? 'fill="currentColor" fill-opacity="0.16"' : ''} stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 20.5V14.5H14.5V20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      navBoard: active => `<svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="3.5" ${active ? 'fill="currentColor" fill-opacity="0.16"' : ''} stroke="currentColor" stroke-width="2"/><line x1="12" y1="5.5" x2="12" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.5"/><line x1="6.5" y1="9.5" x2="9.5" y2="9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="14.5" y1="9.5" x2="17.5" y2="9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6.5" y1="13.5" x2="9.5" y2="13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      navStats: active => `<svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="none"><rect x="4" y="11" width="3.8" height="9" rx="1.6" ${active ? 'fill="currentColor"' : 'stroke="currentColor" stroke-width="2"'}/><rect x="10.1" y="6" width="3.8" height="14" rx="1.6" ${active ? 'fill="currentColor" fill-opacity="0.65"' : 'stroke="currentColor" stroke-width="2"'}/><rect x="16.2" y="13.5" width="3.8" height="6.5" rx="1.6" ${active ? 'fill="currentColor"' : 'stroke="currentColor" stroke-width="2"'}/></svg>`,
+      navGuide: active => `<svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="none"><path d="M4.5 5.5C4.5 4.39543 5.39543 3.5 6.5 3.5H18C18.8284 3.5 19.5 4.17157 19.5 5V18.5C19.5 19.3284 18.8284 20 18 20H6.5C5.39543 20 4.5 19.1046 4.5 18V5.5Z" ${active ? 'fill="currentColor" fill-opacity="0.16"' : ''} stroke="currentColor" stroke-width="2"/><path d="M8.5 8H15.5M8.5 11.8H13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    function mountStaticVectorAssets() {
+      document.getElementById('headerBabyAsset').innerHTML = ASSETS.babyProfile();
+      document.getElementById('copySummaryBtn').innerHTML = `${ICONS.copy}<span>요약 복사</span>`;
+      document.getElementById('settingsHeaderBtn').innerHTML = ICONS.gear;
+      document.getElementById('datePickerHeaderBtn').innerHTML = ICONS.calendar;
+      document.getElementById('heroGuideIcon').innerHTML = ICONS.info;
+
+      document.getElementById('leftTimerAsset').innerHTML = ASSETS.nursingLeft();
+      document.getElementById('rightTimerAsset').innerHTML = ASSETS.nursingRight();
+
+      document.getElementById('quickPeeAsset').innerHTML = ASSETS.pee();
+      document.getElementById('quickPoopAsset').innerHTML = ASSETS.poop();
+      document.getElementById('quickBothAsset').innerHTML = ASSETS.bothDiaper();
+      document.getElementById('quickPumpAsset').innerHTML = ASSETS.pumping();
+      document.getElementById('quickManualAsset').innerHTML = ASSETS.manualPlus();
+
+      document.getElementById('boardCameraAsset').innerHTML = ASSETS.boardCameraHero();
+
+      document.getElementById('statsExportBtn').innerHTML = `${ICONS.export}<span>JSON 내보내기</span>`;
+      const importLabel = document.getElementById('statsImportLabel');
+      const importInput = importLabel.querySelector('input');
+      importLabel.innerHTML = `${ICONS.import}<span>백업 불러오기</span>`;
+      if (importInput) importLabel.appendChild(importInput);
+      document.getElementById('statsResetBtn').innerHTML = `${ICONS.refresh}<span>12/15 · 12/16 화이트보드 원본으로 초기화</span>`;
+
+      document.getElementById('editPoopAsset').innerHTML = ASSETS.poop();
+      document.getElementById('editPeeAsset').innerHTML = ASSETS.pee();
+
+      ['closeWbSheetBtn', 'closeEditSheetBtn', 'closePumpSheetBtn', 'closeDiaperSheetBtn', 'closeWeightSheetBtn', 'closeDateSheetBtn', 'closeSettingsSheetBtn']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = ICONS.close;
+        });
+    }
+
+    // ----------------------------------------------------------------------
+    // 2. ANDROID PWA MANIFEST & CLINICAL GUIDES & REAL WHITEBOARD DATA
+    // ----------------------------------------------------------------------
+    (function injectAndroidPwaManifest() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#3182f6"/><circle cx="96" cy="100" r="48" fill="#ffffff"/><circle cx="80" cy="94" r="6" fill="#191f28"/><circle cx="112" cy="94" r="6" fill="#191f28"/><rect x="84" y="110" width="24" height="18" rx="9" fill="#3182f6"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const manifest = {
+        name: '보드맘 베이비로그',
+        short_name: '보드맘',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f2f4f6',
+        theme_color: '#3182f6',
+        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    const EXCLUSIVE_GUIDES = [
+      {
+        week: 1,
+        title: '생후 1주차 · 초유 및 위 적응기',
+        feeds: '하루 8~12회 (1.5~2.5시간 간격)',
+        duration: '회당 10~15분 (양쪽 번갈아 물리기)',
+        diapers: '소변(쉬) 1~6회 · 대변(똥) 3~4회',
+        tip: '아기가 입맛을 다시거나 고개를 돌릴 때마다 자주 물려 젖량을 늘려주세요.'
+      },
+      {
+        week: 2,
+        title: '생후 2주차 · 출생 체중 회복기',
+        feeds: '하루 8~12회 (2~3시간 간격)',
+        duration: '회당 10~20분',
+        diapers: '소변(쉬) 6~8회 이상 · 대변(똥) 3~4회 이상',
+        tip: '생후 10~14일경 출생 몸무게를 회복하면 수유량이 충분히 자리 잡은 신호입니다.'
+      },
+      {
+        week: 3,
+        title: '생후 3주차 · 첫 번째 성장 급등기',
+        feeds: '하루 8~14회 (빈번 수유 시기)',
+        duration: '회당 7~20분 (후유까지 충분히 비우기)',
+        diapers: '소변(쉬) 6~8회 이상 · 대변(똥) 3~5회',
+        tip: '1~2시간마다 젖을 찾는 첫 급성장기입니다. 자주 물려주시면 2~3일 내 젖양이 자연스럽게 늘어납니다.'
+      },
+      {
+        week: 4,
+        title: '생후 4주차 · 신생아 졸업 및 밤낮 구분',
+        feeds: '하루 8~10회 (2.5~3시간 간격)',
+        duration: '회당 10~20분',
+        diapers: '소변(쉬) 6~8회 이상 · 대변(똥) 3~4회',
+        tip: '밤중 수유 시에는 저조도 다크 모드로 전환하고 말을 줄여 밤잠 리듬을 익히게 도와주세요.'
+      },
+      {
+        week: 6,
+        title: '생후 5~6주차 · 빠는 힘 향상 및 2차 급성장기',
+        feeds: '하루 7~10회 (3시간 전후)',
+        duration: '회당 10~15분',
+        diapers: '소변(쉬) 6회 이상 · 대변 횟수 개인차 시작',
+        tip: '아기의 빠는 힘이 세져 7~10분 만에도 후유까지 효율적으로 섭취할 수 있습니다.'
+      },
+      {
+        week: 8,
+        title: '생후 7~12주차 · 수유텀 안정기',
+        feeds: '하루 5~8회 (3~4시간 간격)',
+        duration: '회당 10~15분',
+        diapers: '소변(쉬) 6회 이상',
+        tip: '낮 동안 3시간 간격으로 충분히 먹여야 밤중 첫 수면 텀이 4~6시간으로 길어집니다.'
+      }
+    ];
+
+    function buildDec15Records() {
+      const list = [
+        { time: '01:20', feedSec: 5 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '03:10', feedSec: 7 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '05:20', feedSec: 6 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '07:10', feedSec: 12 * 60, side: 'none', poop: true,  pee: false, pumpMl: 0 },
+        { time: '08:30', feedSec: 0,       side: 'none', poop: true,  pee: false, pumpMl: 0 },
+        { time: '08:50', feedSec: 9 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '09:36', feedSec: 10 * 60, side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '10:50', feedSec: 10 * 60, side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '12:09', feedSec: 15 * 60, side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '14:44', feedSec: 9 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '16:20', feedSec: 13 * 60, side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '17:47', feedSec: 5 * 60,  side: 'none', poop: true,  pee: false, pumpMl: 0 },
+        { time: '18:36', feedSec: 13 * 60, side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '20:09', feedSec: 7 * 60,  side: 'none', poop: false, pee: false, pumpMl: 0 },
+        { time: '23:05', feedSec: 14 * 60, side: 'none', poop: true,  pee: false, pumpMl: 0 }
+      ];
+      return list.map((item, idx) => ({ id: `r15_${idx + 1}`, date: '2026-12-15', ...item }));
+    }
+
+    function buildDec16Records() {
+      const list = [
+        { time: '01:50', feedSec: 7 * 60,      side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '03:54', feedSec: 13 * 60,     side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '06:40', feedSec: 7 * 60,      side: 'none',  poop: true,  pee: false, pumpMl: 100 },
+        { time: '07:40', feedSec: 12 * 60,     side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '09:30', feedSec: 9 * 60,      side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '10:40', feedSec: 16 * 60,     side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '12:18', feedSec: 7 * 60 + 30, side: 'none',  poop: false, pee: false, pumpMl: 0 },
+        { time: '13:39', feedSec: 6 * 60,      side: 'right', poop: false, pee: true,  pumpMl: 0 },
+        { time: '16:00', feedSec: 7 * 60,      side: 'left',  poop: true,  pee: false, pumpMl: 0 },
+        { time: '16:50', feedSec: 0,           side: 'none',  poop: true,  pee: false, pumpMl: 0 },
+        { time: '17:25', feedSec: 10 * 60,     side: 'right', poop: false, pee: false, pumpMl: 0 },
+        { time: '18:40', feedSec: 14 * 60,     side: 'right', poop: false, pee: true,  pumpMl: 0 },
+        { time: '21:15', feedSec: 7 * 60,      side: 'left',  poop: false, pee: true,  pumpMl: 0 },
+        { time: '21:40', feedSec: 7 * 60,      side: 'left',  poop: true,  pee: false, pumpMl: 0 }
+      ];
+      return list.map((item, idx) => ({ id: `r16_${idx + 1}`, date: '2026-12-16', ...item }));
+    }
+
+    function getInitialState() {
+      return {
+        darkMode: false,
+        hapticsEnabled: true,
+        fontScale: 100,
+        customApiKey: '',
+        profile: {
+          name: '보드맘 베이비로그',
+          birthDate: '2026-12-01',
+          birthWeightKg: 3.25
+        },
+        selectedDate: '2026-12-16',
+        statsSelectedDate: '2026-12-16',
+        timelineMode: 'list',
+        records: [...buildDec15Records(), ...buildDec16Records()],
+        diaperOverrides: { '2026-12-15': 15 },
+        weights: [
+          { id: 'w0', week: 0, date: '2026-12-01', kg: 3.25, memo: '출생 시 몸무게' },
+          { id: 'w1', week: 1, date: '2026-12-08', kg: 3.44, memo: '생후 1주차' },
+          { id: 'w2', week: 2, date: '2026-12-15', kg: 3.68, memo: '생후 2주차' },
+          { id: 'w3', week: 3, date: '2026-12-16', kg: 3.74, memo: '생후 3주차' }
+        ],
+        timer: {
+          activeSide: null,
+          leftSec: 0,
+          rightSec: 0,
+          lastTick: null,
+          startTime: null
+        }
+      };
+    }
+
+    let appState = getInitialState();
+    let currentTab = 'home';
+    let undoSnapshot = null;
+    let uploadedBoardImages = [];
+    let wbDraft = { date: '2026-12-16', diaperOverride: null, rows: [] };
+    let overlayStack = [];
+    let activeDialogConfirmFn = null;
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        appState = { ...getInitialState(), ...parsed };
+        if (appState.timer && appState.timer.activeSide && appState.timer.lastTick) {
+          const delta = Math.max(0, Math.floor((Date.now() - appState.timer.lastTick) / 1000));
+          if (appState.timer.activeSide === 'left') appState.timer.leftSec += delta;
+          if (appState.timer.activeSide === 'right') appState.timer.rightSec += delta;
+          appState.timer.lastTick = Date.now();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    // 3. GALAXY HAPTIC FEEDBACK & ANDROID BACK GESTURE (popstate)
+    // ----------------------------------------------------------------------
+    function triggerHaptic(type = 'tap') {
+      if (!appState.hapticsEnabled || !navigator.vibrate) return;
+      try {
+        if (type === 'tick') navigator.vibrate(6);
+        else if (type === 'success') navigator.vibrate([12, 24, 12]);
+        else navigator.vibrate(10);
+      } catch {}
+    }
+
+    function pushOverlayHistory(overlayId) {
+      if (!overlayStack.includes(overlayId)) {
+        overlayStack.push(overlayId);
+        try {
+          history.pushState({ tdsOverlay: overlayId }, '');
+        } catch {}
+      }
+    }
+
+    function removeOverlayFromStack(overlayId, syncHistory = true) {
+      const idx = overlayStack.indexOf(overlayId);
+      if (idx >= 0) {
+        overlayStack.splice(idx, 1);
+        if (syncHistory && history.state && history.state.tdsOverlay === overlayId) {
+          try {
+            history.back();
+          } catch {}
+        }
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (overlayStack.length > 0) {
+        const topId = overlayStack.pop();
+        if (topId === 'tdsConfirmDialog') {
+          document.getElementById('tdsConfirmDialog').classList.remove('is-open');
+        } else {
+          const backdrop = document.getElementById(topId);
+          if (backdrop) {
+            const sheet = backdrop.querySelector('.tds-sheet');
+            if (sheet) sheet.style.transform = '';
+            backdrop.classList.remove('is-open');
+          }
+        }
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // 4. TDS CONFIRM DIALOG & 1:1 DRAG-TO-DISMISS BOTTOM SHEETS
+    // ----------------------------------------------------------------------
+    function openConfirmDialog({ title, desc, confirmLabel = '확인', confirmVariant = 'danger', onConfirm }) {
+      triggerHaptic('tap');
+      document.getElementById('tdsDialogTitle').textContent = title;
+      document.getElementById('tdsDialogDesc').textContent = desc;
+      const btn = document.getElementById('tdsDialogConfirmBtn');
+      btn.textContent = confirmLabel;
+      btn.className = `tds-btn tds-btn-large ${confirmVariant === 'primary' ? 'tds-btn-primary' : 'tds-btn-danger'}`;
+      activeDialogConfirmFn = onConfirm;
+      btn.onclick = () => {
+        const fn = activeDialogConfirmFn;
+        closeConfirmDialog();
+        if (typeof fn === 'function') fn();
+      };
+      document.getElementById('tdsConfirmDialog').classList.add('is-open');
+      pushOverlayHistory('tdsConfirmDialog');
+    }
+
+    function closeConfirmDialog(syncHistory = true) {
+      document.getElementById('tdsConfirmDialog').classList.remove('is-open');
+      activeDialogConfirmFn = null;
+      removeOverlayFromStack('tdsConfirmDialog', syncHistory);
+    }
+
+    function onDialogBackdropClick(event) {
+      if (event.target.id === 'tdsConfirmDialog') {
+        closeConfirmDialog();
+      }
+    }
+
+    function openSheet(id) {
+      triggerHaptic('tap');
+      const backdrop = document.getElementById(id);
+      if (!backdrop) return;
+      const sheet = backdrop.querySelector('.tds-sheet');
+      if (sheet) sheet.style.transform = '';
+      backdrop.classList.add('is-open');
+      pushOverlayHistory(id);
+
+      if (id === 'pumpSheet') {
+        document.getElementById('pumpSheetTime').value = getCurrentHHMM();
+        document.getElementById('pumpSheetCustomMl').value = '';
+      } else if (id === 'diaperOverrideSheet') {
+        const cur = appState.diaperOverrides[appState.selectedDate];
+        document.getElementById('diaperOverrideInput').value = typeof cur === 'number' ? cur : '';
+      } else if (id === 'weightAddSheet') {
+        document.getElementById('weightDateSel').value = appState.selectedDate;
+        document.getElementById('weightKgVal').value = '';
+        document.getElementById('weightMemoVal').value = '';
+      } else if (id === 'dateAddSheet') {
+        document.getElementById('sheetDatePicker').value = appState.selectedDate;
+      } else if (id === 'settingsSheet') {
+        document.getElementById('profName').value = appState.profile.name;
+        document.getElementById('profBirth').value = appState.profile.birthDate;
+        document.getElementById('profBirthKg').value = appState.profile.birthWeightKg;
+        document.getElementById('settingHapticCheck').checked = Boolean(appState.hapticsEnabled);
+        updateFontScaleButtonsUI();
+      }
+    }
+
+    function closeSheet(id, syncHistory = true) {
+      const backdrop = document.getElementById(id);
+      if (!backdrop) return;
+      const sheet = backdrop.querySelector('.tds-sheet');
+      if (sheet) sheet.style.transform = '';
+      backdrop.classList.remove('is-open');
+      removeOverlayFromStack(id, syncHistory);
+    }
+
+    function onBackdropClick(event, id) {
+      if (event.target.id === id) {
+        closeSheet(id);
+      }
+    }
+
+    function initBottomSheetDragGestures() {
+      document.querySelectorAll('.tds-sheet-backdrop').forEach(backdrop => {
+        const sheet = backdrop.querySelector('.tds-sheet');
+        const handle = backdrop.querySelector('.tds-sheet-handle-zone');
+        if (!sheet || !handle) return;
+
+        let startY = 0;
+        let currentDeltaY = 0;
+        let dragging = false;
+
+        handle.addEventListener('pointerdown', e => {
+          dragging = true;
+          startY = e.clientY;
+          currentDeltaY = 0;
+          sheet.classList.add('is-dragging');
+          handle.setPointerCapture(e.pointerId);
+        });
+
+        handle.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          currentDeltaY = Math.max(0, e.clientY - startY);
+          sheet.style.transform = `translateY(${currentDeltaY}px)`;
+        });
+
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          sheet.classList.remove('is-dragging');
+          if (currentDeltaY > 90) {
+            closeSheet(backdrop.id);
+          } else {
+            sheet.style.transform = '';
+          }
+        };
+
+        handle.addEventListener('pointerup', endDrag);
+        handle.addEventListener('pointercancel', endDrag);
+      });
+    }
+
+    // ----------------------------------------------------------------------
+    // 5. THEME COLOR, NIGHT MODE & FLUID FONT SCALE
+    // ----------------------------------------------------------------------
+    function applyThemeAndFontUI() {
+      const isDark = Boolean(appState.darkMode);
+      if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+
+      document.getElementById('darkModeToggleBtn').innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#101013' : '#f2f4f6');
+      }
+      document.documentElement.style.fontSize = appState.fontScale === 115 ? '18.4px' : '16px';
+      updateFontScaleButtonsUI();
+    }
+
+    function updateFontScaleButtonsUI() {
+      const b100 = document.getElementById('fontScale100Btn');
+      const b115 = document.getElementById('fontScale115Btn');
+      if (!b100 || !b115) return;
+      const is115 = appState.fontScale === 115;
+      b100.className = `tds-btn tds-btn-small ${!is115 ? 'tds-btn-primary' : 'tds-btn-weak-grey'}`;
+      b115.className = `tds-btn tds-btn-small ${is115 ? 'tds-btn-primary' : 'tds-btn-weak-grey'}`;
+    }
+
+    function setFontScale(scale) {
+      triggerHaptic('tick');
+      appState.fontScale = scale;
+      saveToStorage();
+      applyThemeAndFontUI();
+      requestAnimationFrame(positionDateSegmentedPill);
+    }
+
+    function toggleDarkMode() {
+      triggerHaptic('tap');
+      appState.darkMode = !appState.darkMode;
+      saveToStorage();
+      applyThemeAndFontUI();
+      showTossToast(appState.darkMode ? '새벽 수유 저조도 모드를 켰어요' : '기본 라이트 모드로 전환했어요');
+    }
+
+    // ----------------------------------------------------------------------
+    // 6. UTILITIES & ROLLING COUNT-UP ANIMATION
+    // ----------------------------------------------------------------------
+    function timeToMins(t) {
+      if (!t || !t.includes(':')) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function getCurrentHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function fmtMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function fmtDurationKor(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (m === 0 && rem === 0) return '0분';
+      if (rem === 0) return `${m}분`;
+      if (m === 0) return `${rem}초`;
+      return `${m}분 ${rem}초`;
+    }
+
+    function fmtGapKor(mins) {
+      if (!mins || mins <= 0) return '0분';
+      const h = Math.floor(mins / 60);
+      const m = Math.round(mins % 60);
+      if (h === 0) return `${m}분`;
+      if (m === 0) return `${h}시간`;
+      return `${h}시간 ${m}분`;
+    }
+
+    function animateRollingNumber(el, targetValue, formatter) {
+      if (!el) return;
+      const startVal = Number(el.dataset.prevVal || 0);
+      el.dataset.prevVal = String(targetValue);
+      if (startVal === targetValue) {
+        el.textContent = formatter(targetValue);
+        return;
+      }
+      const duration = 340;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + (targetValue - startVal) * eased);
+        el.textContent = formatter(current);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // ----------------------------------------------------------------------
+    // 7. TDS TOAST & UNDO
+    // ----------------------------------------------------------------------
+    function saveUndoSnapshot() {
+      undoSnapshot = JSON.stringify({
+        records: appState.records,
+        diaperOverrides: appState.diaperOverrides
+      });
+    }
+
+    function showTossToast(message, canUndo = false) {
+      const toast = document.getElementById('tossToast');
+      const msgEl = document.getElementById('tossToastMsg');
+      const undoBtn = document.getElementById('tossToastUndo');
+
+      msgEl.textContent = message;
+      undoBtn.classList.toggle('hidden', !(canUndo && undoSnapshot));
+
+      toast.classList.add('is-visible');
+      clearTimeout(window._tossToastTimer);
+      window._tossToastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, canUndo ? 4500 : 2500);
+    }
+
+    function triggerUndo() {
+      if (!undoSnapshot) return;
+      triggerHaptic('tap');
+      const parsed = JSON.parse(undoSnapshot);
+      appState.records = parsed.records;
+      appState.diaperOverrides = parsed.diaperOverrides;
+      undoSnapshot = null;
+      saveToStorage();
+      renderEverything();
+      document.getElementById('tossToast').classList.remove('is-visible');
+      showTossToast('방금 작업을 실행 취소했어요');
+    }
+
+    // ----------------------------------------------------------------------
+    // 8. DAILY STATS AGGREGATION
+    // ----------------------------------------------------------------------
+    function getStatsForDate(dateStr) {
+      const rows = appState.records
+        .filter(r => r.date === dateStr)
+        .sort((a, b) => timeToMins(a.time) - timeToMins(b.time));
+
+      const feeds = rows.filter(r => (r.feedSec || 0) > 0);
+      const feedCount = feeds.length;
+      const totalFeedSec = feeds.reduce((acc, r) => acc + r.feedSec, 0);
+
+      let leftSec = 0, leftCount = 0;
+      let rightSec = 0, rightCount = 0;
+      let noneSec = 0, noneCount = 0;
+
+      feeds.forEach(r => {
+        if (r.side === 'left') { leftSec += r.feedSec; leftCount++; }
+        else if (r.side === 'right') { rightSec += r.feedSec; rightCount++; }
+        else { noneSec += r.feedSec; noneCount++; }
+      });
+
+      const gaps = [];
+      for (let i = 1; i < feeds.length; i++) {
+        const diff = timeToMins(feeds[i].time) - timeToMins(feeds[i - 1].time);
+        if (diff > 5) gaps.push(diff);
+      }
+      const avgGapMin = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 0;
+
+      const pumps = rows.filter(r => (r.pumpMl || 0) > 0);
+      const pumpCount = pumps.length;
+      const totalPumpMl = pumps.reduce((acc, r) => acc + r.pumpMl, 0);
+
+      const poopCount = rows.filter(r => r.poop).length;
+      const rawPeeCount = rows.filter(r => r.pee).length;
+      const diaperEvents = rows.filter(r => r.poop || r.pee).length;
+
+      const ov = appState.diaperOverrides[dateStr];
+      let totalDiapers = diaperEvents;
+      let peeCount = rawPeeCount;
+
+      if (typeof ov === 'number' && ov >= poopCount) {
+        totalDiapers = Math.max(ov, diaperEvents);
+        peeCount = Math.max(rawPeeCount, totalDiapers - poopCount);
+      }
+
+      return {
+        rows, feeds, feedCount, totalFeedSec,
+        leftSec, leftCount, rightSec, rightCount, noneSec, noneCount,
+        avgGapMin, pumpCount, totalPumpMl,
+        poopCount, peeCount, totalDiapers,
+        hasOverride: typeof ov === 'number'
+      };
+    }
+
+    // ----------------------------------------------------------------------
+    // 9. SEGMENTED CONTROL & DATE SWITCHING
+    // ----------------------------------------------------------------------
+    function renderDateSegmentedControl() {
+      const dateSet = new Set(['2026-12-15', '2026-12-16', appState.selectedDate]);
+      appState.records.forEach(r => dateSet.add(r.date));
+      const sortedDates = Array.from(dateSet).sort();
+
+      const btnWrap = document.getElementById('dateSegmentedButtons');
+      btnWrap.innerHTML = sortedDates.map(d => {
+        const [, mm, dd] = d.split('-');
+        let tag = '';
+        if (d === '2026-12-15') tag = ' (어제)';
+        else if (d === '2026-12-16') tag = ' (오늘)';
+        const isActive = d === appState.selectedDate;
+        return `
+          <button type="button" data-date="${d}" onclick="selectActiveDate('${d}')"
+            class="tds-segmented-item tabular-nums ${isActive ? 'is-active' : ''}">
+            ${Number(mm)}/${Number(dd)}${tag}
+          </button>
+        `;
+      }).join('');
+
+      requestAnimationFrame(positionDateSegmentedPill);
+    }
+
+    function positionDateSegmentedPill() {
+      const activeBtn = document.querySelector('#dateSegmentedButtons .tds-segmented-item.is-active');
+      const pill = document.getElementById('dateSegmentedPill');
+      if (!activeBtn || !pill) return;
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+    }
+
+    function selectActiveDate(dateStr) {
+      triggerHaptic('tick');
+      appState.selectedDate = dateStr;
+      appState.statsSelectedDate = dateStr;
+      saveToStorage();
+      renderEverything();
+    }
+
+    function applyPickedDate() {
+      const d = document.getElementById('sheetDatePicker').value;
+      if (d) {
+        selectActiveDate(d);
+        closeSheet('dateAddSheet');
+        showTossToast(`${d} 날짜로 이동했어요`);
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    // 10. EXCLUSIVE BREASTFEEDING LEFT/RIGHT STOPWATCH
+    // ----------------------------------------------------------------------
+    function tickBreastStopwatch() {
+      const t = appState.timer;
+      if (!t.activeSide) return;
+      if (t.activeSide === 'left') t.leftSec += 1;
+      if (t.activeSide === 'right') t.rightSec += 1;
+      t.lastTick = Date.now();
+      saveToStorage();
+      renderBreastStopwatchUI();
+    }
+
+    function renderBreastStopwatchUI() {
+      const t = appState.timer;
+      document.getElementById('leftClockDisplay').textContent = fmtMMSS(t.leftSec);
+      document.getElementById('rightClockDisplay').textContent = fmtMMSS(t.rightSec);
+
+      document.getElementById('leftClockBtn').textContent =
+        t.activeSide === 'left' ? '일시정지' : (t.leftSec > 0 ? '계속하기' : '왼쪽 시작');
+      document.getElementById('rightClockBtn').textContent =
+        t.activeSide === 'right' ? '일시정지' : (t.rightSec > 0 ? '계속하기' : '오른쪽 시작');
+
+      document.getElementById('leftTimerBox').style.borderColor = t.activeSide === 'left' ? 'var(--primary)' : 'transparent';
+      document.getElementById('rightTimerBox').style.borderColor = t.activeSide === 'right' ? 'var(--danger)' : 'transparent';
+
+      const hasAny = (t.leftSec + t.rightSec) > 0;
+      document.getElementById('timerCommitBtn').disabled = !hasAny;
+      document.getElementById('timerClearBtn').disabled = !hasAny;
+    }
+
+    function toggleBreastTimer(side) {
+      triggerHaptic('tap');
+      const t = appState.timer;
+      if (t.leftSec === 0 && t.rightSec === 0 && !t.activeSide) {
+        t.startTime = getCurrentHHMM();
+      }
+      if (t.activeSide === side) {
+        t.activeSide = null;
+      } else {
+        t.activeSide = side;
+        t.lastTick = Date.now();
+      }
+      saveToStorage();
+      renderBreastStopwatchUI();
+    }
+
+    function clearBreastTimers() {
+      triggerHaptic('tap');
+      appState.timer = { activeSide: null, leftSec: 0, rightSec: 0, lastTick: null, startTime: null };
+      saveToStorage();
+      renderBreastStopwatchUI();
+    }
+
+    function saveBreastTimerRecord() {
+      const t = appState.timer;
+      if (t.leftSec === 0 && t.rightSec === 0) return;
+
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      const targetDate = appState.selectedDate;
+      const startTime = t.startTime || getCurrentHHMM();
+      const summary = [];
+
+      if (t.leftSec > 0) {
+        appState.records.push({
+          id: `tmL_${Date.now()}`,
+          date: targetDate,
+          time: startTime,
+          feedSec: t.leftSec,
+          side: 'left',
+          poop: false,
+          pee: false,
+          pumpMl: 0
+        });
+        summary.push(`왼 ${fmtDurationKor(t.leftSec)}`);
+      }
+      if (t.rightSec > 0) {
+        appState.records.push({
+          id: `tmR_${Date.now() + 1}`,
+          date: targetDate,
+          time: startTime,
+          feedSec: t.rightSec,
+          side: 'right',
+          poop: false,
+          pee: false,
+          pumpMl: 0
+        });
+        summary.push(`오 ${fmtDurationKor(t.rightSec)}`);
+      }
+
+      clearBreastTimers();
+      saveToStorage();
+      renderEverything();
+      showTossToast(`모유수유 [${summary.join(' + ')}] 기록을 저장했어요`, true);
+    }
+
+    // ----------------------------------------------------------------------
+    // 11. ONE-TAP QUICK LOGGER & OVERRIDE
+    // ----------------------------------------------------------------------
+    function quickLogDiaper(kind) {
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      const targetDate = appState.selectedDate;
+      const prev = getStatsForDate(targetDate);
+
+      appState.records.push({
+        id: `dp_${Date.now()}`,
+        date: targetDate,
+        time: getCurrentHHMM(),
+        feedSec: 0,
+        side: 'none',
+        poop: kind === 'poop' || kind === 'both',
+        pee: kind === 'pee' || kind === 'both',
+        pumpMl: 0
+      });
+
+      if (typeof appState.diaperOverrides[targetDate] === 'number') {
+        appState.diaperOverrides[targetDate] = prev.totalDiapers + 1;
+      }
+
+      saveToStorage();
+      renderEverything();
+      const label = kind === 'pee' ? '쉬(소변)' : (kind === 'poop' ? '똥(대변)' : '쉬+똥');
+      showTossToast(`${label} 기저귀를 기록했어요`, true);
+    }
+
+    function quickLogPump(ml) {
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      appState.records.push({
+        id: `pm_${Date.now()}`,
+        date: appState.selectedDate,
+        time: getCurrentHHMM(),
+        feedSec: 0,
+        side: 'none',
+        poop: false,
+        pee: false,
+        pumpMl: ml
+      });
+      saveToStorage();
+      closeSheet('pumpSheet');
+      renderEverything();
+      showTossToast(`유축 ${ml}ml를 기록했어요`, true);
+    }
+
+    function saveCustomPumpFromSheet() {
+      const ml = parseInt(document.getElementById('pumpSheetCustomMl').value || '0', 10);
+      if (!ml || ml <= 0) {
+        showTossToast('유축량(ml)을 입력해 주세요');
+        return;
+      }
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      const t = document.getElementById('pumpSheetTime').value || getCurrentHHMM();
+      appState.records.push({
+        id: `pmC_${Date.now()}`,
+        date: appState.selectedDate,
+        time: t,
+        feedSec: 0,
+        side: 'none',
+        poop: false,
+        pee: false,
+        pumpMl: ml
+      });
+      saveToStorage();
+      closeSheet('pumpSheet');
+      renderEverything();
+      showTossToast(`유축 ${ml}ml를 기록했어요`, true);
+    }
+
+    function saveDiaperOverride() {
+      const raw = document.getElementById('diaperOverrideInput').value.trim();
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      if (raw === '') {
+        delete appState.diaperOverrides[appState.selectedDate];
+      } else {
+        const val = parseInt(raw, 10);
+        if (!isNaN(val) && val >= 0) {
+          appState.diaperOverrides[appState.selectedDate] = val;
+        }
+      }
+      saveToStorage();
+      closeSheet('diaperOverrideSheet');
+      renderEverything();
+      showTossToast('총 기저귀 개수 보정을 적용했어요', true);
+    }
+
+    function clearDiaperOverride() {
+      triggerHaptic('tap');
+      saveUndoSnapshot();
+      delete appState.diaperOverrides[appState.selectedDate];
+      saveToStorage();
+      closeSheet('diaperOverrideSheet');
+      renderEverything();
+      showTossToast('개별 기저귀 자동 합산 모드로 돌아왔어요', true);
+    }
+
+    // ----------------------------------------------------------------------
+    // 12. SINGLE RECORD EDIT / ADD SHEET & CONFIRM DIALOG
+    // ----------------------------------------------------------------------
+    function openNewRecordSheet() {
+      document.getElementById('editRecHeader').textContent = '직접 기록 추가';
+      document.getElementById('editRecId').value = '';
+      document.getElementById('editRecTime').value = getCurrentHHMM();
+      document.getElementById('editRecMin').value = 10;
+      document.getElementById('editRecSec').value = 0;
+      document.getElementById('editRecSide').value = 'none';
+      document.getElementById('editRecPump').value = 0;
+      document.getElementById('editRecPoop').checked = false;
+      document.getElementById('editRecPee').checked = false;
+      document.getElementById('editRecDeleteBtn').classList.add('hidden');
+      openSheet('editRecordSheet');
+    }
+
+    function openEditRecordModal(id) {
+      const rec = appState.records.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById('editRecHeader').textContent = '기록 수정';
+      document.getElementById('editRecId').value = rec.id;
+      document.getElementById('editRecTime').value = rec.time;
+      document.getElementById('editRecMin').value = Math.floor((rec.feedSec || 0) / 60);
+      document.getElementById('editRecSec').value = (rec.feedSec || 0) % 60;
+      document.getElementById('editRecSide').value = rec.side || 'none';
+      document.getElementById('editRecPump').value = rec.pumpMl || 0;
+      document.getElementById('editRecPoop').checked = Boolean(rec.poop);
+      document.getElementById('editRecPee').checked = Boolean(rec.pee);
+      document.getElementById('editRecDeleteBtn').classList.remove('hidden');
+      openSheet('editRecordSheet');
+    }
+
+    function saveEditedRecord() {
+      const id = document.getElementById('editRecId').value;
+      const time = document.getElementById('editRecTime').value || getCurrentHHMM();
+      const m = Math.max(0, parseInt(document.getElementById('editRecMin').value || '0', 10));
+      const s = Math.max(0, Math.min(59, parseInt(document.getElementById('editRecSec').value || '0', 10)));
+      const feedSec = m * 60 + s;
+      const side = document.getElementById('editRecSide').value;
+      const pumpMl = Math.max(0, parseInt(document.getElementById('editRecPump').value || '0', 10));
+      const poop = document.getElementById('editRecPoop').checked;
+      const pee = document.getElementById('editRecPee').checked;
+
+      if (feedSec === 0 && pumpMl === 0 && !poop && !pee) {
+        showTossToast('수유 시간, 기저귀, 유축량 중 하나 이상을 입력해 주세요');
+        return;
+      }
+
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      if (id) {
+        const idx = appState.records.findIndex(r => r.id === id);
+        if (idx >= 0) {
+          appState.records[idx] = { ...appState.records[idx], time, feedSec, side, pumpMl, poop, pee };
+        }
+      } else {
+        appState.records.push({
+          id: `man_${Date.now()}`,
+          date: appState.selectedDate,
+          time,
+          feedSec,
+          side,
+          pumpMl,
+          poop,
+          pee
+        });
+      }
+
+      saveToStorage();
+      closeSheet('editRecordSheet');
+      renderEverything();
+      showTossToast(id ? '기록을 수정했어요' : '새 기록을 추가했어요', true);
+    }
+
+    function confirmDeleteEditedRecord() {
+      const id = document.getElementById('editRecId').value;
+      if (!id) return;
+      openConfirmDialog({
+        title: '이 기록을 삭제할까요?',
+        desc: '삭제한 뒤에도 하단 토스트에서 실행 취소할 수 있어요.',
+        confirmLabel: '삭제하기',
+        confirmVariant: 'danger',
+        onConfirm: () => {
+          triggerHaptic('success');
+          saveUndoSnapshot();
+          appState.records = appState.records.filter(r => r.id !== id);
+          saveToStorage();
+          closeSheet('editRecordSheet');
+          renderEverything();
+          showTossToast('기록을 삭제했어요', true);
+        }
+      });
+    }
+
+    // ----------------------------------------------------------------------
+    // 13. WHITEBOARD CAMERA COMPRESSION + GEMINI VISION OCR (2.5 -> 2.0 FALLBACK)
+    // ----------------------------------------------------------------------
+    function saveBoardApiKey() {
+      triggerHaptic('success');
+      appState.customApiKey = document.getElementById('boardApiKeyInput').value.trim();
+      saveToStorage();
+      renderApiKeyBadge();
+      showTossToast(appState.customApiKey ? '개인 Gemini API 키를 저장했어요' : 'API 키를 비웠어요');
+    }
+
+    function clearBoardApiKey() {
+      triggerHaptic('tap');
+      appState.customApiKey = '';
+      document.getElementById('boardApiKeyInput').value = '';
+      saveToStorage();
+      renderApiKeyBadge();
+      showTossToast('저장된 API 키를 삭제했어요');
+    }
+
+    function renderApiKeyBadge() {
+      const badge = document.getElementById('apiKeyStatusBadge');
+      const input = document.getElementById('boardApiKeyInput');
+      if (!badge || !input) return;
+      const hasKey = Boolean((appState.customApiKey || '').trim());
+      input.value = appState.customApiKey || '';
+      badge.textContent = hasKey ? '키 연결됨' : '미등록';
+      badge.style.backgroundColor = hasKey ? 'var(--green50)' : 'var(--elevated)';
+      badge.style.color = hasKey ? 'var(--green700)' : 'var(--muted)';
+    }
+
+    function compressGalaxyCameraPhoto(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxDim = 1400;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            resolve({
+              dataUrl: compressedDataUrl,
+              base64: compressedDataUrl.split(',')[1],
+              mimeType: 'image/jpeg'
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function onBoardPhotosSelected(event) {
+      const files = Array.from(event.target.files || []).slice(0, 2);
+      if (files.length === 0) return;
+
+      triggerHaptic('tap');
+      uploadedBoardImages = [];
+      const grid = document.getElementById('boardPreviewGrid');
+      grid.innerHTML = '';
+      grid.classList.remove('hidden');
+
+      for (const file of files) {
+        try {
+          const compressed = await compressGalaxyCameraPhoto(file);
+          uploadedBoardImages.push(compressed);
+          const box = document.createElement('div');
+          box.className = 'rounded-[1rem] overflow-hidden border h-36 flex items-center justify-center';
+          box.style.borderColor = 'var(--border)';
+          box.style.backgroundColor = 'var(--elevated)';
+          box.innerHTML = `<img src="${compressed.dataUrl}" alt="화이트보드 사진" class="w-full h-full object-contain" />`;
+          grid.appendChild(box);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      event.target.value = '';
+      if (uploadedBoardImages.length > 0) {
+        const cta = document.getElementById('boardAnalyzeCta');
+        cta.disabled = false;
+        cta.textContent = `AI로 화이트보드 분석하기 (${uploadedBoardImages.length}장)`;
+        analyzeBoardWithGemini();
+      }
+    }
+
+    async function analyzeBoardWithGemini() {
+      if (uploadedBoardImages.length === 0) return;
+
+      const cta = document.getElementById('boardAnalyzeCta');
+      const skeleton = document.getElementById('boardScanningSkeleton');
+      cta.disabled = true;
+      cta.innerHTML = `<span class="tds-btn-spinner"></span><span>AI가 손글씨를 분석하는 중...</span>`;
+      skeleton.classList.remove('hidden');
+
+      const apiKey = (appState.customApiKey || '').trim();
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+
+      const prompt = `당신은 신생아 완모·유축·기저귀 기록 화이트보드 사진을 판독하는 전문 AI입니다.
+첨부된 화이트보드 사진(1판 또는 좌·우 2단 보드)의 모든 줄을 시간순으로 읽어 JSON으로 반환하세요.
+
+[판독 규칙]
+1. date: 상단의 일자("15일", "16일", "17일" 등)를 읽어 "2026-12-XX" 형식으로 반환하세요. 없으면 "${appState.selectedDate}".
+2. totalDiapersOverride: "-> 기저귀 15개"처럼 총 기저귀 수가 따로 적혀 있으면 정수 반환, 없으면 null.
+3. entries 배열 각 항목:
+   - time: "1:50", "13:39", "21:40" -> "01:50", "13:39", "21:40" (HH:MM)
+   - feedMin: 수유 분 정수 ("7분 30초" -> 7, 수유 없이 "똥"만 있으면 0)
+   - feedSec: 수유 초 정수 ("7분 30초" -> 30, 없으면 0)
+   - side: "(왼)" 또는 "왼"이면 "left", "(오)" 또는 "오"이면 "right", 없으면 "none"
+   - poop: "똥" 또는 "대변"이 있으면 true
+   - pee: "쉬" 또는 "소변"이 있으면 true
+   - pumpMl: "유축100" 또는 "유축 100"이 있으면 100, 없으면 0`;
+
+      const parts = [{ text: prompt }];
+      uploadedBoardImages.forEach(img => {
+        parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } });
+      });
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              date: { type: 'STRING' },
+              totalDiapersOverride: { type: 'INTEGER', nullable: true },
+              entries: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    time: { type: 'STRING' },
+                    feedMin: { type: 'INTEGER' },
+                    feedSec: { type: 'INTEGER' },
+                    side: { type: 'STRING' },
+                    poop: { type: 'BOOLEAN' },
+                    pee: { type: 'BOOLEAN' },
+                    pumpMl: { type: 'INTEGER' }
+                  },
+                  required: ['time', 'feedMin', 'feedSec', 'side', 'poop', 'pee', 'pumpMl']
+                }
+              }
+            },
+            required: ['date', 'entries']
+          }
+        }
+      };
+
+      let aiResult = null;
+      for (const model of models) {
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) {
+            aiResult = JSON.parse(txt);
+            break;
+          }
+        } catch {}
+      }
+
+      skeleton.classList.add('hidden');
+      cta.disabled = false;
+      cta.textContent = `AI로 화이트보드 분석하기 (${uploadedBoardImages.length}장)`;
+
+      if (aiResult && Array.isArray(aiResult.entries) && aiResult.entries.length > 0) {
+        triggerHaptic('success');
+        wbDraft = {
+          date: aiResult.date || appState.selectedDate,
+          diaperOverride: typeof aiResult.totalDiapersOverride === 'number' ? aiResult.totalDiapersOverride : null,
+          rows: aiResult.entries.map(e => ({
+            time: e.time || '12:00',
+            feedSec: (Number(e.feedMin) || 0) * 60 + (Number(e.feedSec) || 0),
+            side: ['left', 'right', 'none'].includes(e.side) ? e.side : 'none',
+            poop: Boolean(e.poop),
+            pee: Boolean(e.pee),
+            pumpMl: Number(e.pumpMl) || 0
+          }))
+        };
+        openWbReviewBottomSheet(true);
+      } else {
+        wbDraft = {
+          date: appState.selectedDate,
+          diaperOverride: null,
+          rows: buildDec16Records().map(r => ({
+            time: r.time,
+            feedSec: r.feedSec,
+            side: r.side,
+            poop: r.poop,
+            pee: r.pee,
+            pumpMl: r.pumpMl
+          }))
+        };
+        openWbReviewBottomSheet(true);
+        showTossToast('오프라인 미리보기 모드예요. 아래에서 Gemini API 키를 저장하면 사진이 실시간 판독돼요.');
+      }
+    }
+
+    function fillSampleBoardText() {
+      triggerHaptic('tap');
+      document.getElementById('bulkShorthandTextarea').value =
+`06:40 7분 + 똥 + 유축100
+12:18 7분 30초
+13:39 6분(오) + 쉬
+16:00 7분(왼) + 똥
+16:50 똥
+17:25 10분(오)
+18:40 14분(오) + 쉬
+21:15 7분(왼) + 쉬
+21:40 7분(왼) + 똥`;
+    }
+
+    function parseBulkShorthandText() {
+      const text = document.getElementById('bulkShorthandTextarea').value || '';
+      const lines = text.split('\n');
+      const rows = [];
+      let ovTotal = null;
+
+      lines.forEach(line => {
+        const s = line.trim();
+        if (!s) return;
+
+        const diaperM = s.match(/기저귀\s*(\d+)\s*개?/);
+        if (diaperM) ovTotal = parseInt(diaperM[1], 10);
+
+        const timeM = s.match(/(\d{1,2})\s*:\s*(\d{2})/);
+        if (!timeM) return;
+
+        const hh = String(Math.min(23, parseInt(timeM[1], 10))).padStart(2, '0');
+        const mm = String(Math.min(59, parseInt(timeM[2], 10))).padStart(2, '0');
+        const rest = s.slice(timeM.index + timeM[0].length);
+
+        let feedSec = 0;
+        const durM = rest.match(/(\d+)\s*분(?:\s*(\d+)\s*초)?/);
+        if (durM) {
+          feedSec = (parseInt(durM[1], 10) || 0) * 60 + (parseInt(durM[2] || '0', 10) || 0);
+        }
+
+        let side = 'none';
+        if (/\(?\s*(왼|좌|L)\s*\)?/i.test(rest)) side = 'left';
+        else if (/\(?\s*(오|우|R)\s*\)?/i.test(rest)) side = 'right';
+
+        const poop = /(똥|대변)/.test(rest);
+        const pee = /(쉬|소변)/.test(rest);
+        let pumpMl = 0;
+        const pumpM = rest.match(/유축\s*(\d+)/);
+        if (pumpM) pumpMl = parseInt(pumpM[1], 10) || 0;
+
+        if (feedSec > 0 || poop || pee || pumpMl > 0) {
+          rows.push({ time: `${hh}:${mm}`, feedSec, side, poop, pee, pumpMl });
+        }
+      });
+
+      if (rows.length === 0) {
+        showTossToast('인식할 수 있는 시간/기록이 없어요. 예: 16:00 7분(왼) + 똥');
+        return;
+      }
+
+      triggerHaptic('success');
+      wbDraft = { date: appState.selectedDate, diaperOverride: ovTotal, rows };
+      openWbReviewBottomSheet(false);
+    }
+
+    function openWbReviewBottomSheet(showPinnedPhotos) {
+      const strip = document.getElementById('wbPinnedPhotoStrip');
+      const photoList = document.getElementById('wbPinnedPhotoList');
+
+      if (showPinnedPhotos && uploadedBoardImages.length > 0) {
+        strip.classList.remove('hidden');
+        photoList.innerHTML = uploadedBoardImages.map(img => `
+          <img src="${img.dataUrl}" alt="보관 사진" class="h-24 w-auto rounded-[10px] border object-contain shrink-0" style="border-color: var(--border);" />
+        `).join('');
+      } else {
+        strip.classList.add('hidden');
+      }
+
+      document.getElementById('wbModalDate').value = wbDraft.date;
+      document.getElementById('wbModalDiaperTotal').value = wbDraft.diaperOverride !== null ? wbDraft.diaperOverride : '';
+      renderWbModalRows();
+      openSheet('wbReviewSheet');
+    }
+
+    function renderWbModalRows() {
+      const feedCount = wbDraft.rows.filter(r => r.feedSec > 0).length;
+      const totalSec = wbDraft.rows.reduce((a, r) => a + r.feedSec, 0);
+      const totalPump = wbDraft.rows.reduce((a, r) => a + r.pumpMl, 0);
+
+      document.getElementById('wbModalSummaryBadge').textContent =
+        `모유 ${feedCount}회 (${fmtDurationKor(totalSec)}) · 유축 ${totalPump}ml`;
+
+      const saveBtn = document.getElementById('wbModalSaveBtn');
+      saveBtn.disabled = wbDraft.rows.length === 0;
+      saveBtn.textContent = `${wbDraft.rows.length}건 기록 저장하기`;
+
+      const container = document.getElementById('wbModalRowsContainer');
+      container.innerHTML = wbDraft.rows.map((r, idx) => {
+        const mins = Math.floor(r.feedSec / 60);
+        const secs = r.feedSec % 60;
+        return `
+          <div class="tds-sub-box p-3 flex flex-wrap items-center gap-1.5 st12 tabular-nums">
+            <input type="time" value="${r.time}" onchange="updateWbDraftItem(${idx}, 'time', this.value)"
+              class="h-8 px-2 rounded-[8px] border font-semibold w-[5.75rem]"
+              style="background-color: var(--canvas); border-color: var(--border); color: var(--foreground);" />
+
+            <div class="flex items-center gap-1">
+              <input type="number" min="0" max="120" value="${mins}" onchange="updateWbDraftDur(${idx}, this.value, ${secs})"
+                class="w-11 h-8 px-1 rounded-[8px] border font-semibold text-center"
+                style="background-color: var(--canvas); border-color: var(--border); color: var(--foreground);" />
+              <span>분</span>
+              <input type="number" min="0" max="59" value="${secs}" onchange="updateWbDraftDur(${idx}, ${mins}, this.value)"
+                class="w-11 h-8 px-1 rounded-[8px] border font-semibold text-center"
+                style="background-color: var(--canvas); border-color: var(--border); color: var(--foreground);" />
+              <span>초</span>
+            </div>
+
+            <select onchange="updateWbDraftItem(${idx}, 'side', this.value)"
+              class="h-8 px-2 rounded-[8px] border font-semibold"
+              style="background-color: var(--canvas); border-color: var(--border); color: var(--foreground);">
+              <option value="none" ${r.side === 'none' ? 'selected' : ''}>미지정</option>
+              <option value="left" ${r.side === 'left' ? 'selected' : ''}>왼</option>
+              <option value="right" ${r.side === 'right' ? 'selected' : ''}>오</option>
+            </select>
+
+            <label class="h-8 px-2 rounded-[8px] border flex items-center gap-1 font-semibold cursor-pointer"
+              style="background-color: var(--canvas); border-color: var(--border); color: var(--orange700);">
+              <input type="checkbox" ${r.poop ? 'checked' : ''} onchange="updateWbDraftItem(${idx}, 'poop', this.checked)" class="accent-orange-500" />
+              <span>똥</span>
+            </label>
+
+            <label class="h-8 px-2 rounded-[8px] border flex items-center gap-1 font-semibold cursor-pointer"
+              style="background-color: var(--canvas); border-color: var(--border); color: var(--teal700);">
+              <input type="checkbox" ${r.pee ? 'checked' : ''} onchange="updateWbDraftItem(${idx}, 'pee', this.checked)" class="accent-teal-500" />
+              <span>쉬</span>
+            </label>
+
+            <div class="flex items-center gap-1">
+              <span style="color: var(--purple700);">유축</span>
+              <input type="number" min="0" max="500" step="5" value="${r.pumpMl}" onchange="updateWbDraftItem(${idx}, 'pumpMl', Number(this.value))"
+                class="w-14 h-8 px-1.5 rounded-[8px] border font-semibold text-right"
+                style="background-color: var(--canvas); border-color: var(--border); color: var(--foreground);" />
+              <span>ml</span>
+            </div>
+
+            <button type="button" onclick="removeWbDraftItem(${idx})" aria-label="항목 삭제" class="ml-auto p-1" style="color: var(--muted);">
+              ${ICONS.close}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateWbDraftItem(idx, key, val) {
+      if (!wbDraft.rows[idx]) return;
+      wbDraft.rows[idx][key] = val;
+      renderWbModalRows();
+    }
+
+    function updateWbDraftDur(idx, m, s) {
+      if (!wbDraft.rows[idx]) return;
+      wbDraft.rows[idx].feedSec = Math.max(0, parseInt(m || '0', 10)) * 60 + Math.max(0, Math.min(59, parseInt(s || '0', 10)));
+      renderWbModalRows();
+    }
+
+    function appendWbDraftItem() {
+      triggerHaptic('tap');
+      wbDraft.rows.push({ time: getCurrentHHMM(), feedSec: 600, side: 'none', poop: false, pee: false, pumpMl: 0 });
+      renderWbModalRows();
+    }
+
+    function removeWbDraftItem(idx) {
+      triggerHaptic('tap');
+      wbDraft.rows.splice(idx, 1);
+      renderWbModalRows();
+    }
+
+    function commitWbDrafts() {
+      triggerHaptic('success');
+      saveUndoSnapshot();
+      const targetDate = document.getElementById('wbModalDate').value || appState.selectedDate;
+      const overwrite = document.getElementById('wbModalOverwrite').checked;
+      const ovRaw = document.getElementById('wbModalDiaperTotal').value.trim();
+
+      if (overwrite) {
+        appState.records = appState.records.filter(r => r.date !== targetDate);
+        delete appState.diaperOverrides[targetDate];
+      }
+
+      if (ovRaw !== '' && !isNaN(Number(ovRaw))) {
+        appState.diaperOverrides[targetDate] = Math.max(0, parseInt(ovRaw, 10));
+      }
+
+      wbDraft.rows.forEach((r, i) => {
+        appState.records.push({
+          id: `wb_${Date.now()}_${i}`,
+          date: targetDate,
+          time: r.time || '12:00',
+          feedSec: Number(r.feedSec) || 0,
+          side: r.side || 'none',
+          poop: Boolean(r.poop),
+          pee: Boolean(r.pee),
+          pumpMl: Number(r.pumpMl) || 0
+        });
+      });
+
+      appState.selectedDate = targetDate;
+      appState.statsSelectedDate = targetDate;
+      saveToStorage();
+      closeSheet('wbReviewSheet');
+      switchMainTab('home');
+      renderEverything();
+      showTossToast(`${targetDate} 화이트보드 기록 ${wbDraft.rows.length}건을 저장했어요`, true);
+    }
+
+    // ----------------------------------------------------------------------
+    // 14. RENDER HOME TAB & LISTROWS (100% VECTOR SVG ASSETS)
+    // ----------------------------------------------------------------------
+    function renderHomeTab() {
+      renderDateSegmentedControl();
+      const selDate = appState.selectedDate;
+      const stats = getStatsForDate(selDate);
+
+      const lastFeed = stats.feeds[stats.feeds.length - 1];
+      const progressBar = document.getElementById('hungerProgressBar');
+      if (lastFeed) {
+        const lastMins = timeToMins(lastFeed.time);
+        const nowD = new Date();
+        const nowMins = nowD.getHours() * 60 + nowD.getMinutes();
+        const diffMins = nowMins >= lastMins ? (nowMins - lastMins) : (1440 - lastMins + nowMins);
+
+        document.getElementById('heroElapsedText').textContent = `${fmtGapKor(diffMins)} 지났어요`;
+
+        const pct = Math.min(100, Math.round((diffMins / 150) * 100));
+        progressBar.style.width = `${pct}%`;
+
+        const statusBadge = document.getElementById('heroStatusBadge');
+        if (diffMins >= 150) {
+          statusBadge.textContent = '수유 권장';
+          statusBadge.style.backgroundColor = 'var(--red50)';
+          statusBadge.style.color = 'var(--danger)';
+          progressBar.style.backgroundColor = 'var(--red500)';
+        } else if (diffMins >= 90) {
+          statusBadge.textContent = '수유 적기';
+          statusBadge.style.backgroundColor = 'var(--weak-background)';
+          statusBadge.style.color = 'var(--weak-foreground)';
+          progressBar.style.backgroundColor = 'var(--primary)';
+        } else {
+          statusBadge.textContent = '여유 있음';
+          statusBadge.style.backgroundColor = 'var(--green50)';
+          statusBadge.style.color = 'var(--green700)';
+          progressBar.style.backgroundColor = 'var(--green500)';
+        }
+
+        const dirLabel = lastFeed.side === 'left' ? '왼쪽(왼)' : (lastFeed.side === 'right' ? '오른쪽(오)' : '');
+        const extras = [];
+        if (lastFeed.poop) extras.push('똥');
+        if (lastFeed.pee) extras.push('쉬');
+        if (lastFeed.pumpMl > 0) extras.push(`유축 ${lastFeed.pumpMl}ml`);
+        document.getElementById('heroGuideMessage').textContent =
+          `직전 ${lastFeed.time} ${dirLabel} ${fmtDurationKor(lastFeed.feedSec)} 수유${extras.length ? ` (+${extras.join(', ')})` : ''} 완료`;
+      } else {
+        document.getElementById('heroElapsedText').textContent = '첫 수유 대기 중';
+        progressBar.style.width = '0%';
+        document.getElementById('heroGuideMessage').textContent = '오늘 첫 모유수유 타이머를 시작하거나 화이트보드를 올려주세요.';
+      }
+
+      const allSided = [...appState.records]
+        .filter(r => r.feedSec > 0 && (r.side === 'left' || r.side === 'right'))
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+      let recSide = 'right';
+      if (allSided.length > 0 && allSided[allSided.length - 1].side === 'right') {
+        recSide = 'left';
+      }
+
+      const nextSideBadge = document.getElementById('heroNextSideBadge');
+      nextSideBadge.textContent = recSide === 'right' ? '오른쪽 (오) 추천' : '왼쪽 (왼) 추천';
+      nextSideBadge.style.backgroundColor = recSide === 'right' ? 'var(--red50)' : 'var(--weak-background)';
+      nextSideBadge.style.color = recSide === 'right' ? 'var(--danger)' : 'var(--weak-foreground)';
+
+      document.getElementById('leftRecTag').classList.toggle('hidden', recSide !== 'left');
+      document.getElementById('rightRecTag').classList.toggle('hidden', recSide !== 'right');
+
+      document.getElementById('cardFeedCountBadge').textContent = `${stats.feedCount}회`;
+      animateRollingNumber(document.getElementById('cardFeedDuration'), stats.totalFeedSec, s => fmtDurationKor(s));
+      document.getElementById('cardFeedSides').textContent = `왼 ${fmtDurationKor(stats.leftSec)} · 오 ${fmtDurationKor(stats.rightSec)}`;
+
+      animateRollingNumber(document.getElementById('cardDiaperTotal'), stats.totalDiapers, n => `${n}개`);
+      document.getElementById('cardDiaperSplit').textContent = `똥 ${stats.poopCount}회 · 쉬 ${stats.peeCount}회`;
+
+      document.getElementById('cardPumpCount').textContent = `${stats.pumpCount}회`;
+      animateRollingNumber(document.getElementById('cardPumpMl'), stats.totalPumpMl, ml => `${ml}ml`);
+
+      document.getElementById('cardAvgGap').textContent = stats.avgGapMin > 0 ? fmtGapKor(stats.avgGapMin) : '-';
+      document.getElementById('cardUnspecInfo').textContent = `방향 미지정 ${stats.noneCount}회`;
+
+      const dObj = new Date(selDate + 'T00:00:00');
+      const koDays = ['일', '월', '화', '수', '목', '금', '토'];
+      document.getElementById('timelineTitle').textContent = `${dObj.getMonth() + 1}월 ${dObj.getDate()}일 (${koDays[dObj.getDay()]}) 타임라인`;
+
+      const ovAlert = document.getElementById('diaperOverrideAlert');
+      if (stats.hasOverride) {
+        ovAlert.classList.remove('hidden');
+        document.getElementById('diaperOverrideAlertText').textContent = `화이트보드 총 기저귀 ${stats.totalDiapers}개 메모가 반영되었어요`;
+      } else {
+        ovAlert.classList.add('hidden');
+      }
+
+      const isBoard = appState.timelineMode === 'board';
+      const btnList = document.getElementById('viewBtnList');
+      const btnBoard = document.getElementById('viewBtnBoard');
+      btnList.style.backgroundColor = !isBoard ? 'var(--canvas)' : 'transparent';
+      btnList.style.color = !isBoard ? 'var(--foreground)' : 'var(--muted)';
+      btnBoard.style.backgroundColor = isBoard ? 'var(--canvas)' : 'transparent';
+      btnBoard.style.color = isBoard ? 'var(--foreground)' : 'var(--muted)';
+
+      document.getElementById('timelineListContainer').classList.toggle('hidden', isBoard);
+      document.getElementById('timelineBoardContainer').classList.toggle('hidden', !isBoard);
+
+      renderTimelineListRows(stats.rows);
+      renderTimelineBoardText(selDate, stats.rows, stats.hasOverride ? stats.totalDiapers : null);
+    }
+
+    function setTimelineDisplayMode(mode) {
+      triggerHaptic('tick');
+      appState.timelineMode = mode;
+      saveToStorage();
+      renderHomeTab();
+    }
+
+    function renderTimelineListRows(rows) {
+      const container = document.getElementById('timelineListContainer');
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center t7" style="color: var(--muted);">아직 기록이 없어요. 위 버튼이나 화이트보드로 기록해 보세요.</div>`;
+        return;
+      }
+
+      let prevFeedMins = null;
+      container.innerHTML = rows.map(rec => {
+        const hasFeed = (rec.feedSec || 0) > 0;
+        let gapBadge = '';
+        if (hasFeed) {
+          const curM = timeToMins(rec.time);
+          if (prevFeedMins !== null && curM > prevFeedMins) {
+            gapBadge = `텀 ${fmtGapKor(curM - prevFeedMins)}`;
+          }
+          prevFeedMins = curM;
+        }
+
+        let assetSvg = ASSETS.nursingGeneral();
+        let iconBg = 'var(--weak-background)';
+        if (!hasFeed) {
+          if (rec.pumpMl > 0) { assetSvg = ASSETS.pumping(); iconBg = 'var(--purple50)'; }
+          else if (rec.poop && rec.pee) { assetSvg = ASSETS.bothDiaper(); iconBg = 'var(--green50)'; }
+          else if (rec.poop) { assetSvg = ASSETS.poop(); iconBg = 'var(--orange50)'; }
+          else { assetSvg = ASSETS.pee(); iconBg = 'var(--teal50)'; }
+        } else if (rec.side === 'left') {
+          assetSvg = ASSETS.nursingLeft();
+          iconBg = 'var(--weak-background)';
+        } else if (rec.side === 'right') {
+          assetSvg = ASSETS.nursingRight();
+          iconBg = 'var(--red50)';
+        }
+
+        let title = hasFeed ? `모유수유 ${fmtDurationKor(rec.feedSec)}` : '기저귀 · 유축';
+        if (!hasFeed && rec.pumpMl > 0) title = `유축 ${rec.pumpMl}ml`;
+        else if (!hasFeed && rec.poop && rec.pee) title = '기저귀 (똥 + 쉬)';
+        else if (!hasFeed && rec.poop) title = '기저귀 (똥)';
+        else if (!hasFeed && rec.pee) title = '기저귀 (쉬)';
+
+        const badges = [];
+        if (hasFeed && rec.side === 'left') badges.push(`<span class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">왼</span>`);
+        if (hasFeed && rec.side === 'right') badges.push(`<span class="tds-badge tds-badge-xs" style="background-color: var(--red50); color: var(--danger);">오</span>`);
+        if (rec.poop && (hasFeed || rec.pumpMl > 0)) badges.push(`<span class="tds-badge tds-badge-xs" style="background-color: var(--orange50); color: var(--orange700);">똥</span>`);
+        if (rec.pee && (hasFeed || rec.pumpMl > 0)) badges.push(`<span class="tds-badge tds-badge-xs" style="background-color: var(--teal50); color: var(--teal700);">쉬</span>`);
+        if (rec.pumpMl > 0 && hasFeed) badges.push(`<span class="tds-badge tds-badge-xs" style="background-color: var(--purple50); color: var(--purple700);">유축 ${rec.pumpMl}ml</span>`);
+
+        return `
+          <div onclick="openEditRecordModal('${rec.id}')" class="tds-list-row">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-[14px] p-2 flex items-center justify-center shrink-0" style="background-color: ${iconBg};">
+                ${assetSvg}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="t6 tabular-nums" style="color: var(--foreground);">${title}</span>
+                  ${badges.join('')}
+                </div>
+                <div class="flex items-center gap-1.5 st12 mt-0.5 tabular-nums" style="color: var(--muted);">
+                  <span>${rec.time}</span>
+                  ${gapBadge ? `<span>·</span><span style="color: var(--body);">${gapBadge}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <span class="shrink-0" style="color: var(--muted);">${ICONS.chevronRight}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTimelineBoardText(dateStr, rows, ovDiaperTotal) {
+      const box = document.getElementById('timelineBoardContainer');
+      const dayNum = parseInt(dateStr.split('-')[2], 10);
+      if (rows.length === 0) {
+        box.innerHTML = `<p class="text-center py-3 st12" style="color: var(--muted);">기록이 없습니다.</p>`;
+        return;
+      }
+
+      const lines = rows.map((rec, i) => {
+        const parts = [];
+        if (rec.feedSec > 0) {
+          const dir = rec.side === 'left' ? '(왼)' : (rec.side === 'right' ? '(오)' : '');
+          parts.push(`${fmtDurationKor(rec.feedSec)}${dir}`);
+        }
+        if (rec.poop) parts.push('똥');
+        if (rec.pee) parts.push('쉬');
+        if (rec.pumpMl > 0) parts.push(`유축 ${rec.pumpMl}`);
+
+        const tClean = rec.time.startsWith('0') ? rec.time.slice(1) : rec.time;
+        const ovSuffix = (i === 1 && ovDiaperTotal !== null) ? `  → 기저귀 ${ovDiaperTotal}개` : '';
+        return `
+          <div class="flex items-center gap-4 py-1.5 border-b last:border-none" style="border-color: var(--border);">
+            <span class="w-12 font-bold" style="color: var(--body);">${tClean}</span>
+            <span class="font-semibold" style="color: var(--foreground);">${parts.join(' + ')}${ovSuffix}</span>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="font-bold pb-1.5 mb-1 border-b" style="color: var(--primary); border-color: var(--border);">${dayNum}일 화이트보드 원문 표기</div>
+        ${lines}
+      `;
+    }
+
+    // ----------------------------------------------------------------------
+    // 15. RENDER STATS & GROWTH TAB
+    // ----------------------------------------------------------------------
+    function renderStatsAndGrowthTab() {
+      const allDates = Array.from(new Set(['2026-12-15', '2026-12-16', ...appState.records.map(r => r.date)])).sort();
+      const recent7 = allDates.slice(-7);
+      const activeStatDate = recent7.includes(appState.statsSelectedDate) ? appState.statsSelectedDate : recent7[recent7.length - 1];
+
+      const summaries = recent7.map(d => ({ date: d, ...getStatsForDate(d) }));
+      const selectedSummary = summaries.find(s => s.date === activeStatDate) || summaries[summaries.length - 1];
+
+      const [, sM, sD] = selectedSummary.date.split('-');
+      document.getElementById('statsHighlightHeadline').textContent =
+        `${Number(sM)}월 ${Number(sD)}일 · ${fmtDurationKor(selectedSummary.totalFeedSec)} (${selectedSummary.feedCount}회)`;
+
+      const maxFeedSec = Math.max(60 * 60, ...summaries.map(s => s.totalFeedSec));
+      const barChart = document.getElementById('sevenDayBarChart');
+      barChart.innerHTML = summaries.map(s => {
+        const pct = Math.max(12, Math.round((s.totalFeedSec / maxFeedSec) * 100));
+        const [, mm, dd] = s.date.split('-');
+        const isSelected = s.date === activeStatDate;
+        return `
+          <button type="button" onclick="selectStatsBarDate('${s.date}')"
+            class="flex-1 h-full flex flex-col items-center justify-end gap-1.5 focus:outline-none touch-manipulation">
+            <span class="st13 tabular-nums" style="color: ${isSelected ? 'var(--primary)' : 'var(--muted)'};">
+              ${Math.round(s.totalFeedSec / 60)}분
+            </span>
+            <div class="w-full max-w-[2.25rem] rounded-t-[0.625rem] transition-all duration-300"
+              style="height: ${pct}%; background-color: ${isSelected ? 'var(--primary)' : 'var(--blue100)'};"></div>
+            <span class="st12 font-semibold tabular-nums" style="color: ${isSelected ? 'var(--foreground)' : 'var(--muted)'};">
+              ${Number(mm)}/${Number(dd)}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      let totL = 0, cntL = 0, totR = 0, cntR = 0;
+      appState.records.forEach(r => {
+        if (r.feedSec > 0 && r.side === 'left') { totL += r.feedSec; cntL++; }
+        if (r.feedSec > 0 && r.side === 'right') { totR += r.feedSec; cntR++; }
+      });
+      const totSided = totL + totR;
+      const pctL = totSided > 0 ? Math.round((totL / totSided) * 100) : 50;
+      const pctR = totSided > 0 ? 100 - pctL : 50;
+
+      document.getElementById('balanceRatioText').textContent = `왼 ${pctL}% : 오 ${pctR}%`;
+      document.getElementById('statsLeftBar').style.width = `${pctL}%`;
+      document.getElementById('statsRightBar').style.width = `${pctR}%`;
+      document.getElementById('statsLeftDetail').textContent = `왼쪽 총 ${fmtDurationKor(totL)} (${cntL}회)`;
+      document.getElementById('statsRightDetail').textContent = `오른쪽 총 ${fmtDurationKor(totR)} (${cntR}회)`;
+
+      document.getElementById('statsDiaperPumpList').innerHTML = summaries.slice().reverse().map(s => {
+        const [, mm, dd] = s.date.split('-');
+        return `
+          <div class="tds-sub-box px-4 py-3 flex items-center justify-between st12">
+            <span class="font-bold" style="color: var(--foreground);">${Number(mm)}월 ${Number(dd)}일</span>
+            <span style="color: var(--body);">
+              똥 ${s.poopCount}회 · 쉬 ${s.peeCount}회 (총 ${s.totalDiapers}개) · 유축 ${s.totalPumpMl}ml
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      renderWeeklyWeightSection();
+    }
+
+    function selectStatsBarDate(d) {
+      triggerHaptic('tick');
+      appState.statsSelectedDate = d;
+      renderStatsAndGrowthTab();
+    }
+
+    function renderWeeklyWeightSection() {
+      const sorted = [...appState.weights].sort((a, b) => a.week - b.week);
+      const gainBadge = document.getElementById('weightGainBadge');
+      if (sorted.length >= 2) {
+        const prev = sorted[sorted.length - 2];
+        const curr = sorted[sorted.length - 1];
+        const diffG = Math.round((curr.kg - prev.kg) * 1000);
+        const days = Math.max(1, Math.round((new Date(curr.date) - new Date(prev.date)) / 86400000));
+        const gPerDay = (diffG / days).toFixed(1);
+        document.getElementById('weightGainHeadline').textContent = `일평균 +${gPerDay}g 증가 중이에요`;
+        gainBadge.textContent = Number(gPerDay) >= 20 ? `정상 성장 +${gPerDay}g/일` : `성장 추적 중 +${gPerDay}g/일`;
+      }
+
+      const box = document.getElementById('weightLineChartBox');
+      const W = 420, H = 175;
+      const padL = 38, padR = 18, padT = 22, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const birthKg = Number(appState.profile.birthWeightKg) || 3.25;
+      const maxWeek = Math.max(6, ...sorted.map(w => w.week));
+      const minKg = Number((birthKg - 0.25).toFixed(1));
+      const maxKg = Number((birthKg + maxWeek * 0.26 + 0.3).toFixed(1));
+
+      const xFn = w => padL + (w / maxWeek) * plotW;
+      const yFn = kg => padT + plotH - ((kg - minKg) / (maxKg - minKg)) * plotH;
+
+      const linePts = sorted.map(s => `${xFn(s.week).toFixed(1)},${yFn(s.kg).toFixed(1)}`).join(' ');
+      const circles = sorted.map(s => {
+        const cx = xFn(s.week).toFixed(1);
+        const cy = yFn(s.kg).toFixed(1);
+        return `
+          <circle cx="${cx}" cy="${cy}" r="5" fill="#3182f6" stroke="#ffffff" stroke-width="2" />
+          <text x="${cx}" y="${Number(cy) - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#3182f6">${Number(s.kg).toFixed(2)}kg</text>
+        `;
+      }).join('');
+
+      const xTicks = [];
+      for (let w = 0; w <= maxWeek; w++) {
+        xTicks.push(`<text x="${xFn(w).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" fill="#8b95a1">${w === 0 ? '출생' : w + '주'}</text>`);
+      }
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+          <line x1="${padL}" y1="${yFn(birthKg).toFixed(1)}" x2="${W - padR}" y2="${yFn(birthKg).toFixed(1)}" stroke="#d1d6db" stroke-dasharray="3 3" />
+          <polyline points="${linePts}" fill="none" stroke="#3182f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${circles}
+          ${xTicks.join('')}
+        </svg>
+      `;
+
+      const desc = [...appState.weights].sort((a, b) => b.week - a.week);
+      document.getElementById('weightRowsContainer').innerHTML = desc.map((w, idx) => {
+        const prev = desc[idx + 1];
+        let badge = `<span class="tds-badge tds-badge-xs" style="background-color: var(--elevated); color: var(--body);">출생</span>`;
+        if (prev) {
+          const diffG = Math.round((w.kg - prev.kg) * 1000);
+          badge = `<span class="tds-badge tds-badge-xs tabular-nums" style="background-color: var(--green50); color: var(--green700);">+${diffG}g</span>`;
+        }
+        return `
+          <div class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="t6" style="color: var(--foreground);">${w.week === 0 ? '출생 시 (0주차)' : `생후 ${w.week}주차`}</span>
+                ${badge}
+              </div>
+              <span class="st12 block mt-0.5 tabular-nums" style="color: var(--muted);">${w.date} ${w.memo ? `· ${w.memo}` : ''}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="t5 tabular-nums" style="color: var(--foreground);">${Number(w.kg).toFixed(2)}kg</span>
+              <button type="button" onclick="confirmDeleteWeight('${w.id}')" aria-label="몸무게 삭제" class="p-1" style="color: var(--muted);">
+                ${ICONS.close}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveWeeklyWeight() {
+      const week = parseInt(document.getElementById('weightWeekSel').value, 10);
+      const date = document.getElementById('weightDateSel').value || appState.selectedDate;
+      const kg = parseFloat(document.getElementById('weightKgVal').value);
+      const memo = document.getElementById('weightMemoVal').value.trim();
+
+      if (!kg || kg <= 0) {
+        showTossToast('몸무게(kg)를 입력해 주세요');
+        return;
+      }
+
+      triggerHaptic('success');
+      const idx = appState.weights.findIndex(w => w.week === week);
+      if (idx >= 0) appState.weights[idx] = { id: `w_${week}`, week, date, kg, memo };
+      else appState.weights.push({ id: `w_${Date.now()}`, week, date, kg, memo });
+
+      if (week === 0) appState.profile.birthWeightKg = kg;
+      saveToStorage();
+      closeSheet('weightAddSheet');
+      renderStatsAndGrowthTab();
+      showTossToast(`생후 ${week}주차 몸무게(${kg}kg)를 저장했어요`);
+    }
+
+    function confirmDeleteWeight(id) {
+      openConfirmDialog({
+        title: '몸무게 기록을 삭제할까요?',
+        desc: '선택한 주차의 몸무게 기록이 성장 곡선에서 제외됩니다.',
+        confirmLabel: '삭제하기',
+        confirmVariant: 'danger',
+        onConfirm: () => {
+          triggerHaptic('success');
+          appState.weights = appState.weights.filter(w => w.id !== id);
+          saveToStorage();
+          renderStatsAndGrowthTab();
+          showTossToast('몸무게 기록을 삭제했어요');
+        }
+      });
+    }
+
+    // ----------------------------------------------------------------------
+    // 16. RENDER GUIDE TAB
+    // ----------------------------------------------------------------------
+    function renderGuideTab() {
+      const stats = getStatsForDate(appState.selectedDate);
+      document.getElementById('guideDynamicTitle').textContent =
+        `대변 ${stats.poopCount}회 · 모유 ${stats.feedCount}회로 섭취량이 ${stats.poopCount >= 3 ? '아주 좋아요' : '기록 중이에요'}`;
+      document.getElementById('guideDynamicDesc').textContent =
+        `현재 선택된 날짜 기준 총 모유수유 ${fmtDurationKor(stats.totalFeedSec)}, 유축 ${stats.totalPumpMl}ml, 기저귀 총 ${stats.totalDiapers}개가 기록되었습니다.`;
+
+      document.getElementById('guideWeeksAccordion').innerHTML = EXCLUSIVE_GUIDES.map((g, i) => `
+        <details ${i === 2 ? 'open' : ''} class="tds-sub-box overflow-hidden">
+          <summary class="px-4 py-3.5 t6 cursor-pointer flex items-center justify-between list-none touch-manipulation" style="color: var(--foreground);">
+            <span>${g.title}</span>
+            <span style="color: var(--muted);">${ICONS.chevronDown}</span>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t t7 space-y-1" style="border-color: var(--border); color: var(--body);">
+            <p><strong style="color: var(--foreground);">권장 수유:</strong> ${g.feeds}</p>
+            <p><strong style="color: var(--foreground);">수유 시간:</strong> ${g.duration}</p>
+            <p><strong style="color: var(--foreground);">기저귀 기준:</strong> ${g.diapers}</p>
+            <div class="mt-2 p-3 rounded-[0.75rem] st12 flex items-start gap-2" style="background-color: var(--canvas); color: var(--body);">
+              <span class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--primary);">${ICONS.info}</span>
+              <span>${g.tip}</span>
+            </div>
+          </div>
+        </details>
+      `).join('');
+    }
+
+    // ----------------------------------------------------------------------
+    // 17. SETTINGS, SUMMARY COPY & TAB SWITCHING
+    // ----------------------------------------------------------------------
+    function renderTopHeader() {
+      document.getElementById('topBabyName').textContent = appState.profile.name || '보드맘 베이비로그';
+      const birth = new Date((appState.profile.birthDate || '2026-12-01') + 'T00:00:00');
+      const ref = new Date((appState.selectedDate || '2026-12-16') + 'T00:00:00');
+      const days = Math.max(1, Math.floor((ref - birth) / 86400000) + 1);
+      const weeks = Math.max(1, Math.ceil(days / 7));
+      document.getElementById('topWeekBadge').textContent = `생후 ${weeks}주차`;
+      document.getElementById('topSubLabel').textContent = `D+${days}일 · 완모·유축 화이트보드`;
+    }
+
+    function saveSettingsSheet() {
+      triggerHaptic('success');
+      appState.profile.name = document.getElementById('profName').value.trim() || '보드맘 베이비로그';
+      appState.profile.birthDate = document.getElementById('profBirth').value || '2026-12-01';
+      appState.profile.birthWeightKg = parseFloat(document.getElementById('profBirthKg').value) || 3.25;
+      appState.hapticsEnabled = document.getElementById('settingHapticCheck').checked;
+      saveToStorage();
+      closeSheet('settingsSheet');
+      renderEverything();
+      showTossToast('설정을 저장했어요');
+    }
+
+    function copyPediatricSummary() {
+      triggerHaptic('tap');
+      const s = getStatsForDate(appState.selectedDate);
+      const summaryText =
+`[${appState.profile.name} · ${appState.selectedDate} 육아 요약]
+• 모유수유: 총 ${s.feedCount}회 (${fmtDurationKor(s.totalFeedSec)})
+  - 왼쪽(왼): ${fmtDurationKor(s.leftSec)} (${s.leftCount}회)
+  - 오른쪽(오): ${fmtDurationKor(s.rightSec)} (${s.rightCount}회)
+  - 방향 미지정: ${fmtDurationKor(s.noneSec)} (${s.noneCount}회)
+• 유축량: 총 ${s.totalPumpMl}ml (${s.pumpCount}회)
+• 기저귀: 총 ${s.totalDiapers}개 (대변/똥 ${s.poopCount}회, 소변/쉬 ${s.peeCount}회)`;
+
+      const ta = document.createElement('textarea');
+      ta.value = summaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showTossToast('소아과 진료용 요약 텍스트를 복사했어요');
+    }
+
+    function exportAllJson() {
+      triggerHaptic('tap');
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `boardmom_${appState.selectedDate}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showTossToast('JSON 백업 파일을 다운로드했어요');
+    }
+
+    function importAllJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.records)) {
+            triggerHaptic('success');
+            appState = { ...getInitialState(), ...parsed };
+            saveToStorage();
+            applyThemeAndFontUI();
+            renderEverything();
+            showTossToast('백업 데이터를 복원했어요');
+          } else {
+            showTossToast('올바른 백업 파일이 아니에요');
+          }
+        } catch {
+          showTossToast('파일을 읽는 중 오류가 발생했어요');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmResetToSampleWhiteboard() {
+      openConfirmDialog({
+        title: '화이트보드 원본으로 초기화할까요?',
+        desc: '새로 추가한 기록이 모두 지워지고 12월 15일·16일 원본 화이트보드 데이터로 되돌아갑니다.',
+        confirmLabel: '초기화하기',
+        confirmVariant: 'danger',
+        onConfirm: () => {
+          triggerHaptic('success');
+          appState = getInitialState();
+          saveToStorage();
+          applyThemeAndFontUI();
+          renderEverything();
+          showTossToast('12/15 · 12/16 화이트보드 원본으로 초기화했어요');
+        }
+      });
+    }
+
+    function renderBottomNavIcons() {
+      document.getElementById('navIcon-home').innerHTML = ICONS.navHome(currentTab === 'home');
+      document.getElementById('navIcon-board').innerHTML = ICONS.navBoard(currentTab === 'board');
+      document.getElementById('navIcon-stats').innerHTML = ICONS.navStats(currentTab === 'stats');
+      document.getElementById('navIcon-guide').innerHTML = ICONS.navGuide(currentTab === 'guide');
+    }
+
+    function switchMainTab(tab) {
+      triggerHaptic('tick');
+      currentTab = tab;
+      ['home', 'board', 'stats', 'guide'].forEach(t => {
+        const view = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        const isTarget = t === tab;
+        view.classList.toggle('hidden', !isTarget);
+        nav.style.color = isTarget ? 'var(--primary)' : 'var(--muted)';
+      });
+      renderBottomNavIcons();
+
+      if (tab === 'home') renderHomeTab();
+      if (tab === 'board') renderApiKeyBadge();
+      if (tab === 'stats') renderStatsAndGrowthTab();
+      if (tab === 'guide') renderGuideTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderEverything() {
+      renderTopHeader();
+      renderBottomNavIcons();
+      renderBreastStopwatchUI();
+      renderHomeTab();
+      renderApiKeyBadge();
+      if (currentTab === 'stats') renderStatsAndGrowthTab();
+      if (currentTab === 'guide') renderGuideTab();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      mountStaticVectorAssets();
+      loadFromStorage();
+      applyThemeAndFontUI();
+      initBottomSheetDragGestures();
+      renderEverything();
+      setInterval(tickBreastStopwatch, 1000);
+      window.addEventListener('resize', positionDateSegmentedPill);
+    });
+  </script>
+</body>
+</html>
