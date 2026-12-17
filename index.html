@@ -2322,8 +2322,10 @@ function showToast(msg, onUndo = null, actionLabel = '실행 취소') {
       return arr;
     }
 
-    function getSortedWeights() {
-      return [...state.weights].sort((a, b) => a.date.localeCompare(b.date) || (a.isBirth ? -1 : 1));
+function getSortedWeights() {
+      return [...state.weights].sort((a, b) =>
+        a.date.localeCompare(b.date) || (a.isBirth === b.isBirth ? 0 : (a.isBirth ? -1 : 1))
+      );
     }
 
     function getWeightStats() {
