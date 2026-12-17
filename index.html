@@ -964,6 +964,42 @@
         <button type="button" id="statsResetBtn" onclick="confirmResetToSampleWhiteboard()" class="tds-btn tds-btn-large tds-btn-weak-red w-full">
         </button>
       </section>
+      <!-- 하루/주차 분석 리포트 + 코칭 + 사진(PNG) 내보내기 -->
+      <section id="dailyWeeklyReportCard" class="tds-card space-y-4 tabular-nums">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="tds-badge tds-badge-xs" style="background-color: var(--weak-background); color: var(--weak-foreground);">하루 몰아올리기 · 일자/주차 분석</span>
+            <h2 id="reportMainTitle" class="t4 mt-1.5" style="color: var(--foreground);">12월 16일 하루 분석 리포트</h2>
+            <p id="reportSubMeta" class="st12 mt-0.5" style="color: var(--body);">주차 기준 · 누적 기록 요약</p>
+          </div>
+          <div class="p-1 rounded-[11px] flex items-center gap-1 shrink-0" style="background-color: var(--elevated);">
+            <button type="button" id="reportScopeDayBtn" onclick="setReportScope('day')"
+              class="px-2.5 py-1.5 rounded-[8px] st12 font-semibold touch-manipulation">
+              일자별
+            </button>
+            <button type="button" id="reportScopeWeekBtn" onclick="setReportScope('week')"
+              class="px-2.5 py-1.5 rounded-[8px] st12 font-semibold touch-manipulation">
+              주차별
+            </button>
+          </div>
+        </div>
+
+        <!-- 일자별 / 주차별 요약 수치 박스 -->
+        <div id="reportMetricsBox" class="tds-sub-box p-3.5 space-y-2 st12" style="color: var(--body);"></div>
+
+        <!-- 코칭 4종: 분석 결과 / 잘하고 있는 점 / 추천 팁 / 주의·유의할 점 -->
+        <div id="reportCoachingBlocks" class="space-y-2.5"></div>
+
+        <!-- 분석 결과를 사진(PNG)으로 저장 -->
+        <div class="pt-1 space-y-2">
+          <button type="button" onclick="downloadReportPng()" class="tds-btn tds-btn-xlarge tds-btn-primary w-full">
+            분석 결과 사진(PNG)으로 저장하기
+          </button>
+          <p class="st12 text-center" style="color: var(--muted);">
+            저장된 PNG 이미지를 갤러리에서 바로 카카오톡·메신저로 전송할 수 있어요
+          </p>
+        </div>
+      </section>
     </main>
 
     <!-- ====================================================================
@@ -3422,6 +3458,315 @@
       setInterval(tickBreastStopwatch, 1000);
       window.addEventListener('resize', positionDateSegmentedPill);
     });
+    // ----------------------------------------------------------------------
+    // 18. 일자별/주차별 분석, 코칭 리포트 & PNG 사진 저장
+    // ----------------------------------------------------------------------
+    let reportScope = 'day';
+
+    function setReportScope(scope) {
+      triggerHaptic('tick');
+      reportScope = scope;
+      renderDailyWeeklyReport();
+    }
+
+    function getBirthWeekInfo(dateStr) {
+      const birth = new Date((appState.profile.birthDate || '2026-12-01') + 'T00:00:00');
+      const target = new Date((dateStr || appState.selectedDate) + 'T00:00:00');
+      const days = Math.max(1, Math.floor((target - birth) / 86400000) + 1);
+      const week = Math.max(1, Math.ceil(days / 7));
+      return { days, week };
+    }
+
+    function getWeeklyAggregate(weekNum) {
+      const birth = new Date((appState.profile.birthDate || '2026-12-01') + 'T00:00:00');
+      const datesInWeek = Array.from(new Set(appState.records.map(r => r.date))).filter(d => {
+        const cur = new Date(d + 'T00:00:00');
+        const diffDays = Math.floor((cur - birth) / 86400000) + 1;
+        return diffDays > 0 && Math.ceil(diffDays / 7) === weekNum;
+      }).sort();
+
+      let totalFeedSec = 0, totalFeedCount = 0, leftSec = 0, rightSec = 0;
+      let totalDiapers = 0, totalPoop = 0, totalPee = 0, totalPumpMl = 0;
+      const gaps = [];
+
+      datesInWeek.forEach(d => {
+        const s = getStatsForDate(d);
+        totalFeedSec += s.totalFeedSec;
+        totalFeedCount += s.feedCount;
+        leftSec += s.leftSec;
+        rightSec += s.rightSec;
+        totalDiapers += s.totalDiapers;
+        totalPoop += s.poopCount;
+        totalPee += s.peeCount;
+        totalPumpMl += s.totalPumpMl;
+        if (s.avgGapMin > 0) gaps.push(s.avgGapMin);
+      });
+
+      const dayCount = datesInWeek.length;
+      const avgGapMin = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 0;
+
+      return {
+        weekNum,
+        datesInWeek,
+        dayCount,
+        totalFeedSec,
+        totalFeedCount,
+        avgDailyFeeds: dayCount ? (totalFeedCount / dayCount).toFixed(1) : '0.0',
+        avgDailyFeedSec: dayCount ? Math.round(totalFeedSec / dayCount) : 0,
+        avgDailyDiapers: dayCount ? (totalDiapers / dayCount).toFixed(1) : '0.0',
+        totalDiapers,
+        totalPoop,
+        totalPee,
+        totalPumpMl,
+        leftSec,
+        rightSec,
+        avgGapMin
+      };
+    }
+
+    function buildCoachingReportData() {
+      const targetDate = appState.statsSelectedDate || appState.selectedDate;
+      const dayStats = getStatsForDate(targetDate);
+      const { days, week } = getBirthWeekInfo(targetDate);
+      const weekStats = getWeeklyAggregate(week);
+
+      const isWeek = reportScope === 'week';
+      const [, mm, dd] = targetDate.split('-');
+
+      const headline = isWeek
+        ? `생후 ${week}주차 주간 분석 (${weekStats.dayCount}일 기록)`
+        : `${Number(mm)}월 ${Number(dd)}일 일자별 분석 (생후 ${week}주차 · D+${days})`;
+
+      const subMeta = isWeek
+        ? `포함 날짜: ${weekStats.datesInWeek.join(', ') || targetDate}`
+        : `수유 ${dayStats.feedCount}회 · 기저귀 ${dayStats.totalDiapers}개 · 유축 ${dayStats.totalPumpMl}ml`;
+
+      const metricsLines = isWeek
+        ? [
+            `누적 모유수유: ${weekStats.totalFeedCount}회 (${fmtDurationKor(weekStats.totalFeedSec)}) · 일평균 ${weekStats.avgDailyFeeds}회 / ${fmtDurationKor(weekStats.avgDailyFeedSec)}`,
+            `기저귀 누적: 총 ${weekStats.totalDiapers}개 (똥 ${weekStats.totalPoop}회 · 쉬 ${weekStats.totalPee}회) · 일평균 ${weekStats.avgDailyDiapers}개`,
+            `유축 누적: ${weekStats.totalPumpMl}ml · 평균 수유텀: ${weekStats.avgGapMin > 0 ? fmtGapKor(weekStats.avgGapMin) : '기록 부족'}`
+          ]
+        : [
+            `총 모유수유: ${dayStats.feedCount}회 (${fmtDurationKor(dayStats.totalFeedSec)}) · 왼 ${fmtDurationKor(dayStats.leftSec)} / 오 ${fmtDurationKor(dayStats.rightSec)}`,
+            `배변·기저귀: 총 ${dayStats.totalDiapers}개 (똥 ${dayStats.poopCount}회 · 쉬 ${dayStats.peeCount}회)`,
+            `유축량: ${dayStats.totalPumpMl}ml (${dayStats.pumpCount}회) · 평균 수유텀: ${dayStats.avgGapMin > 0 ? fmtGapKor(dayStats.avgGapMin) : '기록 부족'}`
+          ];
+
+      const goodPoints = [];
+      const tips = [];
+      const cautions = [];
+
+      const feedCountRef = isWeek ? Number(weekStats.avgDailyFeeds) : dayStats.feedCount;
+      const poopRef = isWeek ? (weekStats.totalPoop / Math.max(1, weekStats.dayCount)) : dayStats.poopCount;
+      const peeRef = isWeek ? (weekStats.totalPee / Math.max(1, weekStats.dayCount)) : dayStats.peeCount;
+      const avgGapRef = isWeek ? weekStats.avgGapMin : dayStats.avgGapMin;
+
+      if (feedCountRef >= 8) {
+        goodPoints.push(`수유 횟수(${isWeek ? `일평균 ${weekStats.avgDailyFeeds}회` : `${dayStats.feedCount}회`})가 신생아 권장 빈도(8~12회) 안에 잘 들어오고 있어요.`);
+      } else if (dayStats.feedCount > 0) {
+        cautions.push(`기록된 수유 횟수(${dayStats.feedCount}회)가 다소 적어요. 화이트보드에 빠진 줄이 없는지 먼저 확인해 보세요.`);
+      }
+
+      if (poopRef >= 3 && peeRef >= 4) {
+        goodPoints.push(`대변·소변 배변 신호가 꾸준히 잡혀 섭취량 점검의 좋은 기준이 되고 있어요.`);
+      } else {
+        cautions.push(`대변(똥)이나 소변(쉬) 표기가 적은 날은 수유량 부족 신호일 수도 있지만, 화이트보드에 배변 기호(+똥, +쉬)를 생략한 경우도 있으니 구분해서 보세요.`);
+      }
+
+      if (dayStats.totalPumpMl > 0) {
+        goodPoints.push(`유축량(${dayStats.totalPumpMl}ml)까지 함께 챙겨 기록해 젖량 변화와 보충 계획을 세우기 좋아요.`);
+      }
+
+      tips.push(`하루치를 몰아 올릴 때는 사진 찍기 직전에 '시각 · 분 · (왼/오) · 똥/쉬 · 유축' 순서로 한 줄씩만 통일해 적으면 AI 판독 오차가 크게 줄어요.`);
+      tips.push(`생후 1~4주에는 낮 동안 2~3시간 간격으로 수유 리듬을 잡되, 밤에는 조명을 낮추고 기록만 짧게 남기는 방식이 수면 회복에 유리합니다.`);
+
+      if (avgGapRef > 0 && avgGapRef < 75) {
+        cautions.push(`평균 수유텀이 ${fmtGapKor(avgGapRef)}로 짧은 편이에요. 성장 급등기일 수 있으니 아기가 한쪽을 끝까지 비우는지 확인해 보세요.`);
+      } else if (avgGapRef >= 210) {
+        cautions.push(`평균 수유텀이 ${fmtGapKor(avgGapRef)}로 긴 편이에요. 신생아기에는 너무 오래 처지지 않게 수유 간격을 점검해 주세요.`);
+      }
+
+      if (dayStats.noneCount > 0 && !isWeek) {
+        cautions.push(`오늘 기록 중 방향(왼/오) 미지정이 ${dayStats.noneCount}건 있어요. 다음 수유 방향 추천 정확도를 높이려면 왼/오를 표시해 두는 게 좋아요.`);
+      }
+
+      if (goodPoints.length === 0) {
+        goodPoints.push(`하루 기록을 빠짐없이 남기고 사진으로 정리하려는 습관 자체가 패턴 파악에 큰 도움이 됩니다.`);
+      }
+      if (cautions.length === 0) {
+        cautions.push(`몰아 올리기 방식은 당일 컨디션(보챔·토함·소변 색 등)을 놓치기 쉬우니 특이사항은 짧은 메모로 남겨 두세요.`);
+      }
+
+      const summaryText = isWeek
+        ? `생후 ${week}주차(${weekStats.dayCount}일) 동안 일평균 ${weekStats.avgDailyFeeds}회 수유, 일평균 ${weekStats.avgDailyDiapers}개 기저귀 패턴으로 정리되었습니다.`
+        : `${Number(mm)}월 ${Number(dd)}일은 총 ${dayStats.feedCount}회(${fmtDurationKor(dayStats.totalFeedSec)}) 수유와 기저귀 ${dayStats.totalDiapers}개가 기록되었습니다.`;
+
+      return {
+        headline,
+        subMeta,
+        metricsLines,
+        summaryText,
+        goodPoints,
+        tips,
+        cautions,
+        targetDate
+      };
+    }
+
+    function renderDailyWeeklyReport() {
+      const box = document.getElementById('dailyWeeklyReportCard');
+      if (!box) return;
+
+      const dayBtn = document.getElementById('reportScopeDayBtn');
+      const weekBtn = document.getElementById('reportScopeWeekBtn');
+      const isWeek = reportScope === 'week';
+
+      dayBtn.style.backgroundColor = !isWeek ? 'var(--canvas)' : 'transparent';
+      dayBtn.style.color = !isWeek ? 'var(--foreground)' : 'var(--muted)';
+      weekBtn.style.backgroundColor = isWeek ? 'var(--canvas)' : 'transparent';
+      weekBtn.style.color = isWeek ? 'var(--foreground)' : 'var(--muted)';
+
+      const data = buildCoachingReportData();
+      document.getElementById('reportMainTitle').textContent = data.headline;
+      document.getElementById('reportSubMeta').textContent = data.subMeta;
+
+      document.getElementById('reportMetricsBox').innerHTML = data.metricsLines
+        .map(line => `<p class="font-medium">${escapeHtml(line)}</p>`)
+        .join('');
+
+      const sections = [
+        {
+          title: '분석 결과',
+          bg: 'var(--weak-background)',
+          fg: 'var(--weak-foreground)',
+          items: [data.summaryText]
+        },
+        {
+          title: '잘하고 있는 점',
+          bg: 'var(--green50)',
+          fg: 'var(--green700)',
+          items: data.goodPoints
+        },
+        {
+          title: '앞으로 하면 좋을 것 · 추천 육아 팁',
+          bg: 'var(--elevated)',
+          fg: 'var(--foreground)',
+          items: data.tips
+        },
+        {
+          title: '주의할 점 · 유의할 점',
+          bg: 'var(--orange50)',
+          fg: 'var(--orange700)',
+          items: data.cautions
+        }
+      ];
+
+      document.getElementById('reportCoachingBlocks').innerHTML = sections.map(sec => `
+        <div class="rounded-[1rem] p-3.5 space-y-1.5" style="background-color: ${sec.bg};">
+          <div class="t7 font-bold" style="color: ${sec.fg};">${sec.title}</div>
+          ${sec.items.map(txt => `<p class="st12 leading-relaxed" style="color: var(--foreground);">• ${escapeHtml(txt)}</p>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function drawWrappedLines(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || '').split(' ');
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
+    }
+
+    function downloadReportPng() {
+      triggerHaptic('success');
+      const data = buildCoachingReportData();
+      const width = 1080;
+      const height = 1440;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f2f4f6';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(48, 48, width - 96, height - 96);
+
+      ctx.fillStyle = '#3182f6';
+      ctx.font = 'bold 26px "Pretendard Variable", "Noto Sans KR", sans-serif';
+      ctx.fillText(appState.profile.name || '보드맘 베이비로그', 92, 112);
+
+      ctx.fillStyle = '#191f28';
+      ctx.font = 'bold 38px "Pretendard Variable", "Noto Sans KR", sans-serif';
+      ctx.fillText(data.headline, 92, 162);
+
+      ctx.fillStyle = '#6b7684';
+      ctx.font = '22px "Pretendard Variable", "Noto Sans KR", sans-serif';
+      ctx.fillText(data.subMeta, 92, 198);
+
+      let y = 245;
+      ctx.fillStyle = '#f9fafb';
+      ctx.fillRect(92, y, width - 184, 155);
+      ctx.fillStyle = '#191f28';
+      ctx.font = '600 22px "Pretendard Variable", "Noto Sans KR", sans-serif';
+      let mY = y + 38;
+      data.metricsLines.forEach(line => {
+        mY = drawWrappedLines(ctx, `• ${line}`, 116, mY, width - 232, 32);
+      });
+
+      y = 435;
+      const blocks = [
+        { label: '분석 결과', accent: '#1b64da', bg: '#e8f3ff', lines: [data.summaryText] },
+        { label: '잘하고 있는 점', accent: '#029359', bg: '#f0faf6', lines: data.goodPoints },
+        { label: '추천 육아 팁', accent: '#191f28', bg: '#f2f4f6', lines: data.tips },
+        { label: '주의·유의할 점', accent: '#f57800', bg: '#fff3e0', lines: data.cautions }
+      ];
+
+      blocks.forEach(blk => {
+        const startY = y;
+        ctx.fillStyle = blk.bg;
+        ctx.fillRect(92, startY, width - 184, 210);
+
+        ctx.fillStyle = blk.accent;
+        ctx.font = 'bold 24px "Pretendard Variable", "Noto Sans KR", sans-serif';
+        ctx.fillText(blk.label, 116, startY + 38);
+
+        ctx.fillStyle = '#191f28';
+        ctx.font = '21px "Pretendard Variable", "Noto Sans KR", sans-serif';
+        let textY = startY + 72;
+        blk.lines.slice(0, 2).forEach(item => {
+          textY = drawWrappedLines(ctx, `- ${item}`, 116, textY, width - 232, 29);
+        });
+        y += 228;
+      });
+
+      const link = document.createElement('a');
+      link.download = `boardmom_report_${reportScope}_${data.targetDate}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showTossToast('분석 리포트 사진(PNG)을 저장했어요');
+    }
+
+    const _origRenderStatsTab = renderStatsAndGrowthTab;
+    renderStatsAndGrowthTab = function () {
+      _origRenderStatsTab();
+      renderDailyWeeklyReport();
+    };
   </script>
 </body>
 </html>
