@@ -4326,14 +4326,31 @@ function showToast(msg, onUndo = null, actionLabel = '실행 취소') {
         </div>
       `);
       document.getElementById('rstCancel').onclick = closeSheet;
-      document.getElementById('rstConfirm').onclick = () => {
+document.getElementById('rstConfirm').onclick = () => {
         state = defaultState();
-        localStorage.removeItem(STORAGE_KEY);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         applyAppearance();
         closeSheet();
         renderCurrent();
         showToast('초기화했어요');
       };
+    });
+
+    document.getElementById('btnForceUpdate').addEventListener('click', async () => {
+      showToast('캐시를 정리하고 새로 불러오는 중...');
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      const url = new URL(location.href);
+      url.searchParams.set('v', String(Date.now()));
+      location.replace(url.toString());
     });
 
     /* ==================== Init ==================== */
@@ -4346,7 +4363,34 @@ function showToast(msg, onUndo = null, actionLabel = '실행 취소') {
     renderCurrent();
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        showToast('새 버전이 적용됐어요', () => location.reload(), '새로고침');
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showToast('새 버전이 준비됐어요', () => reg.waiting.postMessage({ type: 'SKIP_WAITING' }), '업데이트');
+        }
+        reg.addEventListener('updatefound', () => {
+          const sw = reg.installing;
+          if (!sw) return;
+          sw.addEventListener('statechange', () => {
+            if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+              showToast('새 버전이 준비됐어요', () => sw.postMessage({ type: 'SKIP_WAITING' }), '업데이트');
+            }
+          });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(() => {});
+            if (currentTab === 'home') renderHome();
+            updateTimerUI();
+          }
+        });
+      }).catch(() => {});
     }
   })();
   </script>
