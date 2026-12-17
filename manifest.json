@@ -1,0 +1,20 @@
+{
+  "name": "보드맘 베이비로그",
+  "short_name": "보드맘",
+  "description": "신생아 완모·유축·기저귀 기록 및 화이트보드 사진 AI 판독 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f6",
+  "theme_color": "#3182f6",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
