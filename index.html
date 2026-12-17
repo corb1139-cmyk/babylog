@@ -4267,7 +4267,7 @@ function getSortedWeights() {
           availableModels: state.availableModels
         },
         exportedAt: new Date().toISOString(),
-        version: '3.0'
+        version: '3.1'
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
