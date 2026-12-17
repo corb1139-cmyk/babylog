@@ -2183,20 +2183,20 @@ font-size: max(16px, 0.94rem);
     let undoFn = null;
 
     /* ==================== Toast ==================== */
-    function showToast(msg, onUndo = null) {
+function showToast(msg, onUndo = null, actionLabel = '실행 취소') {
       const el = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
       const undoBtn = document.getElementById('toastUndo');
       undoFn = onUndo;
+      undoBtn.textContent = onUndo ? actionLabel : '실행 취소';
       undoBtn.classList.toggle('hidden', !onUndo);
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('show');
         undoFn = null;
-      }, onUndo ? 4000 : 2400);
+      }, onUndo ? 6000 : 2400);
     }
-
     document.getElementById('toastUndo').addEventListener('click', () => {
       if (undoFn) {
         undoFn();
