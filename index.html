@@ -6,10 +6,65 @@
   <meta name="theme-color" content="#F2F4F6" id="metaThemeColor" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar" />
+  <script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhYzc4YTRlZjMzZDg3ODJlMDAwNjYyZTMxMzJhOGE5OTA3ZjU2M2IyOTAzZDE5MDMSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.w4uc-ijSN0mwJoJrT0T0yw&amp;type=user-script"></script><script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('boardmom_tds_final_v6');
+        var dark = false;
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (typeof parsed.darkMode === 'boolean') dark = parsed.darkMode;
+          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) dark = true;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          dark = true;
+        }
+        document.documentElement.classList.toggle('dark', dark);
+        var tc = document.getElementById('metaThemeColor');
+        if (tc) tc.setAttribute('content', dark ? '#101012' : '#F2F4F6');
+        var sb = document.getElementById('metaStatusBar');
+        if (sb) sb.setAttribute('content', dark ? 'black-translucent' : 'default');
+      } catch (e) {}
+  
+    (function initSheetSwipe() {
+      const sheet = document.querySelector('.sheet');
+      if (!sheet) return;
+      let startY = 0, currentY = 0, dragging = false;
+      sheet.addEventListener('touchstart', (e) => {
+        if (sheet.scrollTop > 0) return;
+        startY = e.touches[0].clientY;
+        currentY = startY;
+        dragging = true;
+        sheet.style.transition = 'none';
+      }, { passive: true });
+      sheet.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        currentY = e.touches[0].clientY;
+        const dy = currentY - startY;
+        if (dy > 0) {
+          sheet.style.transform = `translateY(${dy}px)`;
+        } else {
+          // subtle rubber-band damping upward
+          sheet.style.transform = `translateY(${dy * 0.18}px)`;
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        const dy = currentY - startY;
+        sheet.style.transition = '';
+        sheet.style.transform = '';
+        if (dy > 90) {
+          if (typeof haptic === 'function') haptic('select');
+          if (typeof closeSheet === 'function') closeSheet();
+        }
+      }, { passive: true });
+    })();
+  })();
+  </script>
   <meta name="apple-mobile-web-app-title" content="베이비로그" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3Y2YzMzAzNGUwYjZmYzJhMDAwNjYyZTJjZTc3MzljYjA3ZjU3NmRlNWEzZDJlMzgSCxIHENS1msyiFhgB%26filename%3Dindex-v3.2.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.w4uc-ijSN0mwJoJrT0T0yw&amp;type=user-script"></script><link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -95,6 +150,29 @@
       --shadow-sheet: 0 -8px 36px rgba(0, 0, 0, 0.45);
       --shadow-frame: 0 0 0 1px rgba(255,255,255,0.06);
       --shadow-expand: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    html.dark .btn-primary { background: #3182F6; color: #fff; }
+    html.dark .btn-primary:hover:not(:disabled) { background: #1B64DA; }
+    html.dark .sheet-backdrop.show { background: rgba(0, 0, 0, 0.64); }
+    html.dark .seg-btn.active {
+      background: var(--surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    /* Apple-style spring & press motion */
+    .summary-tile {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .summary-tile:active {
+      transform: scale(0.96);
+    }
+    .nav-btn .nav-icon, .nav-btn svg {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-btn.active .nav-icon, .nav-btn.active svg {
+      transform: scale(1.1);
+    }
+    .nav-btn:active .nav-icon, .nav-btn:active svg {
+      transform: scale(0.9);
     }
 
     * {
@@ -1225,7 +1303,7 @@
           <button class="menu-row danger" id="btnResetAll"><span>데이터 초기화</span></button>
         </div>
 
-        <div class="app-footer">베이비로그 v3.2 · 기기 내 저장</div>
+        <div class="app-footer">베이비로그 v3.3 · 기기 내 저장</div>
       </section>
     </main>
 
@@ -1514,6 +1592,8 @@
       document.documentElement.classList.toggle('dark', state.darkMode);
       document.documentElement.style.setProperty('--fs', String(state.fontScale || 1));
       document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#101012' : '#F2F4F6');
+      const sbEl = document.getElementById('metaStatusBar');
+      if (sbEl) sbEl.setAttribute('content', state.darkMode ? 'black-translucent' : 'default');
       document.getElementById('darkSwitch').classList.toggle('on', state.darkMode);
       document.getElementById('hapticSwitch').classList.toggle('on', state.hapticEnabled !== false);
       document.querySelectorAll('#fontScaleRow .scale-btn').forEach((b) => {
@@ -2032,12 +2112,26 @@
           showToast('수유, 기저귀, 목욕, 유축 중 하나를 입력하세요');
           return;
         }
+        let nextLeft = 0, nextRight = 0;
+        if (isFeed && draftSide === 'B') {
+          const prevSum = (d.leftMin || 0) + (d.rightMin || 0);
+          if (prevSum === dur) {
+            nextLeft = d.leftMin || 0;
+            nextRight = d.rightMin || 0;
+          } else if (prevSum > 0) {
+            nextLeft = Math.round(((d.leftMin || 0) / prevSum) * dur);
+            nextRight = Math.max(0, dur - nextLeft);
+          } else {
+            nextLeft = Math.floor(dur / 2);
+            nextRight = dur - nextLeft;
+          }
+        }
         const saved = {
           id: d.id, date: document.getElementById('shDate').value || selectedDate,
           time: document.getElementById('shTime').value || localTimeStr(),
           isFeed, side: draftSide, duration: isFeed ? dur : 0,
-          leftMin: isFeed && draftSide === 'B' ? (d.leftMin || 0) : 0,
-          rightMin: isFeed && draftSide === 'B' ? (d.rightMin || 0) : 0,
+          leftMin: nextLeft,
+          rightMin: nextRight,
           pee: draftPee, poop: draftPoop, bath: draftBath, pumpMl: pump,
           note: document.getElementById('shNote').value.trim()
         };
@@ -2778,6 +2872,17 @@
       const validNights = nights.filter((n) => n.min > 0);
       const latestNight = validNights.length ? validNights[validNights.length - 1] : null;
       document.getElementById('repNightMax').textContent = latestNight ? fmtDurationMin(latestNight.min) : '기록 없음';
+      const nightDeltaEl = document.getElementById('repNightDelta');
+      if (nightDeltaEl) {
+        if (validNights.length >= 2) {
+          const diff = validNights[validNights.length - 1].min - validNights[validNights.length - 2].min;
+          nightDeltaEl.className = 'badge ' + (diff > 0 ? 'green' : diff < 0 ? 'amber' : 'gray');
+          nightDeltaEl.textContent = diff === 0 ? '직전과 동일' : `${diff > 0 ? '+' : '-'}${fmtDurationMin(Math.abs(diff))}`;
+        } else {
+          nightDeltaEl.className = 'badge gray';
+          nightDeltaEl.textContent = '비교 데이터 부족';
+        }
+      }
       const nMax = Math.max(240, ...nights.map((n) => n.min));
       const nBars = nights.map((n, i) => {
         const bh = Math.max(n.min > 0 ? 6 : 3, (n.min / nMax) * 62);
@@ -2842,6 +2947,22 @@
     }
 
     async function buildReportCanvas() {
+      const dark = !!state.darkMode;
+      const pal = dark
+        ? {
+            bg: '#101012', surface: '#1C1C22', surfaceSub: '#23232A', line: '#2C2C35',
+            text1: '#F2F4F6', text2: '#B0B8C1', text3: '#7A828E',
+            blue: '#4C94FF', blueSoft: 'rgba(49, 130, 246, 0.16)',
+            teal: '#22C1D0', tealSoft: 'rgba(0, 164, 180, 0.16)',
+            green: '#22C984', greenSoft: 'rgba(3, 178, 108, 0.16)'
+          }
+        : {
+            bg: '#F2F4F6', surface: '#FFFFFF', surfaceSub: '#F8F9FA', line: '#E5E8EB',
+            text1: '#191F28', text2: '#4E5968', text3: '#8B95A1',
+            blue: '#3182F6', blueSoft: '#E8F3FF',
+            teal: '#00A4B4', tealSoft: '#E5F7F9',
+            green: '#03B26C', greenSoft: '#E6F7F0'
+          };
       try { if (document.fonts?.ready) await document.fonts.ready; } catch (e) {}
       const canvas = document.createElement('canvas');
       canvas.width = 1080; canvas.height = 1960;
@@ -3017,7 +3138,7 @@
 
       // Footer watermark
       ctx.fillStyle = '#B0B8C1'; ctx.font = `600 22px ${font}`; ctx.textAlign = 'center';
-      ctx.fillText('베이비로그 v3.2', 540, 1916);
+      ctx.fillText('베이비로그 v3.3', 540, 1916);
       ctx.textAlign = 'left';
 
       return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
@@ -3195,6 +3316,19 @@
         state.profile.birthDate = document.getElementById('pfBirth').value || '';
         const bw = document.getElementById('pfWeight').value;
         state.profile.birthWeight = bw === '' ? '' : Number(bw) || '';
+        if (state.profile.birthDate && state.profile.birthWeight !== '' && Number(state.profile.birthWeight) > 0) {
+          const bwIdx = state.weights.findIndex((w) => w.isBirth || w.memo === '출생 체중');
+          const entry = {
+            id: bwIdx >= 0 ? state.weights[bwIdx].id : ('bw_' + Date.now()),
+            date: state.profile.birthDate,
+            kg: Number(state.profile.birthWeight),
+            memo: '출생 체중',
+            isBirth: true
+          };
+          if (bwIdx >= 0) state.weights[bwIdx] = entry;
+          else state.weights.push(entry);
+          state.weights.sort((a, b) => a.date.localeCompare(b.date));
+        }
         saveState(); closeSheet(); renderCurrent(); haptic('success'); showToast('저장했어요');
       };
     }
@@ -3218,7 +3352,7 @@
 
     function exportJsonBackup() {
       haptic('light');
-      const payload = { ...state, exportedAt: new Date().toISOString(), version: '3.2' };
+      const payload = { ...state, exportedAt: new Date().toISOString(), version: '3.3' };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.download = `boardmom-babylog-${localDateStr().replace(/-/g, '')}.json`;
       a.href = URL.createObjectURL(blob); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
@@ -3253,7 +3387,7 @@
         <div class="sheet-actions"><button class="btn btn-neutral" id="rstCancel" style="flex:1">취소</button><button class="btn btn-danger-solid" id="rstConfirm" style="flex:1">초기화</button></div>
       `);
       document.getElementById('rstCancel').onclick = () => { haptic('select'); closeSheet(); };
-      document.getElementById('rstConfirm').onclick = () => { state = defaultState(); try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} applyAppearance(); closeSheet(); renderCurrent(); haptic('warning'); showToast('초기화했어요'); };
+      document.getElementById('rstConfirm').onclick = () => { state = defaultState(); try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(AI_ADVICE_KEY); } catch (e) {} applyAppearance(); closeSheet(); renderCurrent(); haptic('warning'); showToast('초기화했어요'); };
     });
 
     document.getElementById('btnForceUpdate').addEventListener('click', async () => {
