@@ -2689,12 +2689,11 @@
       openEnlargedVtlSheet(selectedVtlDate);
     });
 
-    function openEnlargedVtlSheet(dateStr) {
+function openEnlargedVtlSheet(dateStr) {
       selectedVtlDate = dateStr;
       const st = getDayStats(dateStr);
       const dayRecs = [...st.records].sort((a, b) => a.time.localeCompare(b.time));
       const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
-
 
       const vtlRowsHtml = dayRecs.length ? dayRecs.map((r) => {
         const badges = [];
@@ -2741,6 +2740,9 @@
         <div style="display:flex;flex-direction:column;gap:2px;">${vtlRowsHtml}</div>
         <div class="sheet-actions"><button class="btn btn-neutral btn-block" id="shClose">닫기</button></div>
       `);
+
+      document.getElementById('shClose').onclick = () => { haptic('select'); closeSheet(); };
+      document.getElementById('vtlPrevDay').onclick = () => { haptic('select'); openEnlargedVtlSheet(addDays(dateStr, -1)); };
       document.getElementById('vtlNextDay').onclick = () => { haptic('select'); openEnlargedVtlSheet(addDays(dateStr, 1)); };
       sheetEl.querySelectorAll('[data-vtl-edit]').forEach((el) => {
         el.addEventListener('click', () => {
