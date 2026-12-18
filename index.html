@@ -7,8 +7,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar" />
-  <link rel="stylesheet" href="./babylog-readability.css" />
-<script type="module" src="./babylog-readability.js"></script>
   <script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhYzc4YTRlZjMzZDg3ODJlMDAwNjYyZTMxMzJhOGE5OTA3ZjU2M2IyOTAzZDE5MDMSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.w4uc-ijSN0mwJoJrT0T0yw&amp;type=user-script"></script><script>
     (function () {
       try {
@@ -925,6 +923,42 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+    }
+    /* === 가독성 개선: 줄바꿈·칩·요약카드 === */
+    body, .app-shell, .card, button, span, div {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* 홈 타임라인 헤더 & 칩 가로 스크롤 */
+    #view-home .card-head {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    #view-home .accordion-title,
+    #tlCountBadge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #tlFilters {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 5px;
+      padding-bottom: 2px;
+    }
+    #tlFilters::-webkit-scrollbar { display: none; }
+    #tlFilters .chip {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 리포트 요약 카드(14회 · 2h 3m) 한 줄 고정 */
+    .sheet-kv-v {
+      white-space: nowrap;
+      font-size: clamp(0.82rem, 3.2vw, 1rem);
     }
   </style>
 </head>
@@ -2661,53 +2695,32 @@
       const dayRecs = [...st.records].sort((a, b) => a.time.localeCompare(b.time));
       const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
 
-      const W = 340, H = 360, PL = 46, PR = 12, PT = 14, PB = 14;
-      const ch = H - PT - PB;
-      const hourLines = [0, 3, 6, 9, 12, 15, 18, 21, 24].map((hr) => {
-        const y = PT + (hr / 24) * ch;
+const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
+
+      const vtlRowsHtml = dayRecs.length ? dayRecs.map((r) => {
+        const badges = [];
+        if (r.poop) badges.push(`<span class="badge orange">대</span>`);
+        if (r.pee) badges.push(`<span class="badge teal">소</span>`);
+        if (r.pumpMl > 0) badges.push(`<span class="badge purple">${r.pumpMl}ml</span>`);
+        if (r.bath) badges.push(`<span class="badge green">목욕</span>`);
+
+        const barCol = r.isFeed
+          ? (r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)'))
+          : 'var(--line)';
+        const mainText = r.isFeed
+          ? `${sideLabel(r.side)} 직수 ${r.duration || 0}분`
+          : (r.pumpMl > 0 ? `유축 ${r.pumpMl}ml` : (r.bath ? '목욕' : (r.poop ? '대변' : '소변')));
+
         return `
-          <line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="var(--line)" stroke-dasharray="${hr % 6 === 0 ? '' : '3 3'}" stroke-width="1"/>
-          <text x="${PL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-3)" font-size="11" font-weight="700">${pad(hr)}:00</text>
+          <button type="button" class="detail-list-row tnum" data-vtl-edit="${esc(r.id)}" style="gap:10px;align-items:center;">
+            <span style="width:44px;flex-shrink:0;font-weight:800;color:var(--text-1);">${esc(r.time)}</span>
+            <span style="width:5px;height:22px;border-radius:99px;background:${barCol};flex-shrink:0;"></span>
+            <span style="flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">
+              ${esc(mainText)}${r.note ? ` <span style="color:var(--text-3);font-weight:500;">· ${esc(r.note)}</span>` : ''}
+            </span>
+            <span style="display:flex;gap:4px;flex-shrink:0;align-items:center;">${badges.join('')}</span>
+          </button>
         `;
-      }).join('');
-
-      const blocks = dayRecs.filter((r) => r.isFeed).map((r) => {
-        const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const startMin = (hh || 0) * 60 + (mm || 0);
-        const durMin = Math.max(12, r.duration || 15);
-        const y = PT + (startMin / 1440) * ch;
-        const h = Math.max(10, Math.min(ch - (y - PT), (durMin / 1440) * ch));
-        const col = r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)');
-        return `
-          <g>
-            <rect x="${PL + 8}" y="${y}" width="110" height="${h}" rx="5" fill="${col}" opacity="0.9"/>
-            <text x="${PL + 126}" y="${y + Math.min(h / 2 + 4, 14)}" fill="var(--text-1)" font-size="10.5" font-weight="700">${esc(r.time)} · ${sideLabel(r.side)} ${r.duration || 0}분</text>
-          </g>
-        `;
-      }).join('');
-
-      const markers = dayRecs.filter((r) => r.poop || r.pee || r.pumpMl > 0 || r.bath).map((r) => {
-        const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const y = PT + (((hh || 0) * 60 + (mm || 0)) / 1440) * ch;
-        const tags = [];
-        if (r.poop) tags.push({ c: 'var(--orange)', t: '대' });
-        if (r.pee) tags.push({ c: 'var(--teal)', t: '소' });
-        if (r.pumpMl > 0) tags.push({ c: 'var(--purple)', t: `${r.pumpMl}ml` });
-        if (r.bath) tags.push({ c: 'var(--green)', t: '목욕' });
-        return tags.map((tg, idx) => `
-          <circle cx="${W - 22 - idx * 34}" cy="${y}" r="4" fill="${tg.c}"/>
-          <text x="${W - 30 - idx * 34}" y="${y + 3.5}" text-anchor="end" fill="${tg.c}" font-size="9.5" font-weight="800">${tg.t}</text>
-        `).join('');
-      }).join('');
-
-      const detailListHtml = dayRecs.length ? dayRecs.map((r) => {
-        const parts = [];
-        if (r.isFeed) parts.push(`${sideLabel(r.side)} 직수 ${r.duration || 0}분`);
-        if (r.poop) parts.push('대변');
-        if (r.pee) parts.push('소변');
-        if (r.pumpMl > 0) parts.push(`유축 ${r.pumpMl}ml`);
-        if (r.bath) parts.push('목욕');
-        return `<button class="detail-list-row tnum" data-vtl-edit="${esc(r.id)}"><span><strong>${esc(r.time)}</strong> · ${esc(parts.join(' · '))}${r.note ? ` <span style="color:var(--text-3)">(${esc(r.note)})</span>` : ''}</span><span style="color:var(--text-4)">›</span></button>`;
       }).join('') : '<div class="empty-state">이 날짜에는 기록이 없어요</div>';
 
       openSheet(`
@@ -2723,23 +2736,12 @@
         <div class="sheet-kv-grid">
           <div class="sheet-kv"><div class="sheet-kv-l">수유</div><div class="sheet-kv-v tnum">${st.feedCount}회 · ${fmtDurationShort(st.feedDur)}</div></div>
           <div class="sheet-kv"><div class="sheet-kv-l">평균 수유텀</div><div class="sheet-kv-v tnum">${st.avgInterval ? fmtDurationShort(st.avgInterval) : '-'}</div></div>
-          <div class="sheet-kv"><div class="sheet-kv-l">기저귀·유축</div><div class="sheet-kv-v tnum" style="font-size:0.9rem">${st.diaperTotal}개 · ${st.pumpMl}ml</div></div>
+          <div class="sheet-kv"><div class="sheet-kv-l">기저귀·유축</div><div class="sheet-kv-v tnum">${st.diaperTotal}개 · ${st.pumpMl}ml</div></div>
         </div>
-        <div class="enlarged-vtl-wrap">
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
-            <rect x="${PL + 4}" y="${PT}" width="118" height="${ch}" rx="10" fill="var(--surface)"/>
-            ${hourLines}
-            ${blocks}
-            ${markers}
-          </svg>
-        </div>
-        <div style="font-size:0.84rem;font-weight:700;color:var(--text-2);margin-bottom:8px">시간대별 상세 기록 (탭하여 수정)</div>
-        ${detailListHtml}
+        <div style="font-size:0.84rem;font-weight:700;color:var(--text-2);margin:10px 0 8px">시간대별 패턴 · 상세 기록 (탭하여 수정)</div>
+        <div style="display:flex;flex-direction:column;gap:2px;">${vtlRowsHtml}</div>
         <div class="sheet-actions"><button class="btn btn-neutral btn-block" id="shClose">닫기</button></div>
       `);
-
-      document.getElementById('shClose').onclick = () => { haptic('select'); closeSheet(); };
-      document.getElementById('vtlPrevDay').onclick = () => { haptic('select'); openEnlargedVtlSheet(addDays(dateStr, -1)); };
       document.getElementById('vtlNextDay').onclick = () => { haptic('select'); openEnlargedVtlSheet(addDays(dateStr, 1)); };
       sheetEl.querySelectorAll('[data-vtl-edit]').forEach((el) => {
         el.addEventListener('click', () => {
