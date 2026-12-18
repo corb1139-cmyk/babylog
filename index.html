@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar" />
-  <script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhYzc4YTRlZjMzZDg3ODJlMDAwNjYyZTMxMzJhOGE5OTA3ZjU2M2IyOTAzZDE5MDMSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0060a0b7148a49729eef66bbb7e" src="//local.adguard.org?ts=1797571578430&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.w4uc-ijSN0mwJoJrT0T0yw&amp;type=user-script"></script><script>
+  <script>
     (function () {
       try {
         var raw = localStorage.getItem('boardmom_tds_final_v6');
@@ -25,42 +25,7 @@
         var sb = document.getElementById('metaStatusBar');
         if (sb) sb.setAttribute('content', dark ? 'black-translucent' : 'default');
       } catch (e) {}
-  
-    (function initSheetSwipe() {
-      const sheet = document.querySelector('.sheet');
-      if (!sheet) return;
-      let startY = 0, currentY = 0, dragging = false;
-      sheet.addEventListener('touchstart', (e) => {
-        if (sheet.scrollTop > 0) return;
-        startY = e.touches[0].clientY;
-        currentY = startY;
-        dragging = true;
-        sheet.style.transition = 'none';
-      }, { passive: true });
-      sheet.addEventListener('touchmove', (e) => {
-        if (!dragging) return;
-        currentY = e.touches[0].clientY;
-        const dy = currentY - startY;
-        if (dy > 0) {
-          sheet.style.transform = `translateY(${dy}px)`;
-        } else {
-          // subtle rubber-band damping upward
-          sheet.style.transform = `translateY(${dy * 0.18}px)`;
-        }
-      }, { passive: true });
-      sheet.addEventListener('touchend', () => {
-        if (!dragging) return;
-        dragging = false;
-        const dy = currentY - startY;
-        sheet.style.transition = '';
-        sheet.style.transform = '';
-        if (dy > 90) {
-          if (typeof haptic === 'function') haptic('select');
-          if (typeof closeSheet === 'function') closeSheet();
-        }
-      }, { passive: true });
     })();
-  })();
   </script>
   <meta name="apple-mobile-web-app-title" content="베이비로그" />
   <title>베이비로그</title>
@@ -375,7 +340,6 @@
     .badge.teal { background: var(--teal-soft); color: var(--teal); }
     .badge.gray { background: var(--line-soft); color: var(--text-2); }
 
-    /* Home 2x2 Summary (Galaxy Folder Expand & Settle Motion) */
     .summary-card { overflow: visible; position: relative; }
     .summary-grid {
       display: grid;
@@ -410,20 +374,9 @@
       animation: folderPulse 0.36s var(--ease-spring) forwards;
     }
     @keyframes folderPulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      }
-      42% {
-        transform: scale(1.065);
-        border-radius: 22px;
-        box-shadow: var(--shadow-expand);
-      }
-      100% {
-        transform: scale(1);
-        border-radius: var(--radius-md);
-        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-      }
+      0% { transform: scale(0.95); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); }
+      42% { transform: scale(1.065); border-radius: 22px; box-shadow: var(--shadow-expand); }
+      100% { transform: scale(1); border-radius: var(--radius-md); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
     }
 
     .summary-tile-top {
@@ -454,7 +407,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Quick Actions (6 cols with Bath) */
     .quick-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -511,7 +463,6 @@
 
     .quick-label { font-size: 0.7rem; font-weight: 700; color: var(--text-2); }
 
-    /* Accordion Timer */
     .accordion-head { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; }
     .accordion-title-wrap { display: flex; align-items: center; gap: 10px; }
     .icon-circle {
@@ -560,7 +511,6 @@
     .btn-sm { height: 36px; font-size: 0.8125rem; border-radius: 10px; padding: 0 12px; }
     .btn-block { width: 100%; }
 
-    /* Whiteboard */
     .wb-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
     .wb-drop {
       position: relative; background: var(--blue-soft); color: var(--blue);
@@ -587,7 +537,6 @@
     }
     .api-chip.ok { background: var(--green-soft); color: var(--green); }
 
-    /* Timeline */
     .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; }
     .chip {
       font-size: 0.75rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
@@ -615,7 +564,6 @@
     .tl-metric { font-size: 0.9rem; font-weight: 800; }
     .empty-state { padding: 26px 12px; text-align: center; color: var(--text-3); font-size: 0.875rem; font-weight: 500; }
 
-    /* Report Charts, Stacked Circular Cards & 24h Vertical Timeline */
     .chart-wrap { width: 100%; margin-top: 10px; }
     .chart-wrap svg { width: 100%; display: block; overflow: visible; }
     .chart-detail-bar {
@@ -665,15 +613,10 @@
       color: var(--text-3);
       font-weight: 600;
     }
-    .donut-leg-pill strong {
-      font-size: 0.95rem;
-      color: var(--text-1);
-      font-weight: 800;
-    }
+    .donut-leg-pill strong { font-size: 0.95rem; color: var(--text-1); font-weight: 800; }
     .donut-leg-left { display: inline-flex; align-items: center; gap: 6px; }
     .donut-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
-    /* 7-day 24h Vertical Timeline Bar Chart */
     .vtl-legend {
       display: flex;
       flex-wrap: wrap;
@@ -698,13 +641,6 @@
       background: var(--blue-soft);
     }
 
-    /* Enlarged Day 24h Pattern Sheet */
-    .enlarged-vtl-wrap {
-      background: var(--surface-sub);
-      border-radius: 18px;
-      padding: 12px 10px;
-      margin: 10px 0 12px;
-    }
     .enlarged-day-nav {
       display: flex;
       align-items: center;
@@ -717,7 +653,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Weight List */
     .weight-list { margin-top: 12px; display: flex; flex-direction: column; }
     .weight-row {
       width: 100%; display: flex; align-items: center; justify-content: space-between;
@@ -731,14 +666,12 @@
     .weight-sub { font-size: 0.76rem; color: var(--text-3); font-weight: 500; }
     .weight-kg { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 4px; }
 
-    /* Balance */
     .balance-bar { height: 16px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-sub); margin: 14px 0 10px; }
     .balance-l { background: var(--teal); height: 100%; transition: width 0.45s var(--ease-spring); }
     .balance-r { background: var(--blue); height: 100%; transition: width 0.45s var(--ease-spring); }
     .balance-labels { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 700; }
     .balance-sub { font-size: 0.75rem; font-weight: 500; color: var(--text-3); }
 
-    /* Guide & AI Advice */
     .guide-hero {
       background: linear-gradient(145deg, var(--blue-soft), var(--surface));
       border: 1px solid rgba(49, 130, 246, 0.14);
@@ -770,7 +703,6 @@
     .danger-card { border: 1px solid rgba(240, 68, 82, 0.22); }
     .danger-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.84rem; color: var(--text-2); line-height: 1.55; }
 
-    /* All Tab */
     .profile-card { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; }
     .avatar-wrap { position: relative; width: 66px; height: 66px; flex-shrink: 0; }
     .avatar-circle {
@@ -815,7 +747,6 @@
     .scale-btn.active { background: var(--blue); color: #fff; }
     .app-footer { text-align: center; font-size: 0.74rem; color: var(--text-4); padding: 14px 0 6px; }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 50;
       background: var(--surface-glass); backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px);
@@ -829,7 +760,6 @@
     .nav-btn.active { color: var(--text-1); }
     .nav-btn span { font-size: 0.7rem; font-weight: 700; }
 
-    /* Apple-style Bottom Sheet */
     .sheet-backdrop {
       position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0);
       display: flex; align-items: flex-end; justify-content: center;
@@ -924,42 +854,19 @@
         transition-duration: 0.01ms !important;
       }
     }
-    /* === 가독성 개선: 줄바꿈·칩·요약카드 === */
     body, .app-shell, .card, button, span, div {
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-
-    /* 홈 타임라인 헤더 & 칩 가로 스크롤 */
-    #view-home .card-head {
-      flex-wrap: nowrap;
-      gap: 8px;
-    }
-    #view-home .accordion-title,
-    #tlCountBadge {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    #view-home .card-head { flex-wrap: nowrap; gap: 8px; }
+    #view-home .accordion-title, #tlCountBadge { white-space: nowrap; flex-shrink: 0; }
     #tlFilters {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      gap: 5px;
-      padding-bottom: 2px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px; padding-bottom: 2px; min-width: 0;
     }
     #tlFilters::-webkit-scrollbar { display: none; }
-    #tlFilters .chip {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* 리포트 요약 카드(14회 · 2h 3m) 한 줄 고정 */
-    .sheet-kv-v {
-      white-space: nowrap;
-      font-size: clamp(0.82rem, 3.2vw, 1rem);
-    }
+    #tlFilters .chip { white-space: nowrap; flex-shrink: 0; }
+    .sheet-kv-v { white-space: nowrap; font-size: clamp(0.82rem, 3.2vw, 1rem); }
   </style>
 </head>
 <body>
@@ -1113,7 +1020,6 @@
 
       <!-- ==================== REPORT TAB ==================== -->
       <section class="view" id="view-report">
-        <!-- 0. Stacked Big Circular Cards: Top=24h Clock Timeline, Bottom=Time Breakdown Donut -->
         <div class="card">
           <div class="card-head" style="margin-bottom:4px">
             <span class="card-q">하루 시간 구성</span>
@@ -1126,7 +1032,6 @@
           </div>
         </div>
 
-        <!-- 1. 7-day 24h Vertical Timeline Bar Chart (Tappable to Enlarge) -->
         <div class="card">
           <div class="card-head" style="margin-bottom:6px">
             <span class="card-q">일자별 24시간 패턴</span>
@@ -1150,7 +1055,6 @@
           <div class="chart-detail-bar tnum" id="vtlDetailBar">막대 또는 날짜를 탭해 확인하세요</div>
         </div>
 
-        <!-- 2. Growth -->
         <div class="card">
           <div class="card-head">
             <span class="card-q">잘 크고 있나?</span>
@@ -1166,7 +1070,6 @@
           <div class="weight-list" id="weightList"></div>
         </div>
 
-        <!-- 3. Feeding Rhythm -->
         <div class="card">
           <div class="card-head">
             <span class="card-q">리듬이 잡히고 있나?</span>
@@ -1210,7 +1113,6 @@
           <div class="chart-wrap" id="chartPump"></div>
         </div>
 
-        <!-- 4. Left/Right Balance -->
         <div class="card">
           <div class="card-head" style="margin-bottom:4px">
             <span class="card-q">좌우 균형은 맞나?</span>
@@ -1220,7 +1122,6 @@
           <div id="balanceArea"></div>
         </div>
 
-        <!-- Report Export & Backup -->
         <div class="card card-compact">
           <div style="display:grid;grid-template-columns:1fr 1fr 0.85fr;gap:8px">
             <button class="btn btn-primary" id="btnExportPng">PNG 저장</button>
@@ -1234,7 +1135,6 @@
       <section class="view" id="view-guide">
         <div class="card guide-hero" id="guideCurrentCard"></div>
 
-        <!-- AI Advice -->
         <div class="card">
           <div class="card-head" style="margin-bottom:8px">
             <div style="display:flex;align-items:center;gap:6px">
@@ -1384,26 +1284,15 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-    /* ==================== Haptic Helper (Apple Taptic Style) ==================== */
     function haptic(type = 'light') {
       if (!state || state.hapticEnabled === false) return;
       if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
-      const patterns = {
-        select: 5,
-        light: 8,
-        medium: 14,
-        success: [10, 36, 14],
-        warning: [18, 40, 18]
-      };
+      const patterns = { select: 5, light: 8, medium: 14, success: [10, 36, 14], warning: [18, 40, 18] };
       try { navigator.vibrate(patterns[type] ?? 8); } catch (e) {}
     }
 
-    function localDateStr(d = new Date()) {
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
-    function localTimeStr(d = new Date()) {
-      return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
+    function localDateStr(d = new Date()) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function localTimeStr(d = new Date()) { return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
     function parseLocalDate(str) {
       if (!str || typeof str !== 'string') return new Date();
       const [y, m, d] = str.split('-').map(Number);
@@ -1419,13 +1308,8 @@
       d.setDate(d.getDate() + delta);
       return localDateStr(d);
     }
-    function diffDays(aStr, bStr) {
-      return Math.round((parseLocalDate(bStr).getTime() - parseLocalDate(aStr).getTime()) / 86400000);
-    }
-    function fmtShortDate(dateStr) {
-      const [, m, d] = dateStr.split('-').map(Number);
-      return `${m}/${d}`;
-    }
+    function diffDays(aStr, bStr) { return Math.round((parseLocalDate(bStr).getTime() - parseLocalDate(aStr).getTime()) / 86400000); }
+    function fmtShortDate(dateStr) { const [, m, d] = dateStr.split('-').map(Number); return `${m}/${d}`; }
     function fmtHeaderDate(dateStr) {
       const dt = parseLocalDate(dateStr);
       const wk = ['일','월','화','수','목','금','토'][dt.getDay()];
@@ -1447,10 +1331,7 @@
       if (rem === 0) return `${h}h`;
       return `${h}h ${rem}m`;
     }
-    function fmtClock(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-    }
+    function fmtClock(sec) { const s = Math.max(0, Math.floor(sec)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
     function normSide(v) {
       if (!v) return '';
       const s = String(v).trim().toLowerCase();
@@ -1463,23 +1344,16 @@
     function defaultState() {
       return {
         profile: { name: '우리 아기', birthDate: '', birthWeight: '', photo: '' },
-        records: [],
-        weights: [],
+        records: [], weights: [],
         timer: { running: false, side: 'L', startedAt: null, leftSec: 0, rightSec: 0 },
-        darkMode: false,
-        hapticEnabled: true,
-        fontScale: 1,
-        customApiKey: '',
-        selectedModel: DEFAULT_MODELS[0],
-        availableModels: [...DEFAULT_MODELS],
-        copyMemo: ''
+        darkMode: false, hapticEnabled: true, fontScale: 1,
+        customApiKey: '', selectedModel: DEFAULT_MODELS[0], availableModels: [...DEFAULT_MODELS], copyMemo: ''
       };
     }
 
     function normalizeRecord(r) {
       if (!r || typeof r !== 'object') return null;
-      let date = r.date || '';
-      let time = r.time || '';
+      let date = r.date || '', time = r.time || '';
       if ((!date || !time) && (r.ts || r.timestamp || r.datetime)) {
         const dt = new Date(r.ts || r.timestamp || r.datetime);
         if (!isNaN(dt.getTime())) {
@@ -1490,23 +1364,19 @@
       if (!date) date = localDateStr();
       if (!time) time = '00:00';
       if (/^\d{1}:\d{2}$/.test(time)) time = '0' + time;
-
       const side = normSide(r.side || r.direction || r.dir);
       const leftMin = Math.max(0, Number(r.leftMin ?? r.left ?? 0) || 0);
       const rightMin = Math.max(0, Number(r.rightMin ?? r.right ?? 0) || 0);
       let duration = Math.max(0, Number(r.duration ?? r.dur ?? r.min ?? r.minutes ?? 0) || 0);
       if (!duration && (leftMin || rightMin)) duration = leftMin + rightMin;
-
       const diaperStr = String(r.diaper || '').toLowerCase();
       const pee = Boolean(r.pee || r.urine || r.wet || diaperStr === 'pee' || diaperStr === 'both' || r.type === 'pee');
       const poop = Boolean(r.poop || r.stool || r.dirty || diaperStr === 'poop' || diaperStr === 'both' || r.type === 'poop');
       const bath = Boolean(r.bath || r.shower || r.type === 'bath');
       const pumpMl = Math.max(0, Number(r.pumpMl ?? r.pump ?? r.ml ?? r.amount ?? 0) || 0);
       const note = String(r.note ?? r.memo ?? '').trim();
-
       let isFeed = Boolean(r.isFeed || r.type === 'feed' || side || duration > 0);
       if (['pump', 'pee', 'poop', 'diaper', 'bath'].includes(r.type) && !side && !duration) isFeed = false;
-
       return { id: r.id || uid(), date, time, side: side || (isFeed ? 'L' : ''), duration, leftMin, rightMin, isFeed, pee, poop, bath, pumpMl, note };
     }
 
@@ -1539,11 +1409,9 @@
       }
       const rawTimer = raw.timer || {};
       const timer = {
-        running: Boolean(rawTimer.running),
-        side: normSide(rawTimer.side) === 'R' ? 'R' : 'L',
+        running: Boolean(rawTimer.running), side: normSide(rawTimer.side) === 'R' ? 'R' : 'L',
         startedAt: rawTimer.startedAt ? Number(rawTimer.startedAt) : null,
-        leftSec: Math.max(0, Number(rawTimer.leftSec ?? 0) || 0),
-        rightSec: Math.max(0, Number(rawTimer.rightSec ?? 0) || 0)
+        leftSec: Math.max(0, Number(rawTimer.leftSec ?? 0) || 0), rightSec: Math.max(0, Number(rawTimer.rightSec ?? 0) || 0)
       };
       const avail = Array.isArray(raw.availableModels || st.availableModels) && (raw.availableModels || st.availableModels).length
         ? (raw.availableModels || st.availableModels) : [...DEFAULT_MODELS];
@@ -1554,16 +1422,13 @@
         fontScale: Number(raw.fontScale ?? st.fontScale ?? 1) || 1,
         customApiKey: String(raw.customApiKey ?? st.customApiKey ?? ''),
         selectedModel: String(raw.selectedModel ?? st.selectedModel ?? avail[0] ?? DEFAULT_MODELS[0]),
-        availableModels: avail,
-        copyMemo: String(raw.copyMemo ?? '')
+        availableModels: avail, copyMemo: String(raw.copyMemo ?? '')
       };
     }
 
     function loadState() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEY);
-        return s ? normalizeState(JSON.parse(s)) : defaultState();
-      } catch (e) { return defaultState(); }
+      try { const s = localStorage.getItem(STORAGE_KEY); return s ? normalizeState(JSON.parse(s)) : defaultState(); }
+      catch (e) { return defaultState(); }
     }
 
     function saveState() {
@@ -1613,8 +1478,42 @@
 
     const backdrop = document.getElementById('sheetBackdrop');
     const sheetEl = document.getElementById('sheetContent');
+
+    function attachSheetSwipe(sheet) {
+      if (!sheet || sheet.dataset.swipeBound === '1') return;
+      sheet.dataset.swipeBound = '1';
+      let startY = 0, currentY = 0, dragging = false;
+      sheet.addEventListener('touchstart', (e) => {
+        if (sheet.scrollTop > 0) return;
+        startY = e.touches[0].clientY;
+        currentY = startY;
+        dragging = true;
+        sheet.style.transition = 'none';
+      }, { passive: true });
+      sheet.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        currentY = e.touches[0].clientY;
+        const dy = currentY - startY;
+        sheet.style.transform = dy > 0 ? `translateY(${dy}px)` : `translateY(${dy * 0.18}px)`;
+      }, { passive: true });
+      sheet.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        const dy = currentY - startY;
+        sheet.style.transition = '';
+        sheet.style.transform = '';
+        if (dy > 90) {
+          haptic('select');
+          closeSheet();
+        }
+      }, { passive: true });
+    }
+
     function openSheet(html) {
       sheetEl.innerHTML = `<div class="sheet-handle"></div>${html}`;
+      sheetEl.style.transition = '';
+      sheetEl.style.transform = '';
+      attachSheetSwipe(sheetEl);
       backdrop.classList.add('show');
       document.body.style.overflow = 'hidden';
     }
@@ -1695,14 +1594,8 @@
       return Math.round(maxGap);
     }
 
-    function getLastNDates(n, endStr = localDateStr()) {
-      return Array.from({ length: n }, (_, i) => addDays(endStr, -(n - 1 - i)));
-    }
-
-    function getSortedWeights() {
-      return [...state.weights].sort((a, b) => a.date.localeCompare(b.date) || (a.isBirth === b.isBirth ? 0 : (a.isBirth ? -1 : 1)));
-    }
-
+    function getLastNDates(n, endStr = localDateStr()) { return Array.from({ length: n }, (_, i) => addDays(endStr, -(n - 1 - i))); }
+    function getSortedWeights() { return [...state.weights].sort((a, b) => a.date.localeCompare(b.date) || (a.isBirth === b.isBirth ? 0 : (a.isBirth ? -1 : 1))); }
     function getWeightStats() {
       const list = getSortedWeights();
       if (!list.length) return { list, latest: null, first: null, avgPerDay: null, totalGain: null };
@@ -1712,7 +1605,6 @@
       const totalGain = (latest.kg - first.kg) * 1000;
       return { list, latest, first, avgPerDay: Math.round(totalGain / totalDays), totalGain, totalDays };
     }
-
     function getWeightBadgeInfo(gPerDay) {
       if (gPerDay === null) return null;
       if (gPerDay >= 20 && gPerDay <= 35) return { text: '정상 범위', cls: 'green' };
@@ -1720,13 +1612,11 @@
       if (gPerDay >= 10) return { text: '관찰 필요', cls: 'amber' };
       return { text: '상담 권장', cls: 'red' };
     }
-
     function getNextRecommendedSide() {
       const feeds = getAllFeedsSorted().filter((r) => r.side === 'L' || r.side === 'R');
       if (!feeds.length) return 'L';
       return feeds[feeds.length - 1].side === 'L' ? 'R' : 'L';
     }
-
     function get7DayBalance(endDateStr) {
       const days = new Set(getLastNDates(7, endDateStr));
       let lMin = 0, rMin = 0;
@@ -1772,10 +1662,8 @@
     document.getElementById('btnNextDay').addEventListener('click', () => { haptic('select'); selectedDate = addDays(selectedDate, 1); renderCurrent(); });
     document.getElementById('headerDateInput').addEventListener('change', (e) => { if (e.target.value) { haptic('select'); selectedDate = e.target.value; renderCurrent(); } });
 
-    /* ==================== HOME RENDER ==================== */
     function renderHome() {
       const st = getDayStats(selectedDate);
-
       document.getElementById('homeSummary').innerHTML = `
         <button type="button" class="summary-tile" data-tile="feed">
           <div class="summary-tile-top"><span>수유</span><span class="dot-ind" style="background:var(--blue)"></span></div>
@@ -1843,10 +1731,7 @@
 
       document.getElementById('tlCountBadge').textContent = `${filtered.length}건`;
       const listEl = document.getElementById('timelineList');
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">아직 기록이 없어요</div>`;
-        return;
-      }
+      if (!filtered.length) { listEl.innerHTML = `<div class="empty-state">아직 기록이 없어요</div>`; return; }
 
       listEl.innerHTML = filtered.map((r) => {
         const gap = r.isFeed && feedGapMap[r.id] ? `+${fmtDurationShort(feedGapMap[r.id])}` : '';
@@ -1865,13 +1750,9 @@
           if (r.bath) pills.push(`<span class="badge teal">목욕</span>`);
           if (r.pumpMl > 0) pills.push(`<span class="badge purple">${r.pumpMl}ml</span>`);
         } else if (r.bath && !r.poop && !r.pee && !r.pumpMl) {
-          title = '목욕';
-          iconBg = 'var(--teal-soft)'; iconColor = 'var(--teal)';
-          metric = '완료';
+          title = '목욕'; iconBg = 'var(--teal-soft)'; iconColor = 'var(--teal)'; metric = '완료';
         } else if (r.pumpMl > 0 && !r.poop && !r.pee) {
-          title = '유축';
-          iconBg = 'var(--purple-soft)'; iconColor = 'var(--purple)';
-          metric = `${r.pumpMl}ml`;
+          title = '유축'; iconBg = 'var(--purple-soft)'; iconColor = 'var(--purple)'; metric = `${r.pumpMl}ml`;
         } else {
           title = (r.poop && r.pee) ? '대변 · 소변' : (r.poop ? '대변' : '소변');
           iconBg = r.poop ? 'var(--orange-soft)' : 'var(--teal-soft)';
@@ -1886,19 +1767,10 @@
 
         return `
           <button class="tl-row" data-rec-id="${esc(r.id)}">
-            <div class="tl-time-col">
-              <span class="tl-time tnum">${esc(r.time)}</span>
-              ${gap ? `<span class="tl-gap tnum">${gap}</span>` : ''}
-            </div>
+            <div class="tl-time-col"><span class="tl-time tnum">${esc(r.time)}</span>${gap ? `<span class="tl-gap tnum">${gap}</span>` : ''}</div>
             <div class="icon-circle" style="background:${iconBg};color:${iconColor}">${iconSvg}</div>
-            <div class="tl-mid">
-              <div class="tl-title-row"><span class="tl-title">${title}</span>${pills.join('')}</div>
-              ${splitSub}
-            </div>
-            <div class="tl-right">
-              ${metric ? `<span class="tl-metric tnum">${metric}</span>` : ''}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-4)" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
-            </div>
+            <div class="tl-mid"><div class="tl-title-row"><span class="tl-title">${title}</span>${pills.join('')}</div>${splitSub}</div>
+            <div class="tl-right">${metric ? `<span class="tl-metric tnum">${metric}</span>` : ''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-4)" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></div>
           </button>
         `;
       }).join('');
@@ -1915,17 +1787,13 @@
     function openTileDetailSheet(tile) {
       const st = getDayStats(selectedDate);
       const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
-
       if (tile === 'interval') {
-        const allFeeds = getAllFeedsSorted();
-        const gaps = [];
+        const allFeeds = getAllFeedsSorted(), gaps = [];
         for (let i = 1; i < allFeeds.length; i++) {
           const prev = allFeeds[i - 1], cur = allFeeds[i];
           if (cur.date !== selectedDate) continue;
           const gapMin = (cur.ts - prev.ts) / 60000;
-          if (gapMin > 10 && gapMin <= 600) {
-            gaps.push({ from: `${prev.date === selectedDate ? '' : fmtShortDate(prev.date) + ' '}${prev.time}`, to: cur.time, gapMin });
-          }
+          if (gapMin > 10 && gapMin <= 600) gaps.push({ from: `${prev.date === selectedDate ? '' : fmtShortDate(prev.date) + ' '}${prev.time}`, to: cur.time, gapMin });
         }
         openSheet(`
           <div class="sheet-title"><span>수유텀 상세 (${fmtShortDate(selectedDate)})</span><button style="color:var(--text-3);font-weight:700" id="shClose">닫기</button></div>
@@ -1952,10 +1820,7 @@
           <div class="sheet-actions"><button class="btn btn-primary btn-block" id="shAddFeed">+ 수유 추가</button></div>
         `);
         document.getElementById('shAddFeed').onclick = () => { haptic('light'); closeSheet(); openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 }); };
-        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => {
-          const rec = state.records.find((x) => x.id === el.dataset.editId);
-          if (rec) { closeSheet(); openRecordSheet(rec); }
-        }));
+        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => { const rec = state.records.find((x) => x.id === el.dataset.editId); if (rec) { closeSheet(); openRecordSheet(rec); } }));
       } else if (tile === 'diaper') {
         const diapers = st.records.filter((r) => r.pee || r.poop).sort((a, b) => a.time.localeCompare(b.time));
         openSheet(`
@@ -1973,10 +1838,7 @@
         `);
         document.getElementById('shAddPee').onclick = () => { haptic('light'); closeSheet(); openRecordSheet(null, { isFeed: false, pee: true }); };
         document.getElementById('shAddPoop').onclick = () => { haptic('light'); closeSheet(); openRecordSheet(null, { isFeed: false, poop: true }); };
-        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => {
-          const rec = state.records.find((x) => x.id === el.dataset.editId);
-          if (rec) { closeSheet(); openRecordSheet(rec); }
-        }));
+        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => { const rec = state.records.find((x) => x.id === el.dataset.editId); if (rec) { closeSheet(); openRecordSheet(rec); } }));
       } else {
         const pumps = st.records.filter((r) => r.pumpMl > 0).sort((a, b) => a.time.localeCompare(b.time));
         const avgMl = st.pumpCount ? Math.round(st.pumpMl / st.pumpCount) : 0;
@@ -1991,58 +1853,34 @@
           <div class="sheet-actions"><button class="btn btn-primary btn-block" id="shAddPump">+ 유축 추가</button></div>
         `);
         document.getElementById('shAddPump').onclick = () => { haptic('light'); closeSheet(); openRecordSheet(null, { isFeed: false, pumpMl: 60 }); };
-        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => {
-          const rec = state.records.find((x) => x.id === el.dataset.editId);
-          if (rec) { closeSheet(); openRecordSheet(rec); }
-        }));
+        sheetEl.querySelectorAll('[data-edit-id]').forEach((el) => el.addEventListener('click', () => { const rec = state.records.find((x) => x.id === el.dataset.editId); if (rec) { closeSheet(); openRecordSheet(rec); } }));
       }
       document.getElementById('shClose').onclick = () => { haptic('select'); closeSheet(); };
     }
 
     document.querySelectorAll('#tlFilters .chip').forEach((c) => {
       c.addEventListener('click', () => {
-        haptic('select');
-        tlFilter = c.dataset.filter;
+        haptic('select'); tlFilter = c.dataset.filter;
         document.querySelectorAll('#tlFilters .chip').forEach((x) => x.classList.toggle('active', x === c));
         renderHome();
       });
     });
 
-    /* ==================== Quick Log ==================== */
     document.querySelectorAll('.quick-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const q = btn.dataset.quick;
-        const nowTime = localTimeStr();
+        const q = btn.dataset.quick, nowTime = localTimeStr();
         if (q === 'pee' || q === 'poop' || q === 'bath') {
           haptic('success');
-          const rec = {
-            id: uid(), date: selectedDate, time: nowTime, isFeed: false, side: '',
-            duration: 0, leftMin: 0, rightMin: 0,
-            pee: q === 'pee', poop: q === 'poop', bath: q === 'bath', pumpMl: 0, note: ''
-          };
-          state.records.push(rec);
-          saveState();
-          renderHome();
+          const rec = { id: uid(), date: selectedDate, time: nowTime, isFeed: false, side: '', duration: 0, leftMin: 0, rightMin: 0, pee: q === 'pee', poop: q === 'poop', bath: q === 'bath', pumpMl: 0, note: '' };
+          state.records.push(rec); saveState(); renderHome();
           const label = q === 'pee' ? '소변' : (q === 'poop' ? '대변' : '목욕');
-          showToast(`${label} 기록했어요`, () => {
-            state.records = state.records.filter((x) => x.id !== rec.id);
-            saveState();
-            renderHome();
-          });
-        } else if (q === 'feed') {
-          haptic('light');
-          openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 });
-        } else if (q === 'pump') {
-          haptic('light');
-          openRecordSheet(null, { isFeed: false, pumpMl: 60 });
-        } else {
-          haptic('light');
-          openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 10 });
-        }
+          showToast(`${label} 기록했어요`, () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); renderHome(); });
+        } else if (q === 'feed') { haptic('light'); openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 }); }
+        else if (q === 'pump') { haptic('light'); openRecordSheet(null, { isFeed: false, pumpMl: 60 }); }
+        else { haptic('light'); openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 10 }); }
       });
     });
 
-    /* ==================== Record Sheet ==================== */
     function openRecordSheet(rec, preset = {}) {
       const isEdit = Boolean(rec);
       const d = rec ? { ...rec } : {
@@ -2102,16 +1940,13 @@
         </div>
       `);
 
-      let draftSide = d.isFeed ? (d.side || 'L') : '';
-      let draftPee = d.pee, draftPoop = d.poop, draftBath = d.bath;
-
+      let draftSide = d.isFeed ? (d.side || 'L') : '', draftPee = d.pee, draftPoop = d.poop, draftBath = d.bath;
       const syncDurVis = () => { document.getElementById('shDurField').style.opacity = draftSide ? '1' : '0.45'; };
       syncDurVis();
       document.getElementById('shClose').onclick = () => { haptic('select'); closeSheet(); };
       document.querySelectorAll('#shSideCtrl .seg-btn').forEach((b) => {
         b.onclick = () => {
-          haptic('select');
-          draftSide = b.dataset.s;
+          haptic('select'); draftSide = b.dataset.s;
           document.querySelectorAll('#shSideCtrl .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
           syncDurVis();
         };
@@ -2129,11 +1964,7 @@
         };
       });
       document.querySelectorAll('[data-pstep]').forEach((b) => {
-        b.onclick = () => {
-          haptic('select');
-          const inp = document.getElementById('shPump');
-          inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.pstep));
-        };
+        b.onclick = () => { haptic('select'); const inp = document.getElementById('shPump'); inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.pstep)); };
       });
       document.getElementById('shPee').onclick = (e) => { haptic('select'); draftPee = !draftPee; e.currentTarget.classList.toggle('active-pee', draftPee); };
       document.getElementById('shPoop').onclick = (e) => { haptic('select'); draftPoop = !draftPoop; e.currentTarget.classList.toggle('active-poop', draftPoop); };
@@ -2143,55 +1974,32 @@
         const dur = Math.max(0, Number(document.getElementById('shDur').value) || 0);
         const pump = Math.max(0, Number(document.getElementById('shPump').value) || 0);
         const isFeed = Boolean(draftSide);
-        if (!isFeed && !draftPee && !draftPoop && !draftBath && pump <= 0) {
-          haptic('warning');
-          showToast('수유, 기저귀, 목욕, 유축 중 하나를 입력하세요');
-          return;
-        }
+        if (!isFeed && !draftPee && !draftPoop && !draftBath && pump <= 0) { haptic('warning'); showToast('수유, 기저귀, 목욕, 유축 중 하나를 입력하세요'); return; }
         let nextLeft = 0, nextRight = 0;
         if (isFeed && draftSide === 'B') {
           const prevSum = (d.leftMin || 0) + (d.rightMin || 0);
-          if (prevSum === dur) {
-            nextLeft = d.leftMin || 0;
-            nextRight = d.rightMin || 0;
-          } else if (prevSum > 0) {
-            nextLeft = Math.round(((d.leftMin || 0) / prevSum) * dur);
-            nextRight = Math.max(0, dur - nextLeft);
-          } else {
-            nextLeft = Math.floor(dur / 2);
-            nextRight = dur - nextLeft;
-          }
+          if (prevSum === dur) { nextLeft = d.leftMin || 0; nextRight = d.rightMin || 0; }
+          else if (prevSum > 0) { nextLeft = Math.round(((d.leftMin || 0) / prevSum) * dur); nextRight = Math.max(0, dur - nextLeft); }
+          else { nextLeft = Math.floor(dur / 2); nextRight = dur - nextLeft; }
         }
         const saved = {
-          id: d.id, date: document.getElementById('shDate').value || selectedDate,
-          time: document.getElementById('shTime').value || localTimeStr(),
-          isFeed, side: draftSide, duration: isFeed ? dur : 0,
-          leftMin: nextLeft,
-          rightMin: nextRight,
-          pee: draftPee, poop: draftPoop, bath: draftBath, pumpMl: pump,
-          note: document.getElementById('shNote').value.trim()
+          id: d.id, date: document.getElementById('shDate').value || selectedDate, time: document.getElementById('shTime').value || localTimeStr(),
+          isFeed, side: draftSide, duration: isFeed ? dur : 0, leftMin: nextLeft, rightMin: nextRight,
+          pee: draftPee, poop: draftPoop, bath: draftBath, pumpMl: pump, note: document.getElementById('shNote').value.trim()
         };
-        if (isEdit) {
-          const idx = state.records.findIndex((x) => x.id === d.id);
-          if (idx >= 0) state.records[idx] = saved;
-        } else state.records.push(saved);
-        selectedDate = saved.date;
-        saveState(); closeSheet(); renderCurrent();
-        haptic('success');
-        showToast(isEdit ? '수정했어요' : '기록했어요');
+        if (isEdit) { const idx = state.records.findIndex((x) => x.id === d.id); if (idx >= 0) state.records[idx] = saved; }
+        else state.records.push(saved);
+        selectedDate = saved.date; saveState(); closeSheet(); renderCurrent(); haptic('success'); showToast(isEdit ? '수정했어요' : '기록했어요');
       };
       if (isEdit) {
         document.getElementById('shDelete').onclick = () => {
-          haptic('warning');
-          const backup = { ...rec };
-          state.records = state.records.filter((x) => x.id !== rec.id);
-          saveState(); closeSheet(); renderCurrent();
+          haptic('warning'); const backup = { ...rec };
+          state.records = state.records.filter((x) => x.id !== rec.id); saveState(); closeSheet(); renderCurrent();
           showToast('삭제했어요', () => { state.records.push(backup); saveState(); renderCurrent(); });
         };
       }
     }
 
-    /* ==================== Timer ==================== */
     function getTimerCurrentSplits() {
       let l = state.timer.leftSec || 0, r = state.timer.rightSec || 0;
       if (state.timer.running && state.timer.startedAt) {
@@ -2220,14 +2028,12 @@
       state.timer.startedAt = Date.now();
     }
     document.getElementById('btnToggleTimer').addEventListener('click', (e) => {
-      haptic('light');
-      const open = document.getElementById('timerAccordion').classList.toggle('open');
+      haptic('light'); const open = document.getElementById('timerAccordion').classList.toggle('open');
       e.currentTarget.setAttribute('aria-expanded', String(open));
     });
     function switchTimerSide(nextSide) {
       if (state.timer.side === nextSide) return;
-      haptic('select');
-      if (state.timer.running) commitRunningTime();
+      haptic('select'); if (state.timer.running) commitRunningTime();
       state.timer.side = nextSide; saveState(); updateTimerUI();
     }
     document.getElementById('timerSideL').addEventListener('click', () => switchTimerSide('L'));
@@ -2235,23 +2041,18 @@
     document.getElementById('btnTimerPlay').addEventListener('click', () => {
       haptic('medium');
       if (state.timer.running) { commitRunningTime(); state.timer.running = false; state.timer.startedAt = null; }
-      else {
-        if ((state.timer.leftSec + state.timer.rightSec) < 1) state.timer.side = getNextRecommendedSide();
-        state.timer.running = true; state.timer.startedAt = Date.now();
-      }
+      else { if ((state.timer.leftSec + state.timer.rightSec) < 1) state.timer.side = getNextRecommendedSide(); state.timer.running = true; state.timer.startedAt = Date.now(); }
       saveState(); updateTimerUI(); startTimerLoop();
     });
     document.getElementById('btnTimerReset').addEventListener('click', () => {
-      haptic('warning');
-      state.timer = { running: false, side: getNextRecommendedSide(), startedAt: null, leftSec: 0, rightSec: 0 };
+      haptic('warning'); state.timer = { running: false, side: getNextRecommendedSide(), startedAt: null, leftSec: 0, rightSec: 0 };
       saveState(); updateTimerUI(); startTimerLoop();
     });
     document.getElementById('btnTimerSave').addEventListener('click', () => {
       const { l, r, total } = getTimerCurrentSplits();
       if (total < 10) { haptic('warning'); showToast('10초 이상 측정 후 저장하세요'); return; }
       haptic('success');
-      const leftMin = l >= 30 ? Math.max(1, Math.round(l / 60)) : 0;
-      const rightMin = r >= 30 ? Math.max(1, Math.round(r / 60)) : 0;
+      const leftMin = l >= 30 ? Math.max(1, Math.round(l / 60)) : 0, rightMin = r >= 30 ? Math.max(1, Math.round(r / 60)) : 0;
       let side = 'L', dur = Math.max(1, Math.round(total / 60)), lm = 0, rm = 0;
       if (leftMin > 0 && rightMin > 0) { side = 'B'; dur = leftMin + rightMin; lm = leftMin; rm = rightMin; }
       else if (r >= l) side = 'R';
@@ -2259,34 +2060,23 @@
       const rec = { id: uid(), date: localDateStr(startDt), time: localTimeStr(startDt), isFeed: true, side, duration: dur, leftMin: lm, rightMin: rm, pee: false, poop: false, bath: false, pumpMl: 0, note: '' };
       state.records.push(rec); selectedDate = rec.date;
       state.timer = { running: false, side: side === 'L' ? 'R' : 'L', startedAt: null, leftSec: 0, rightSec: 0 };
-      saveState(); updateTimerUI(); startTimerLoop();
-      document.getElementById('timerAccordion').classList.remove('open');
-      renderHome(); showToast('수유 기록했어요');
+      saveState(); updateTimerUI(); startTimerLoop(); document.getElementById('timerAccordion').classList.remove('open'); renderHome(); showToast('수유 기록했어요');
     });
 
-    /* ==================== Whiteboard OCR & Bulk ==================== */
     function compressImageFile(file, maxDim = 1500, quality = 0.82, squareCrop = false) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
+        const reader = new FileReader(); reader.onerror = reject;
         reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
+          const img = new Image(); img.onerror = reject;
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
+            const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
             if (squareCrop) {
-              const size = Math.min(img.width, img.height);
-              canvas.width = canvas.height = maxDim;
+              const size = Math.min(img.width, img.height); canvas.width = canvas.height = maxDim;
               ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, maxDim, maxDim);
             } else {
               let { width, height } = img;
-              if (width > maxDim || height > maxDim) {
-                const ratio = Math.min(maxDim / width, maxDim / height);
-                width = Math.round(width * ratio); height = Math.round(height * ratio);
-              }
-              canvas.width = width; canvas.height = height;
-              ctx.drawImage(img, 0, 0, width, height);
+              if (width > maxDim || height > maxDim) { const ratio = Math.min(maxDim / width, maxDim / height); width = Math.round(width * ratio); height = Math.round(height * ratio); }
+              canvas.width = width; canvas.height = height; ctx.drawImage(img, 0, 0, width, height);
             }
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -2297,49 +2087,27 @@
     }
 
     document.getElementById('wbFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       try {
-        wbImageDataUrl = await compressImageFile(file, 1500, 0.82, false);
-        wbImageMime = 'image/jpeg';
-        document.getElementById('wbThumb').src = wbImageDataUrl;
-        document.getElementById('wbFileName').textContent = file.name;
-        document.getElementById('wbPreviewBar').classList.remove('hidden');
-        haptic('light');
+        wbImageDataUrl = await compressImageFile(file, 1500, 0.82, false); wbImageMime = 'image/jpeg';
+        document.getElementById('wbThumb').src = wbImageDataUrl; document.getElementById('wbFileName').textContent = file.name;
+        document.getElementById('wbPreviewBar').classList.remove('hidden'); haptic('light');
       } catch (err) { showToast('이미지를 불러오지 못했어요'); }
       e.target.value = '';
     });
-    document.getElementById('btnWbClear').addEventListener('click', () => {
-      haptic('select');
-      wbImageDataUrl = '';
-      document.getElementById('wbPreviewBar').classList.add('hidden');
-    });
+    document.getElementById('btnWbClear').addEventListener('click', () => { haptic('select'); wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden'); });
 
     document.getElementById('btnWbAnalyze').addEventListener('click', async () => {
       if (!wbImageDataUrl) return;
       if (!state.customApiKey) { openApiSettingsSheet(); showToast('API 키를 먼저 연결하세요'); return; }
-      haptic('light');
-      const btn = document.getElementById('btnWbAnalyze');
-      const oldHtml = btn.innerHTML;
+      haptic('light'); const btn = document.getElementById('btnWbAnalyze'), oldHtml = btn.innerHTML;
       btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
       try {
-        const base64 = wbImageDataUrl.split(',')[1];
-        const model = state.selectedModel || DEFAULT_MODELS[0];
-        const prompt = `당신은 한국 신생아 육아 화이트보드 기록 OCR 파서입니다. JSON 객체만 반환하세요.
-- 24시간제 HH:mm으로 변환하세요.
-- 수유: side("L"|"R"|"B"), duration(분).
-- 기저귀: pee, poop / 목욕: bath(목욕, 샤워, 씻김 등).
-- 유축: pumpMl / 체중: weights[{date, kg}].
-- 기본 기준일: ${selectedDate}
-{"date":"YYYY-MM-DD 또는 null","records":[{"time":"HH:mm","isFeed":true,"side":"L","duration":0,"pee":false,"poop":false,"bath":false,"pumpMl":0,"note":""}],"weights":[]}`;
-
+        const base64 = wbImageDataUrl.split(',')[1], model = state.selectedModel || DEFAULT_MODELS[0];
+        const prompt = `당신은 한국 신생아 육아 화이트보드 기록 OCR 파서입니다. JSON 객체만 반환하세요.\n- 24시간제 HH:mm으로 변환하세요.\n- 수유: side("L"|"R"|"B"), duration(분).\n- 기저귀: pee, poop / 목욕: bath.\n- 유축: pumpMl / 체중: weights[{date, kg}].\n- 기본 기준일: ${selectedDate}\n{"date":"YYYY-MM-DD 또는 null","records":[{"time":"HH:mm","isFeed":true,"side":"L","duration":0,"pee":false,"poop":false,"bath":false,"pumpMl":0,"note":""}],"weights":[]}`;
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.customApiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: wbImageMime, data: base64 } }] }],
-            generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
-          })
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: wbImageMime, data: base64 } }] }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error?.message || `API 오류 (${res.status})`);
@@ -2369,10 +2137,7 @@
         const recs = [], ws = [];
         for (const line of lines) {
           const wMatch = line.match(/(?:체중|몸무게)?\s*(\d\.\d{1,3})\s*kg/i);
-          if (wMatch && !line.match(/\d{1,2}[:시]/)) {
-            ws.push({ id: uid(), date: dStr, kg: Number(wMatch[1]), isBirth: false, memo: '' });
-            continue;
-          }
+          if (wMatch && !line.match(/\d{1,2}[:시]/)) { ws.push({ id: uid(), date: dStr, kg: Number(wMatch[1]), isBirth: false, memo: '' }); continue; }
           const tMatch = line.match(/(오전|오후|새벽|밤)?\s*(\d{1,2})\s*[:시]\s*(\d{1,2})?/);
           let hh = null, mm = 0;
           if (tMatch) {
@@ -2385,21 +2150,16 @@
           if (/양쪽|양/.test(line)) side = 'B';
           else if (/왼쪽|왼|\bL\b/i.test(line)) side = 'L';
           else if (/오른쪽|오|\bR\b/i.test(line)) side = 'R';
-          const dMatch = line.match(/(\d{1,3})\s*분/);
-          const dur = dMatch ? Number(dMatch[1]) : 0;
-          const poop = /똥|대변|\+대|\b대\b/.test(line);
-          const pee = /쉬|소변|\+소|\b소\b/.test(line);
-          const bath = /목욕|샤워|씻김/.test(line);
-          const pMatch = line.match(/(?:유축\s*)?(\d{2,3})\s*ml/i) || line.match(/유축\s*(\d{2,3})/);
-          const pumpMl = pMatch ? Number(pMatch[1]) : 0;
+          const dMatch = line.match(/(\d{1,3})\s*분/), dur = dMatch ? Number(dMatch[1]) : 0;
+          const poop = /똥|대변|\+대|\b대\b/.test(line), pee = /쉬|소변|\+소|\b소\b/.test(line), bath = /목욕|샤워|씻김/.test(line);
+          const pMatch = line.match(/(?:유축\s*)?(\d{2,3})\s*ml/i) || line.match(/유축\s*(\d{2,3})/), pumpMl = pMatch ? Number(pMatch[1]) : 0;
           const isFeed = Boolean(side || dur > 0);
           if (isFeed || poop || pee || bath || pumpMl > 0) {
             recs.push({ id: uid(), date: dStr, time: hh !== null ? `${pad(Math.min(23, hh))}:${pad(Math.min(59, mm))}` : localTimeStr(), isFeed, side: isFeed ? (side || 'L') : '', duration: isFeed ? dur : 0, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' });
           }
         }
         if (!recs.length && !ws.length) { haptic('warning'); showToast('인식된 줄이 없어요'); return; }
-        haptic('success');
-        openOcrPreviewSheet(dStr, recs, ws);
+        haptic('success'); openOcrPreviewSheet(dStr, recs, ws);
       };
     });
 
@@ -2408,10 +2168,7 @@
       const recRows = recs.map((r, i) => {
         const parts = [];
         if (r.isFeed) parts.push(`${sideLabel(r.side)} ${r.duration}분`);
-        if (r.poop) parts.push('대변');
-        if (r.pee) parts.push('소변');
-        if (r.bath) parts.push('목욕');
-        if (r.pumpMl) parts.push(`유축 ${r.pumpMl}ml`);
+        if (r.poop) parts.push('대변'); if (r.pee) parts.push('소변'); if (r.bath) parts.push('목욕'); if (r.pumpMl) parts.push(`유축 ${r.pumpMl}ml`);
         return `<label class="ocr-row"><input type="checkbox" class="ocr-check" data-ocr-idx="${i}" checked /><span class="tnum" style="font-weight:800;font-size:0.86rem;width:46px">${esc(r.time)}</span><span style="flex:1;font-size:0.88rem;font-weight:700">${esc(parts.join(' · ') || '기록')}</span></label>`;
       }).join('');
       const wRows = ws.map((w, i) => `<label class="ocr-row"><input type="checkbox" class="ocr-check" data-ocr-w="${i}" checked /><span class="badge blue">체중</span><span class="tnum" style="flex:1;font-size:0.88rem;font-weight:700">${esc(w.date)} · ${w.kg.toFixed(2)}kg</span></label>`).join('');
@@ -2423,8 +2180,7 @@
       `);
       document.getElementById('shClose').onclick = () => { haptic('select'); closeSheet(); };
       document.getElementById('btnOcrApply').onclick = () => {
-        const dStr = document.getElementById('ocrDate').value || targetDate;
-        let added = 0;
+        const dStr = document.getElementById('ocrDate').value || targetDate; let added = 0;
         document.querySelectorAll('[data-ocr-idx]').forEach((cb) => { if (cb.checked) { state.records.push({ ...recs[Number(cb.dataset.ocrIdx)], id: uid(), date: dStr }); added++; } });
         document.querySelectorAll('[data-ocr-w]').forEach((cb) => { if (cb.checked) { const item = ws[Number(cb.dataset.ocrW)]; state.weights.push({ ...item, id: uid(), date: item.date || dStr }); added++; } });
         selectedDate = dStr; wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden');
@@ -2432,7 +2188,6 @@
       };
     }
 
-    /* ==================== API Settings ==================== */
     function openApiSettingsSheet() {
       const opts = (state.availableModels?.length ? state.availableModels : DEFAULT_MODELS)
         .map((m) => `<option value="${esc(m)}" ${m === state.selectedModel ? 'selected' : ''}>${esc(m)}</option>`).join('');
@@ -2449,8 +2204,7 @@
       document.getElementById('btnFetchModels').onclick = async () => {
         const key = document.getElementById('apiKeyInput').value.trim();
         if (!key) { showToast('API 키를 입력하세요'); return; }
-        const btn = document.getElementById('btnFetchModels');
-        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+        const btn = document.getElementById('btnFetchModels'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
           const data = await res.json();
@@ -2458,10 +2212,8 @@
           const models = (data.models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name)).map((m) => m.name.replace(/^models\//, ''));
           if (!models.length) throw new Error('사용 가능한 모델이 없어요');
           state.availableModels = models;
-          const sel = document.getElementById('apiModelSelect');
-          sel.innerHTML = models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
-          haptic('success');
-          showToast(`${models.length}개 모델 불러왔어요`);
+          document.getElementById('apiModelSelect').innerHTML = models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+          haptic('success'); showToast(`${models.length}개 모델 불러왔어요`);
         } catch (err) { haptic('warning'); showToast(err.message?.slice(0, 36) || '연결 실패'); }
         finally { btn.disabled = false; btn.textContent = '불러오기'; }
       };
@@ -2476,7 +2228,6 @@
     document.getElementById('btnHomeApiChip').addEventListener('click', () => { haptic('light'); openApiSettingsSheet(); });
     document.getElementById('btnAllApiSettings').addEventListener('click', () => { haptic('light'); openApiSettingsSheet(); });
 
-    /* ==================== REPORT CHARTS ==================== */
     function renderReport() {
       renderDayClockAndDonut();
       renderVerticalTimeline();
@@ -2489,13 +2240,11 @@
       const rad = ((angleDeg - 90) * Math.PI) / 180;
       return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
     }
-
     function describeArc(cx, cy, r, startAngle, endAngle) {
       const sweep = endAngle - startAngle;
       if (sweep <= 0) return '';
       const safeEnd = sweep >= 360 ? startAngle + 359.99 : endAngle;
-      const start = polarToCartesian(cx, cy, r, safeEnd);
-      const end = polarToCartesian(cx, cy, r, startAngle);
+      const start = polarToCartesian(cx, cy, r, safeEnd), end = polarToCartesian(cx, cy, r, startAngle);
       const largeArc = safeEnd - startAngle <= 180 ? '0' : '1';
       return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
     }
@@ -2503,65 +2252,34 @@
     function renderDayClockAndDonut() {
       const st = getDayStats(selectedDate);
       document.getElementById('donutDateBadge').textContent = fmtShortDate(selectedDate);
-
-      /* --- TOP: 24h Clock-Style Circular Timeline --- */
       const cx = 120, cy = 120, R = 82;
       const feedArcs = st.records.filter((r) => r.isFeed).map((r) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const startMin = (hh || 0) * 60 + (mm || 0);
-        const durMin = Math.max(12, r.duration || 15);
-        const a0 = (startMin / 1440) * 360;
-        const a1 = ((startMin + durMin) / 1440) * 360;
+        const startMin = (hh || 0) * 60 + (mm || 0), durMin = Math.max(12, r.duration || 15);
         const col = r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)');
-        return `<path d="${describeArc(cx, cy, R, a0, a1)}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="butt" opacity="0.92"/>`;
+        return `<path d="${describeArc(cx, cy, R, (startMin / 1440) * 360, ((startMin + durMin) / 1440) * 360)}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="butt" opacity="0.92"/>`;
       }).join('');
-
       const markers = st.records.map((r) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const ang = (((hh || 0) * 60 + (mm || 0)) / 1440) * 360;
-        const out = [];
-        if (r.poop) {
-          const p = polarToCartesian(cx, cy, R - 20, ang);
-          out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.4"/>`);
-        }
-        if (r.pee) {
-          const p = polarToCartesian(cx, cy, R + 17, ang);
-          out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="var(--teal)"/>`);
-        }
-        if (r.pumpMl > 0) {
-          const p = polarToCartesian(cx, cy, R - 29, ang);
-          out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="var(--purple)"/>`);
-        }
-        if (r.bath) {
-          const p = polarToCartesian(cx, cy, R + 24, ang);
-          out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="var(--green)"/>`);
-        }
+        const ang = (((hh || 0) * 60 + (mm || 0)) / 1440) * 360, out = [];
+        if (r.poop) { const p = polarToCartesian(cx, cy, R - 20, ang); out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.4"/>`); }
+        if (r.pee) { const p = polarToCartesian(cx, cy, R + 17, ang); out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="var(--teal)"/>`); }
+        if (r.pumpMl > 0) { const p = polarToCartesian(cx, cy, R - 29, ang); out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="var(--purple)"/>`); }
+        if (r.bath) { const p = polarToCartesian(cx, cy, R + 24, ang); out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="var(--green)"/>`); }
         return out.join('');
       }).join('');
-
       const ticks = [0, 3, 6, 9, 12, 15, 18, 21].map((hr) => {
-        const ang = (hr / 24) * 360;
-        const major = hr % 6 === 0;
-        const p1 = polarToCartesian(cx, cy, R + 12, ang);
-        const p2 = polarToCartesian(cx, cy, R + (major ? 16 : 14), ang);
-        const lp = polarToCartesian(cx, cy, R + 28, ang);
-        return `
-          <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="var(--text-4)" stroke-width="${major ? 1.8 : 1.1}"/>
-          ${major ? `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-weight="700">${pad(hr)}</text>` : ''}
-        `;
+        const ang = (hr / 24) * 360, major = hr % 6 === 0;
+        const p1 = polarToCartesian(cx, cy, R + 12, ang), p2 = polarToCartesian(cx, cy, R + (major ? 16 : 14), ang), lp = polarToCartesian(cx, cy, R + 28, ang);
+        return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="var(--text-4)" stroke-width="${major ? 1.8 : 1.1}"/>${major ? `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-weight="700">${pad(hr)}</text>` : ''}`;
       }).join('');
 
       document.getElementById('cardDayClock').innerHTML = `
-        <div class="big-circle-head">
-          <span>하루 타임라인 (24시간 시계)</span>
-          <span class="badge blue tnum">${st.feedCount}회 수유</span>
-        </div>
+        <div class="big-circle-head"><span>하루 타임라인 (24시간 시계)</span><span class="badge blue tnum">${st.feedCount}회 수유</span></div>
         <svg viewBox="0 0 240 240" class="big-clock-svg">
           <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--surface)" stroke-width="22"/>
           <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>
-          ${feedArcs}
-          ${markers}
-          ${ticks}
+          ${feedArcs}${markers}${ticks}
           <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="var(--text-1)" font-size="18" font-weight="800">${fmtShortDate(selectedDate)}</text>
           <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="var(--text-3)" font-size="11" font-weight="700">${st.feedDur ? fmtDurationMin(st.feedDur) : '기록 대기'}</text>
         </svg>
@@ -2575,37 +2293,21 @@
         </div>
       `;
 
-      /* --- BOTTOM: Time Breakdown Donut (Feed vs Gap) --- */
-      const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
-      const gapMin = 1440 - feedMin;
-      const feedPct = ((feedMin / 1440) * 100).toFixed(1);
-      const gapPct = (100 - Number(feedPct)).toFixed(1);
-      const dR = 68, dC = 2 * Math.PI * dR;
-      const feedLen = (feedMin / 1440) * dC;
+      const feedMin = Math.min(1440, Math.round(st.feedDur || 0)), gapMin = 1440 - feedMin;
+      const feedPct = ((feedMin / 1440) * 100).toFixed(1), gapPct = (100 - Number(feedPct)).toFixed(1);
+      const dR = 68, dC = 2 * Math.PI * dR, feedLen = (feedMin / 1440) * dC;
 
       document.getElementById('cardDayDonut').innerHTML = `
-        <div class="big-circle-head">
-          <span>하루 시간 구성 (비율)</span>
-          <span class="badge gray tnum">총 24시간</span>
-        </div>
+        <div class="big-circle-head"><span>하루 시간 구성 (비율)</span><span class="badge gray tnum">총 24시간</span></div>
         <svg viewBox="0 0 196 196" class="big-donut-svg">
           <circle cx="98" cy="98" r="${dR}" fill="none" stroke="var(--surface)" stroke-width="26"/>
-          <circle cx="98" cy="98" r="${dR}" fill="none" stroke="var(--blue)" stroke-width="26"
-            stroke-dasharray="${feedLen.toFixed(1)} ${dC.toFixed(1)}" transform="rotate(-90 98 98)" stroke-linecap="round"/>
+          <circle cx="98" cy="98" r="${dR}" fill="none" stroke="var(--blue)" stroke-width="26" stroke-dasharray="${feedLen.toFixed(1)} ${dC.toFixed(1)}" transform="rotate(-90 98 98)" stroke-linecap="round"/>
           <text x="98" y="92" text-anchor="middle" fill="var(--text-1)" font-size="26" font-weight="800">${feedPct}%</text>
           <text x="98" y="114" text-anchor="middle" fill="var(--text-3)" font-size="12" font-weight="700">수유 비중</text>
         </svg>
         <div class="donut-legend-wide">
-          <div class="donut-leg-pill">
-            <span class="donut-leg-left"><span class="donut-dot" style="background:var(--blue)"></span>수유 시간</span>
-            <strong class="tnum">${fmtDurationMin(feedMin)}</strong>
-            <span class="tnum">${feedPct}%</span>
-          </div>
-          <div class="donut-leg-pill">
-            <span class="donut-leg-left"><span class="donut-dot" style="background:var(--line)"></span>공백 (수면·대기)</span>
-            <strong class="tnum">${fmtDurationShort(gapMin)}</strong>
-            <span class="tnum">${gapPct}%</span>
-          </div>
+          <div class="donut-leg-pill"><span class="donut-leg-left"><span class="donut-dot" style="background:var(--blue)"></span>수유 시간</span><strong class="tnum">${fmtDurationMin(feedMin)}</strong><span class="tnum">${feedPct}%</span></div>
+          <div class="donut-leg-pill"><span class="donut-leg-left"><span class="donut-dot" style="background:var(--line)"></span>공백 (수면·대기)</span><strong class="tnum">${fmtDurationShort(gapMin)}</strong><span class="tnum">${gapPct}%</span></div>
         </div>
       `;
     }
@@ -2613,83 +2315,47 @@
     function renderVerticalTimeline() {
       const days = getLastNDates(7, selectedDate);
       if (!days.includes(selectedVtlDate)) selectedVtlDate = days[days.length - 1];
-
-      const W = 360, H = 228, PL = 34, PR = 6, PT = 14, PB = 26;
-      const cw = W - PL - PR, ch = H - PT - PB;
-      const colW = cw / 7;
-
+      const W = 360, H = 228, PL = 34, PR = 6, PT = 14, PB = 26, cw = W - PL - PR, ch = H - PT - PB, colW = cw / 7;
       const gridLines = [0, 6, 12, 18, 24].map((hr) => {
         const y = PT + (hr / 24) * ch;
-        return `
-          <line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="var(--line)" stroke-dasharray="${hr === 0 || hr === 24 ? '' : '3 3'}" stroke-width="1"/>
-          <text x="${PL - 5}" y="${y + 3.5}" text-anchor="end" fill="var(--text-3)" font-size="9.5" font-weight="600">${pad(hr)}h</text>
-        `;
+        return `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="var(--line)" stroke-dasharray="${hr === 0 || hr === 24 ? '' : '3 3'}" stroke-width="1"/><text x="${PL - 5}" y="${y + 3.5}" text-anchor="end" fill="var(--text-3)" font-size="9.5" font-weight="600">${pad(hr)}h</text>`;
       }).join('');
-
       const cols = days.map((d, i) => {
-        const x0 = PL + i * colW;
-        const barX = x0 + 5, barW = colW - 10;
-        const sel = d === selectedVtlDate;
+        const x0 = PL + i * colW, barX = x0 + 5, barW = colW - 10, sel = d === selectedVtlDate;
         const dayRecs = state.records.filter((r) => r.date === d);
-
         const feedBlocks = dayRecs.filter((r) => r.isFeed).map((r) => {
           const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-          const startMin = (hh || 0) * 60 + (mm || 0);
-          const durMin = Math.max(10, r.duration || 12);
-          const y = PT + (startMin / 1440) * ch;
-          const h = Math.max(4, Math.min(ch - (y - PT), (durMin / 1440) * ch));
+          const y = PT + (((hh || 0) * 60 + (mm || 0)) / 1440) * ch, h = Math.max(4, Math.min(ch - (y - PT), (Math.max(10, r.duration || 12) / 1440) * ch));
           return `<rect x="${barX}" y="${y}" width="${barW}" height="${h}" rx="3" fill="var(--blue)" opacity="0.9"/>`;
         }).join('');
-
         const markers = vtlMarkerMode === 'feed' ? '' : dayRecs.map((r) => {
           const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-          const y = PT + (((hh || 0) * 60 + (mm || 0)) / 1440) * ch;
-          const out = [];
+          const y = PT + (((hh || 0) * 60 + (mm || 0)) / 1440) * ch, out = [];
           if (r.poop) out.push(`<circle cx="${barX + barW - 3}" cy="${y}" r="2.8" fill="var(--orange)"/>`);
           if (r.pee) out.push(`<circle cx="${barX + 3}" cy="${y}" r="2.5" fill="var(--teal)"/>`);
           if (r.pumpMl > 0) out.push(`<circle cx="${barX + barW / 2}" cy="${y}" r="2.6" fill="var(--purple)"/>`);
           if (r.bath) out.push(`<circle cx="${barX + barW / 2}" cy="${Math.min(PT + ch - 3, y + 3)}" r="2.6" fill="var(--green)"/>`);
           return out.join('');
         }).join('');
-
-        return `
-          <g class="vtl-col" data-vd="${d}" style="cursor:pointer">
-            <rect x="${x0}" y="${PT}" width="${colW}" height="${ch}" rx="7" fill="${sel ? 'var(--blue-soft)' : 'var(--surface-sub)'}" opacity="${sel ? '0.68' : '0.88'}"/>
-            ${feedBlocks}
-            ${markers}
-            <text x="${x0 + colW / 2}" y="${H - 7}" text-anchor="middle" fill="${sel ? 'var(--text-1)' : 'var(--text-3)'}" font-size="9.5" font-weight="${sel ? '800' : '600'}">${fmtShortDate(d)}</text>
-          </g>
-        `;
+        return `<g class="vtl-col" data-vd="${d}" style="cursor:pointer"><rect x="${x0}" y="${PT}" width="${colW}" height="${ch}" rx="7" fill="${sel ? 'var(--blue-soft)' : 'var(--surface-sub)'}" opacity="${sel ? '0.68' : '0.88'}"/><${'g'}>{feedBlocks}</g>${feedBlocks}${markers}<text x="${x0 + colW / 2}" y="${H - 7}" text-anchor="middle" fill="${sel ? 'var(--text-1)' : 'var(--text-3)'}" font-size="9.5" font-weight="${sel ? '800' : '600'}">${fmtShortDate(d)}</text></g>`.replace('<g>{feedBlocks}</g>', '');
       }).join('');
 
       document.getElementById('chartVerticalTimeline').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${gridLines}${cols}</svg>`;
       const st = getDayStats(selectedVtlDate);
-      document.getElementById('vtlDetailBar').innerHTML = `
-        <span><strong>${fmtShortDate(selectedVtlDate)}</strong> · 수유 ${st.feedCount}회 (${fmtDurationMin(st.feedDur)})</span>
-        <span>대 ${st.poopCount} · 소 ${st.peeCount} · 유축 ${st.pumpMl}ml</span>
-      `;
+      document.getElementById('vtlDetailBar').innerHTML = `<span><strong>${fmtShortDate(selectedVtlDate)}</strong> · 수유 ${st.feedCount}회 (${fmtDurationMin(st.feedDur)})</span><span>대 ${st.poopCount} · 소 ${st.peeCount} · 유축 ${st.pumpMl}ml</span>`;
 
       document.querySelectorAll('#chartVerticalTimeline .vtl-col').forEach((g) => {
         g.addEventListener('click', () => {
           const clickedDate = g.dataset.vd;
-          if (selectedVtlDate === clickedDate) {
-            haptic('light');
-            openEnlargedVtlSheet(clickedDate);
-          } else {
-            haptic('select');
-            selectedVtlDate = clickedDate;
-            renderVerticalTimeline();
-          }
+          if (selectedVtlDate === clickedDate) { haptic('light'); openEnlargedVtlSheet(clickedDate); }
+          else { haptic('select'); selectedVtlDate = clickedDate; renderVerticalTimeline(); }
         });
       });
     }
 
-    document.getElementById('btnEnlargeVtl').addEventListener('click', () => {
-      haptic('light');
-      openEnlargedVtlSheet(selectedVtlDate);
-    });
+    document.getElementById('btnEnlargeVtl').addEventListener('click', () => { haptic('light'); openEnlargedVtlSheet(selectedVtlDate); });
 
-function openEnlargedVtlSheet(dateStr) {
+    function openEnlargedVtlSheet(dateStr) {
       selectedVtlDate = dateStr;
       const st = getDayStats(dateStr);
       const dayRecs = [...st.records].sort((a, b) => a.time.localeCompare(b.time));
@@ -2701,14 +2367,8 @@ function openEnlargedVtlSheet(dateStr) {
         if (r.pee) badges.push(`<span class="badge teal">소</span>`);
         if (r.pumpMl > 0) badges.push(`<span class="badge purple">${r.pumpMl}ml</span>`);
         if (r.bath) badges.push(`<span class="badge green">목욕</span>`);
-
-        const barCol = r.isFeed
-          ? (r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)'))
-          : 'var(--line)';
-        const mainText = r.isFeed
-          ? `${sideLabel(r.side)} 직수 ${r.duration || 0}분`
-          : (r.pumpMl > 0 ? `유축 ${r.pumpMl}ml` : (r.bath ? '목욕' : (r.poop ? '대변' : '소변')));
-
+        const barCol = r.isFeed ? (r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)')) : 'var(--line)';
+        const mainText = r.isFeed ? `${sideLabel(r.side)} 직수 ${r.duration || 0}분` : (r.pumpMl > 0 ? `유축 ${r.pumpMl}ml` : (r.bath ? '목욕' : (r.poop ? '대변' : '소변')));
         return `
           <button type="button" class="detail-list-row tnum" data-vtl-edit="${esc(r.id)}" style="gap:10px;align-items:center;">
             <span style="width:44px;flex-shrink:0;font-weight:800;color:var(--text-1);">${esc(r.time)}</span>
@@ -2723,13 +2383,9 @@ function openEnlargedVtlSheet(dateStr) {
 
       openSheet(`
         <div class="enlarged-day-nav">
-          <button class="date-nav-btn" id="vtlPrevDay" aria-label="전날">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
+          <button class="date-nav-btn" id="vtlPrevDay" aria-label="전날"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <div class="enlarged-day-title tnum">${fmtHeaderDate(dateStr)}</div>
-          <button class="date-nav-btn" id="vtlNextDay" aria-label="다음날">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
+          <button class="date-nav-btn" id="vtlNextDay" aria-label="다음날"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
         </div>
         <div class="sheet-kv-grid">
           <div class="sheet-kv"><div class="sheet-kv-l">수유</div><div class="sheet-kv-v tnum">${st.feedCount}회 · ${fmtDurationShort(st.feedDur)}</div></div>
@@ -2755,19 +2411,16 @@ function openEnlargedVtlSheet(dateStr) {
 
     document.querySelectorAll('#vtlMarkerToggle .seg-btn').forEach((b) => {
       b.addEventListener('click', () => {
-        haptic('select');
-        vtlMarkerMode = b.dataset.m;
+        haptic('select'); vtlMarkerMode = b.dataset.m;
         document.querySelectorAll('#vtlMarkerToggle .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
         renderVerticalTimeline();
       });
     });
 
     function renderReportGrowth() {
-      const ws = getWeightStats();
-      const avgEl = document.getElementById('repWeightAvg'), badgeEl = document.getElementById('repWeightBadge');
+      const ws = getWeightStats(), avgEl = document.getElementById('repWeightAvg'), badgeEl = document.getElementById('repWeightBadge');
       const subEl = document.getElementById('repWeightSub'), chartEl = document.getElementById('chartWeight');
       const detailEl = document.getElementById('weightDetailBar'), listEl = document.getElementById('weightList');
-
       if (!ws.latest) {
         avgEl.textContent = '기록 없음'; badgeEl.classList.add('hidden'); subEl.textContent = '';
         chartEl.innerHTML = `<div class="empty-state" style="padding:18px 0">체중을 추가하면 추세 그래프가 표시돼요</div>`;
@@ -2775,8 +2428,7 @@ function openEnlargedVtlSheet(dateStr) {
       }
       if (ws.avgPerDay !== null) {
         avgEl.textContent = `일평균 ${ws.avgPerDay >= 0 ? '+' : ''}${ws.avgPerDay}g`;
-        const b = getWeightBadgeInfo(ws.avgPerDay);
-        badgeEl.className = `badge ${b.cls}`; badgeEl.textContent = b.text;
+        const b = getWeightBadgeInfo(ws.avgPerDay); badgeEl.className = `badge ${b.cls}`; badgeEl.textContent = b.text;
         subEl.textContent = `첫 기록 대비 ${ws.totalGain >= 0 ? '+' : ''}${(ws.totalGain / 1000).toFixed(2)}kg · 최근 ${ws.latest.kg.toFixed(2)}kg (${fmtShortDate(ws.latest.date)})`;
       } else {
         avgEl.textContent = `${ws.latest.kg.toFixed(2)}kg`; badgeEl.className = 'badge gray'; badgeEl.textContent = '2건 이상 필요';
@@ -2785,11 +2437,8 @@ function openEnlargedVtlSheet(dateStr) {
       const list = ws.list;
       if (list.length >= 2) {
         const W = 360, H = 148, PL = 38, PR = 14, PT = 16, PB = 28, cw = W - PL - PR, ch = H - PT - PB;
-        const vals = list.map((x) => x.kg);
-        const minV = Math.floor((Math.min(...vals) - 0.15) * 10) / 10;
-        const maxV = Math.ceil((Math.max(...vals) + 0.15) * 10) / 10;
-        const rangeV = Math.max(0.2, maxV - minV);
-        const minT = parseLocalDate(list[0].date).getTime(), rangeT = Math.max(86400000, parseLocalDate(list[list.length - 1].date).getTime() - minT);
+        const vals = list.map((x) => x.kg), minV = Math.floor((Math.min(...vals) - 0.15) * 10) / 10, maxV = Math.ceil((Math.max(...vals) + 0.15) * 10) / 10;
+        const rangeV = Math.max(0.2, maxV - minV), minT = parseLocalDate(list[0].date).getTime(), rangeT = Math.max(86400000, parseLocalDate(list[list.length - 1].date).getTime() - minT);
         const pts = list.map((w, i) => ({ x: PL + ((parseLocalDate(w.date).getTime() - minT) / rangeT) * cw, y: PT + ch - ((w.kg - minV) / rangeV) * ch, w, i }));
         const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
         const areaD = `${pathD} L${pts[pts.length - 1].x.toFixed(1)},${PT + ch} L${pts[0].x.toFixed(1)},${PT + ch} Z`;
@@ -2803,19 +2452,14 @@ function openEnlargedVtlSheet(dateStr) {
           return `<g class="w-dot" data-wid="${esc(p.w.id)}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="14" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${active ? 5.5 : 3.8}" fill="${active ? 'var(--blue)' : 'var(--surface)'}" stroke="var(--blue)" stroke-width="2.2"/></g>`;
         }).join('');
         chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="wgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--blue)" stop-opacity="0.20"/><stop offset="100%" stop-color="var(--blue)" stop-opacity="0.01"/></linearGradient></defs>${grids}<path d="${areaD}" fill="url(#wgGrad)"/><path d="${pathD}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/><g>${dots}</g>${xIdxs.map((i) => `<text x="${pts[i].x}" y="${H - 6}" text-anchor="middle" fill="var(--text-3)" font-size="10" font-weight="600">${fmtShortDate(list[i].date)}</text>`).join('')}</svg>`;
-        const activeW = list.find((x) => x.id === selectedWeightId) || list[list.length - 1];
-        const activeIdx = list.findIndex((x) => x.id === activeW.id);
+        const activeW = list.find((x) => x.id === selectedWeightId) || list[list.length - 1], activeIdx = list.findIndex((x) => x.id === activeW.id);
         const deltaStr = activeIdx > 0 ? `이전 대비 ${(activeW.kg - list[activeIdx - 1].kg) * 1000 >= 0 ? '+' : ''}${Math.round((activeW.kg - list[activeIdx - 1].kg) * 1000)}g` : (activeW.isBirth ? '출생 체중' : '');
         detailEl.classList.remove('hidden');
         detailEl.innerHTML = `<span>${fmtShortDate(activeW.date)} · <strong>${activeW.kg.toFixed(2)}kg</strong></span><span style="color:var(--blue)">${deltaStr}</span>`;
         chartEl.querySelectorAll('.w-dot').forEach((g) => g.addEventListener('click', () => { haptic('select'); selectedWeightId = g.dataset.wid; renderReportGrowth(); }));
       } else { chartEl.innerHTML = ''; detailEl.classList.add('hidden'); }
-
-      const listDesc = [...list].reverse();
-      listEl.innerHTML = listDesc.map((w) => {
-        const idx = list.findIndex((x) => x.id === w.id);
-        const age = getBabyAgeOn(w.date);
-        const subParts = [];
+      listEl.innerHTML = [...list].reverse().map((w) => {
+        const idx = list.findIndex((x) => x.id === w.id), age = getBabyAgeOn(w.date), subParts = [];
         if (!w.isBirth && age) subParts.push(`생후 ${age.days}일`);
         if (!w.isBirth && idx > 0) { const diffG = Math.round((w.kg - list[idx - 1].kg) * 1000); subParts.push(`${diffG >= 0 ? '+' : ''}${diffG}g`); }
         if (w.memo) subParts.push(esc(w.memo));
@@ -2826,8 +2470,7 @@ function openEnlargedVtlSheet(dateStr) {
 
     document.getElementById('btnAddWeight').addEventListener('click', () => { haptic('light'); openWeightSheet(null); });
     function openWeightSheet(w) {
-      const isEdit = Boolean(w);
-      const d = w ? { ...w } : { id: uid(), date: localDateStr(), kg: '', isBirth: false, memo: '' };
+      const isEdit = Boolean(w), d = w ? { ...w } : { id: uid(), date: localDateStr(), kg: '', isBirth: false, memo: '' };
       openSheet(`
         <div class="sheet-title"><span>${isEdit ? '체중 수정' : '체중 기록'}</span><button style="color:var(--text-3);font-weight:700" id="shClose">닫기</button></div>
         <div class="field-row-2 field"><div><label>날짜</label><input type="date" class="input tnum" id="wDate" value="${esc(d.date)}" /></div><div><label>체중 (kg)</label><input type="number" step="0.01" class="input tnum" id="wKg" value="${d.kg === '' ? '' : d.kg}" /></div></div>
@@ -2851,21 +2494,14 @@ function openEnlargedVtlSheet(dateStr) {
     }
 
     function renderReportFeedsAndRhythm() {
-      const days = getLastNDates(7, selectedDate);
-      const stats = days.map((d) => getDayStats(d));
-      const isCount = feedChartMetric === 'count';
-      const vals = stats.map((s) => isCount ? s.feedCount : s.feedDur);
-      const maxVal = Math.max(isCount ? 10 : 120, ...vals, 1);
-      const nonZero = vals.filter((v) => v > 0);
-      const avg = nonZero.length ? nonZero.reduce((a, b) => a + b, 0) / nonZero.length : 0;
+      const days = getLastNDates(7, selectedDate), stats = days.map((d) => getDayStats(d)), isCount = feedChartMetric === 'count';
+      const vals = stats.map((s) => isCount ? s.feedCount : s.feedDur), maxVal = Math.max(isCount ? 10 : 120, ...vals, 1);
+      const nonZero = vals.filter((v) => v > 0), avg = nonZero.length ? nonZero.reduce((a, b) => a + b, 0) / nonZero.length : 0;
       document.getElementById('repFeedAvgLabel').textContent = avg ? (isCount ? `평균 ${avg.toFixed(1)}회/일` : `평균 ${fmtDurationShort(avg)}/일`) : '';
       if (!days.includes(selectedFeedDate)) selectedFeedDate = days[days.length - 1];
-
       const W = 360, H = 132, PL = 10, PR = 10, PT = 22, PB = 26, cw = W - PL - PR, ch = H - PT - PB, step = cw / 7, bw = 26;
       const bars = stats.map((s, i) => {
-        const v = isCount ? s.feedCount : s.feedDur;
-        const bh = Math.max(v > 0 ? 6 : 3, (v / maxVal) * ch);
-        const x = PL + step * i + (step - bw) / 2, y = PT + ch - bh, sel = s.dateStr === selectedFeedDate;
+        const v = isCount ? s.feedCount : s.feedDur, bh = Math.max(v > 0 ? 6 : 3, (v / maxVal) * ch), x = PL + step * i + (step - bw) / 2, y = PT + ch - bh, sel = s.dateStr === selectedFeedDate;
         return `<g class="feed-bar" data-d="${s.dateStr}" style="cursor:pointer"><rect x="${PL + step * i}" y="0" width="${step}" height="${H}" fill="transparent"/><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${v === 0 ? 'var(--line)' : (sel ? 'var(--blue)' : 'var(--blue-soft)')}"/><text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle" fill="${sel ? 'var(--text-1)' : 'var(--text-3)'}" font-size="10" font-weight="${sel ? '800' : '600'}">${fmtShortDate(s.dateStr)}</text></g>`;
       }).join('');
       document.getElementById('chartFeeds7').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${bars}</svg>`;
@@ -2873,8 +2509,7 @@ function openEnlargedVtlSheet(dateStr) {
       document.getElementById('feedDetailBar').innerHTML = selStat.feedCount ? `<span><strong>${fmtShortDate(selStat.dateStr)}</strong> · ${selStat.feedCount}회</span><span>총 ${fmtDurationMin(selStat.feedDur)}</span>` : `<span><strong>${fmtShortDate(selStat.dateStr)}</strong></span><span>수유 기록 없음</span>`;
       document.querySelectorAll('#chartFeeds7 .feed-bar').forEach((g) => g.addEventListener('click', () => { haptic('select'); selectedFeedDate = g.dataset.d; renderReportFeedsAndRhythm(); }));
 
-      const nights = days.map((d) => ({ date: d, min: getNightMaxGap(d) }));
-      const validNights = nights.filter((n) => n.min > 0);
+      const nights = days.map((d) => ({ date: d, min: getNightMaxGap(d) })), validNights = nights.filter((n) => n.min > 0);
       const latestNight = validNights.length ? validNights[validNights.length - 1] : null;
       document.getElementById('repNightMax').textContent = latestNight ? fmtDurationMin(latestNight.min) : '기록 없음';
       const nightDeltaEl = document.getElementById('repNightDelta');
@@ -2883,27 +2518,19 @@ function openEnlargedVtlSheet(dateStr) {
           const diff = validNights[validNights.length - 1].min - validNights[validNights.length - 2].min;
           nightDeltaEl.className = 'badge ' + (diff > 0 ? 'green' : diff < 0 ? 'amber' : 'gray');
           nightDeltaEl.textContent = diff === 0 ? '직전과 동일' : `${diff > 0 ? '+' : '-'}${fmtDurationMin(Math.abs(diff))}`;
-        } else {
-          nightDeltaEl.className = 'badge gray';
-          nightDeltaEl.textContent = '비교 데이터 부족';
-        }
+        } else { nightDeltaEl.className = 'badge gray'; nightDeltaEl.textContent = '비교 데이터 부족'; }
       }
       const nMax = Math.max(240, ...nights.map((n) => n.min));
-      const nBars = nights.map((n, i) => {
-        const bh = Math.max(n.min > 0 ? 6 : 3, (n.min / nMax) * 62);
-        const x = PL + step * i + (step - 22) / 2, y = 80 - bh;
+      document.getElementById('chartNightGap').innerHTML = `<svg viewBox="0 0 ${W} 104">${nights.map((n, i) => {
+        const bh = Math.max(n.min > 0 ? 6 : 3, (n.min / nMax) * 62), x = PL + step * i + (step - 22) / 2, y = 80 - bh;
         return `<rect x="${x}" y="${y}" width="22" height="${bh}" rx="7" fill="${n.min === 0 ? 'var(--line)' : 'var(--teal)'}"/><text x="${x + 11}" y="99" text-anchor="middle" fill="var(--text-3)" font-size="10" font-weight="600">${fmtShortDate(n.date)}</text>`;
-      }).join('');
-      document.getElementById('chartNightGap').innerHTML = `<svg viewBox="0 0 ${W} 104">${nBars}</svg>`;
+      }).join('')}</svg>`;
 
-      const ivs = stats.map((s) => ({ date: s.dateStr, min: Math.round(s.avgInterval) }));
-      const validIvs = ivs.filter((x) => x.min > 0);
+      const ivs = stats.map((s) => ({ date: s.dateStr, min: Math.round(s.avgInterval) })), validIvs = ivs.filter((x) => x.min > 0);
       document.getElementById('repIntervalAvg').textContent = validIvs.length ? `7일 평균 ${fmtDurationShort(validIvs.reduce((a, b) => a + b.min, 0) / validIvs.length)}` : '-';
-      if (!validIvs.length) {
-        document.getElementById('chartIntervals').innerHTML = `<div class="empty-state" style="padding:14px 0">수유 간격 데이터가 부족해요</div>`;
-      } else {
-        const iMin = Math.max(30, Math.min(...validIvs.map((v) => v.min)) - 20);
-        const iMax = Math.max(iMin + 60, Math.max(...validIvs.map((v) => v.min)) + 20);
+      if (!validIvs.length) document.getElementById('chartIntervals').innerHTML = `<div class="empty-state" style="padding:14px 0">수유 간격 데이터가 부족해요</div>`;
+      else {
+        const iMin = Math.max(30, Math.min(...validIvs.map((v) => v.min)) - 20), iMax = Math.max(iMin + 60, Math.max(...validIvs.map((v) => v.min)) + 20);
         const pts = ivs.map((v, i) => ({ x: PL + step * i + step / 2, y: v.min > 0 ? 18 + 56 - ((v.min - iMin) / (iMax - iMin)) * 56 : null, v }));
         const pathD = pts.filter((p) => p.y !== null).map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
         document.getElementById('chartIntervals').innerHTML = `<svg viewBox="0 0 ${W} 98"><path d="${pathD}" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/>${pts.map((p) => `${p.y !== null ? `<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2"/>` : ''}<text x="${p.x}" y="93" text-anchor="middle" fill="var(--text-3)" font-size="10" font-weight="600">${fmtShortDate(p.v.date)}</text>`).join('')}</svg>`;
@@ -2913,28 +2540,24 @@ function openEnlargedVtlSheet(dateStr) {
       state.records.forEach((r) => { if (r.pumpMl > 0) pumpByDate[r.date] = (pumpByDate[r.date] || 0) + r.pumpMl; });
       const pumpDays = Object.keys(pumpByDate).sort().slice(-7).map((d) => ({ date: d, ml: pumpByDate[d] }));
       document.getElementById('repPumpAvg').textContent = pumpDays.length ? `일평균 ${Math.round(pumpDays.reduce((a, b) => a + b.ml, 0) / pumpDays.length)}ml` : '-';
-      if (!pumpDays.length) {
-        document.getElementById('chartPump').innerHTML = `<div class="empty-state" style="padding:14px 0">유축 기록이 없어요</div>`;
-      } else {
+      if (!pumpDays.length) document.getElementById('chartPump').innerHTML = `<div class="empty-state" style="padding:14px 0">유축 기록이 없어요</div>`;
+      else {
         const maxMl = Math.max(100, ...pumpDays.map((p) => p.ml)), pStep = cw / pumpDays.length, pBw = Math.min(34, pStep * 0.56);
-        const pBars = pumpDays.map((p, i) => {
+        document.getElementById('chartPump').innerHTML = `<svg viewBox="0 0 ${W} 108">${pumpDays.map((p, i) => {
           const bh = Math.max(6, (p.ml / maxMl) * 66), x = PL + pStep * i + (pStep - pBw) / 2, y = 84 - bh;
           return `<rect x="${x}" y="${y}" width="${pBw}" height="${bh}" rx="8" fill="var(--purple)"/><text x="${x + pBw / 2}" y="103" text-anchor="middle" fill="var(--text-3)" font-size="10" font-weight="600">${fmtShortDate(p.date)}</text>`;
-        }).join('');
-        document.getElementById('chartPump').innerHTML = `<svg viewBox="0 0 ${W} 108">${pBars}</svg>`;
+        }).join('')}</svg>`;
       }
     }
 
     document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((b) => b.addEventListener('click', () => {
-      haptic('select');
-      feedChartMetric = b.dataset.m;
+      haptic('select'); feedChartMetric = b.dataset.m;
       document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
       renderReportFeedsAndRhythm();
     }));
 
     function renderReportBalance() {
-      const bal = get7DayBalance(selectedDate);
-      const tagEl = document.getElementById('repBalanceTag');
+      const bal = get7DayBalance(selectedDate), tagEl = document.getElementById('repBalanceTag');
       if (!bal.total) { tagEl.classList.add('hidden'); document.getElementById('balanceArea').innerHTML = `<div class="empty-state" style="padding:18px 0">최근 7일 직수 기록이 없어요</div>`; return; }
       if (Math.abs(bal.lPct - bal.rPct) >= 15) { tagEl.classList.remove('hidden'); tagEl.textContent = bal.lPct > bal.rPct ? '왼쪽 위주' : '오른쪽 위주'; }
       else tagEl.classList.add('hidden');
@@ -2944,7 +2567,6 @@ function openEnlargedVtlSheet(dateStr) {
       `;
     }
 
-    /* ==================== PNG Export & Share (Option A: Comprehensive 5-Card Report) ==================== */
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
@@ -2952,59 +2574,26 @@ function openEnlargedVtlSheet(dateStr) {
     }
 
     async function buildReportCanvas() {
-      const dark = !!state.darkMode;
-      const pal = dark
-        ? {
-            bg: '#101012', surface: '#1C1C22', surfaceSub: '#23232A', line: '#2C2C35',
-            text1: '#F2F4F6', text2: '#B0B8C1', text3: '#7A828E',
-            blue: '#4C94FF', blueSoft: 'rgba(49, 130, 246, 0.16)',
-            teal: '#22C1D0', tealSoft: 'rgba(0, 164, 180, 0.16)',
-            green: '#22C984', greenSoft: 'rgba(3, 178, 108, 0.16)'
-          }
-        : {
-            bg: '#F2F4F6', surface: '#FFFFFF', surfaceSub: '#F8F9FA', line: '#E5E8EB',
-            text1: '#191F28', text2: '#4E5968', text3: '#8B95A1',
-            blue: '#3182F6', blueSoft: '#E8F3FF',
-            teal: '#00A4B4', tealSoft: '#E5F7F9',
-            green: '#03B26C', greenSoft: '#E6F7F0'
-          };
       try { if (document.fonts?.ready) await document.fonts.ready; } catch (e) {}
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080; canvas.height = 1960;
-      const ctx = canvas.getContext('2d');
-      const font = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
-      const st = getDayStats(selectedDate);
-      const ws = getWeightStats();
-      const days = getLastNDates(7, selectedDate);
-      const age = getBabyAgeOn(selectedDate);
-      const bal = get7DayBalance(selectedDate);
-      const nightMax = getNightMaxGap(selectedDate);
-
+      const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1960;
+      const ctx = canvas.getContext('2d'), font = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+      const st = getDayStats(selectedDate), ws = getWeightStats(), days = getLastNDates(7, selectedDate), age = getBabyAgeOn(selectedDate), bal = get7DayBalance(selectedDate), nightMax = getNightMaxGap(selectedDate);
       ctx.fillStyle = '#F2F4F6'; ctx.fillRect(0, 0, 1080, 1960);
-
-      // 1. Header Card
-      ctx.fillStyle = '#191F28'; ctx.font = `800 50px ${font}`;
-      ctx.fillText(`${state.profile.name} 리포트`, 60, 104);
-      ctx.fillStyle = '#6B7684'; ctx.font = `600 28px ${font}`;
-      ctx.fillText(`${selectedDate.replace(/-/g, '.')} 기준${age ? ` · 생후 ${age.days}일 (${age.week}주차)` : ''}`, 60, 152);
+      ctx.fillStyle = '#191F28'; ctx.font = `800 50px ${font}`; ctx.fillText(`${state.profile.name} 리포트`, 60, 104);
+      ctx.fillStyle = '#6B7684'; ctx.font = `600 28px ${font}`; ctx.fillText(`${selectedDate.replace(/-/g, '.')} 기준${age ? ` · 생후 ${age.days}일 (${age.week}주차)` : ''}`, 60, 152);
       if (ws.latest) {
         drawRoundRect(ctx, 730, 68, 290, 86, 22); ctx.fillStyle = '#E8F3FF'; ctx.fill();
         ctx.fillStyle = '#3182F6'; ctx.font = `800 26px ${font}`; ctx.textAlign = 'center';
-        ctx.fillText(`${ws.latest.kg.toFixed(2)}kg`, 875, 104);
-        ctx.font = `700 20px ${font}`;
-        ctx.fillText(ws.avgPerDay !== null ? `일평균 ${ws.avgPerDay >= 0 ? '+' : ''}${ws.avgPerDay}g` : '최근 측정', 875, 136);
-        ctx.textAlign = 'left';
+        ctx.fillText(`${ws.latest.kg.toFixed(2)}kg`, 875, 104); ctx.font = `700 20px ${font}`;
+        ctx.fillText(ws.avgPerDay !== null ? `일평균 ${ws.avgPerDay >= 0 ? '+' : ''}${ws.avgPerDay}g` : '최근 측정', 875, 136); ctx.textAlign = 'left';
       }
-
-      // 2. Daily 2x2 Summary + Bath
       drawRoundRect(ctx, 60, 186, 960, 260, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-      const tiles = [
+      [
         { label: '수유', val: `${st.feedCount}회`, sub: fmtDurationMin(st.feedDur), color: '#3182F6' },
         { label: '수유텀 (평균)', val: st.avgInterval ? fmtDurationShort(st.avgInterval) : '-', sub: st.intervals.length ? `최장 ${fmtDurationShort(st.maxInterval)} · 최단 ${fmtDurationShort(st.minInterval)}` : '기록 대기', color: '#03B26C' },
         { label: '기저귀', val: `${st.diaperTotal}개`, sub: `대 ${st.poopCount} · 소 ${st.peeCount}`, color: '#FF7A00' },
         { label: '유축 · 목욕', val: `${st.pumpMl}ml`, sub: `목욕: ${st.bathDone ? '완료' : '미기록'}`, color: '#7C5CFC' }
-      ];
-      tiles.forEach((t, idx) => {
+      ].forEach((t, idx) => {
         const tx = 86 + (idx % 2) * 462, ty = 210 + Math.floor(idx / 2) * 112;
         drawRoundRect(ctx, tx, ty, 446, 98, 22); ctx.fillStyle = '#F9FAFB'; ctx.fill();
         ctx.fillStyle = '#4E5968'; ctx.font = `700 22px ${font}`; ctx.fillText(t.label, tx + 22, ty + 34);
@@ -3012,165 +2601,87 @@ function openEnlargedVtlSheet(dateStr) {
         ctx.fillStyle = '#191F28'; ctx.font = `800 34px ${font}`; ctx.fillText(t.val, tx + 22, ty + 76);
         ctx.fillStyle = '#8B95A1'; ctx.font = `600 20px ${font}`; ctx.textAlign = 'right'; ctx.fillText(t.sub, tx + 422, ty + 74); ctx.textAlign = 'left';
       });
-
-      // 3. Two Circular Charts Side-by-Side (24h Clock Timeline + Feed/Gap Donut)
       drawRoundRect(ctx, 60, 470, 960, 410, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-      ctx.fillStyle = '#191F28'; ctx.font = `800 28px ${font}`;
-      ctx.fillText('하루 타임라인 (24h 시계)', 100, 526);
-      ctx.fillText('수유 vs 공백 비율', 606, 526);
-
-      // Left Clock
+      ctx.fillStyle = '#191F28'; ctx.font = `800 28px ${font}`; ctx.fillText('하루 타임라인 (24h 시계)', 100, 526); ctx.fillText('수유 vs 공백 비율', 606, 526);
       const lcx = 300, lcy = 682, lR = 114;
       ctx.beginPath(); ctx.arc(lcx, lcy, lR, 0, Math.PI * 2); ctx.strokeStyle = '#F2F4F6'; ctx.lineWidth = 30; ctx.stroke();
       st.records.filter((r) => r.isFeed).forEach((r) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const a0 = -Math.PI / 2 + (((hh || 0) * 60 + (mm || 0)) / 1440) * Math.PI * 2;
-        const a1 = a0 + (Math.max(15, r.duration || 15) / 1440) * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(lcx, lcy, lR, a0, a1);
-        ctx.strokeStyle = r.side === 'L' ? '#00A4B4' : (r.side === 'R' ? '#3182F6' : '#7C5CFC');
-        ctx.lineWidth = 30; ctx.stroke();
+        const a0 = -Math.PI / 2 + (((hh || 0) * 60 + (mm || 0)) / 1440) * Math.PI * 2, a1 = a0 + (Math.max(15, r.duration || 15) / 1440) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(lcx, lcy, lR, a0, a1); ctx.strokeStyle = r.side === 'L' ? '#00A4B4' : (r.side === 'R' ? '#3182F6' : '#7C5CFC'); ctx.lineWidth = 30; ctx.stroke();
       });
-      ctx.fillStyle = '#191F28'; ctx.font = `800 28px ${font}`; ctx.textAlign = 'center';
-      ctx.fillText(fmtShortDate(selectedDate), lcx, lcy - 2);
-      ctx.fillStyle = '#8B95A1'; ctx.font = `700 22px ${font}`;
-      ctx.fillText(`${st.feedCount}회 수유`, lcx, lcy + 28);
-      ctx.textAlign = 'left';
-
-      // Divider
-      ctx.strokeStyle = '#F2F4F6'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(540, 520); ctx.lineTo(540, 840); ctx.stroke();
-
-      // Right Donut
-      const rcx = 780, rcy = 672, rR = 104;
-      const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
-      const feedPct = ((feedMin / 1440) * 100).toFixed(1);
+      ctx.fillStyle = '#191F28'; ctx.font = `800 28px ${font}`; ctx.textAlign = 'center'; ctx.fillText(fmtShortDate(selectedDate), lcx, lcy - 2);
+      ctx.fillStyle = '#8B95A1'; ctx.font = `700 22px ${font}`; ctx.fillText(`${st.feedCount}회 수유`, lcx, lcy + 28); ctx.textAlign = 'left';
+      ctx.strokeStyle = '#F2F4F6'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(540, 520); ctx.lineTo(540, 840); ctx.stroke();
+      const rcx = 780, rcy = 672, rR = 104, feedMin = Math.min(1440, Math.round(st.feedDur || 0)), feedPct = ((feedMin / 1440) * 100).toFixed(1);
       ctx.beginPath(); ctx.arc(rcx, rcy, rR, 0, Math.PI * 2); ctx.strokeStyle = '#F2F4F6'; ctx.lineWidth = 32; ctx.stroke();
-      ctx.beginPath(); ctx.arc(rcx, rcy, rR, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * feedMin) / 1440);
-      ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 32; ctx.stroke();
-      ctx.fillStyle = '#191F28'; ctx.font = `800 40px ${font}`; ctx.textAlign = 'center';
-      ctx.fillText(`${feedPct}%`, rcx, rcy + 6);
-      ctx.fillStyle = '#8B95A1'; ctx.font = `700 20px ${font}`;
-      ctx.fillText(`수유 ${fmtDurationMin(feedMin)}`, rcx, rcy + 36);
-      ctx.fillText(`공백 ${fmtDurationShort(1440 - feedMin)}`, rcx, 834);
-      ctx.textAlign = 'left';
-
-      // 4. 7-Day 24h Vertical Timeline Bar Chart
+      ctx.beginPath(); ctx.arc(rcx, rcy, rR, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * feedMin) / 1440); ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 32; ctx.stroke();
+      ctx.fillStyle = '#191F28'; ctx.font = `800 40px ${font}`; ctx.textAlign = 'center'; ctx.fillText(`${feedPct}%`, rcx, rcy + 6);
+      ctx.fillStyle = '#8B95A1'; ctx.font = `700 20px ${font}`; ctx.fillText(`수유 ${fmtDurationMin(feedMin)}`, rcx, rcy + 36); ctx.fillText(`공백 ${fmtDurationShort(1440 - feedMin)}`, rcx, 834); ctx.textAlign = 'left';
       drawRoundRect(ctx, 60, 904, 960, 530, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
       ctx.fillStyle = '#191F28'; ctx.font = `800 32px ${font}`; ctx.fillText('최근 7일 24시간 패턴', 100, 962);
-
       const topY = 998, barH = 356, leftX = 150, colSpan = 118;
       [0, 6, 12, 18, 24].forEach((hr) => {
-        const y = topY + (hr / 24) * barH;
-        ctx.strokeStyle = '#E5E8EB'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(leftX, y); ctx.lineTo(980, y); ctx.stroke();
-        ctx.fillStyle = '#8B95A1'; ctx.font = `600 21px ${font}`; ctx.textAlign = 'right';
-        ctx.fillText(`${pad(hr)}h`, leftX - 14, y + 7);
+        const y = topY + (hr / 24) * barH; ctx.strokeStyle = '#E5E8EB'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(leftX, y); ctx.lineTo(980, y); ctx.stroke();
+        ctx.fillStyle = '#8B95A1'; ctx.font = `600 21px ${font}`; ctx.textAlign = 'right'; ctx.fillText(`${pad(hr)}h`, leftX - 14, y + 7);
       });
       ctx.textAlign = 'left';
-
       days.forEach((d, i) => {
-        const x0 = leftX + i * colSpan + 10, bw = 88;
-        drawRoundRect(ctx, x0, topY, bw, barH, 12); ctx.fillStyle = '#F9FAFB'; ctx.fill();
+        const x0 = leftX + i * colSpan + 10, bw = 88; drawRoundRect(ctx, x0, topY, bw, barH, 12); ctx.fillStyle = '#F9FAFB'; ctx.fill();
         const recs = state.records.filter((r) => r.date === d);
         recs.filter((r) => r.isFeed).forEach((r) => {
           const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-          const y = topY + (((hh || 0) * 60 + (mm || 0)) / 1440) * barH;
-          const h = Math.max(8, ((r.duration || 12) / 1440) * barH);
+          const y = topY + (((hh || 0) * 60 + (mm || 0)) / 1440) * barH, h = Math.max(8, ((r.duration || 12) / 1440) * barH);
           drawRoundRect(ctx, x0 + 6, y, bw - 12, h, 5); ctx.fillStyle = '#3182F6'; ctx.fill();
         });
         recs.forEach((r) => {
-          const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-          const y = topY + (((hh || 0) * 60 + (mm || 0)) / 1440) * barH;
+          const [hh, mm] = (r.time || '00:00').split(':').map(Number); const y = topY + (((hh || 0) * 60 + (mm || 0)) / 1440) * barH;
           if (r.poop) { ctx.beginPath(); ctx.arc(x0 + bw - 8, y, 6, 0, Math.PI * 2); ctx.fillStyle = '#FF7A00'; ctx.fill(); }
           if (r.pee) { ctx.beginPath(); ctx.arc(x0 + 8, y, 5, 0, Math.PI * 2); ctx.fillStyle = '#00A4B4'; ctx.fill(); }
           if (r.pumpMl > 0) { ctx.beginPath(); ctx.arc(x0 + bw / 2, y, 5.5, 0, Math.PI * 2); ctx.fillStyle = '#7C5CFC'; ctx.fill(); }
           if (r.bath) { ctx.beginPath(); ctx.arc(x0 + bw / 2, Math.min(topY + barH - 8, y + 8), 5.5, 0, Math.PI * 2); ctx.fillStyle = '#03B26C'; ctx.fill(); }
         });
-        ctx.fillStyle = '#4E5968'; ctx.font = `700 22px ${font}`; ctx.textAlign = 'center';
-        ctx.fillText(fmtShortDate(d), x0 + bw / 2, topY + barH + 34);
+        ctx.fillStyle = '#4E5968'; ctx.font = `700 22px ${font}`; ctx.textAlign = 'center'; ctx.fillText(fmtShortDate(d), x0 + bw / 2, topY + barH + 34);
       });
       ctx.textAlign = 'left';
-
-      // 5. Weight Line Chart + L/R Balance + Night Longest Gap
       drawRoundRect(ctx, 60, 1458, 960, 408, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
       ctx.fillStyle = '#191F28'; ctx.font = `800 30px ${font}`; ctx.fillText('성장 추세 (체중)', 100, 1516);
-
       const wl = ws.list;
       if (wl.length >= 2) {
-        const gL = 100, gR = 560, gT = 1546, gB = 1692;
-        const vals = wl.map((w) => w.kg);
-        const minV = Math.min(...vals) - 0.1, maxV = Math.max(...vals) + 0.1;
-        const rV = Math.max(0.2, maxV - minV);
-        ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-        ctx.beginPath();
-        wl.forEach((w, idx) => {
-          const px = gL + (idx / (wl.length - 1)) * (gR - gL);
-          const py = gB - ((w.kg - minV) / rV) * (gB - gT);
-          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        });
+        const gL = 100, gR = 560, gT = 1546, gB = 1692, vals = wl.map((w) => w.kg), minV = Math.min(...vals) - 0.1, maxV = Math.max(...vals) + 0.1, rV = Math.max(0.2, maxV - minV);
+        ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+        wl.forEach((w, idx) => { const px = gL + (idx / (wl.length - 1)) * (gR - gL), py = gB - ((w.kg - minV) / rV) * (gB - gT); if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
         ctx.stroke();
-        wl.forEach((w, idx) => {
-          const px = gL + (idx / (wl.length - 1)) * (gR - gL);
-          const py = gB - ((w.kg - minV) / rV) * (gB - gT);
-          ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 4; ctx.stroke();
-        });
-        ctx.fillStyle = '#8B95A1'; ctx.font = `600 20px ${font}`;
-        ctx.fillText(`${fmtShortDate(wl[0].date)} (${wl[0].kg.toFixed(2)}kg)`, gL, gB + 32);
-        ctx.textAlign = 'right';
-        ctx.fillText(`${fmtShortDate(wl[wl.length - 1].date)} (${wl[wl.length - 1].kg.toFixed(2)}kg)`, gR, gB + 32);
-        ctx.textAlign = 'left';
-      } else {
-        ctx.fillStyle = '#8B95A1'; ctx.font = `600 26px ${font}`;
-        ctx.fillText(ws.latest ? `최근 체중 ${ws.latest.kg.toFixed(2)}kg` : '체중 기록 없음', 100, 1626);
-      }
-
-      // Right side: Night Max Gap
+        wl.forEach((w, idx) => { const px = gL + (idx / (wl.length - 1)) * (gR - gL), py = gB - ((w.kg - minV) / rV) * (gB - gT); ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#3182F6'; ctx.lineWidth = 4; ctx.stroke(); });
+        ctx.fillStyle = '#8B95A1'; ctx.font = `600 20px ${font}`; ctx.fillText(`${fmtShortDate(wl[0].date)} (${wl[0].kg.toFixed(2)}kg)`, gL, gB + 32);
+        ctx.textAlign = 'right'; ctx.fillText(`${fmtShortDate(wl[wl.length - 1].date)} (${wl[wl.length - 1].kg.toFixed(2)}kg)`, gR, gB + 32); ctx.textAlign = 'left';
+      } else { ctx.fillStyle = '#8B95A1'; ctx.font = `600 26px ${font}`; ctx.fillText(ws.latest ? `최근 체중 ${ws.latest.kg.toFixed(2)}kg` : '체중 기록 없음', 100, 1626); }
       drawRoundRect(ctx, 608, 1516, 372, 180, 26); ctx.fillStyle = '#E6F7F8'; ctx.fill();
       ctx.fillStyle = '#00A4B4'; ctx.font = `700 24px ${font}`; ctx.fillText('밤중 최장 공백 (21–07시)', 640, 1568);
       ctx.fillStyle = '#191F28'; ctx.font = `800 44px ${font}`; ctx.fillText(nightMax ? fmtDurationMin(nightMax) : '기록 없음', 640, 1636);
-
-      // Bottom bar: Left / Right Balance
       ctx.fillStyle = '#191F28'; ctx.font = `800 26px ${font}`; ctx.fillText('최근 7일 좌우 직수 균형', 100, 1762);
       drawRoundRect(ctx, 100, 1780, 880, 28, 14); ctx.fillStyle = '#3182F6'; ctx.fill();
-      if (bal.total) {
-        drawRoundRect(ctx, 100, 1780, Math.max(28, (880 * bal.lPct) / 100), 28, 14); ctx.fillStyle = '#00A4B4'; ctx.fill();
-      }
-      ctx.fillStyle = '#4E5968'; ctx.font = `700 22px ${font}`;
-      ctx.fillText(`왼 ${bal.lPct}% (${fmtDurationMin(bal.lMin)})`, 100, 1838);
-      ctx.textAlign = 'right';
-      ctx.fillText(`오 ${bal.rPct}% (${fmtDurationMin(bal.rMin)})`, 980, 1838);
-      ctx.textAlign = 'left';
-
-      // Footer watermark
-      ctx.fillStyle = '#B0B8C1'; ctx.font = `600 22px ${font}`; ctx.textAlign = 'center';
-      ctx.fillText('베이비로그 v3.3', 540, 1916);
-      ctx.textAlign = 'left';
-
+      if (bal.total) { drawRoundRect(ctx, 100, 1780, Math.max(28, (880 * bal.lPct) / 100), 28, 14); ctx.fillStyle = '#00A4B4'; ctx.fill(); }
+      ctx.fillStyle = '#4E5968'; ctx.font = `700 22px ${font}`; ctx.fillText(`왼 ${bal.lPct}% (${fmtDurationMin(bal.lMin)})`, 100, 1838);
+      ctx.textAlign = 'right'; ctx.fillText(`오 ${bal.rPct}% (${fmtDurationMin(bal.rMin)})`, 980, 1838); ctx.textAlign = 'left';
+      ctx.fillStyle = '#B0B8C1'; ctx.font = `600 22px ${font}`; ctx.textAlign = 'center'; ctx.fillText('베이비로그 v3.3', 540, 1916); ctx.textAlign = 'left';
       return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
     }
 
     async function exportOrSharePng(shareMode = false) {
-      haptic('light');
-      const blob = await buildReportCanvas();
+      haptic('light'); const blob = await buildReportCanvas();
       if (!blob) { haptic('warning'); showToast('이미지 생성에 실패했어요'); return; }
       const fileName = `babylog-report-${selectedDate}.png`;
       if (shareMode && navigator.share && navigator.canShare) {
         const file = new File([blob], fileName, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: `${state.profile.name} 리포트` }); return; }
-          catch (e) { if (e.name === 'AbortError') return; }
-        }
+        if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `${state.profile.name} 리포트` }); return; } catch (e) { if (e.name === 'AbortError') return; } }
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.download = fileName; a.href = url; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      haptic('success');
-      showToast('리포트 이미지를 저장했어요');
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.download = fileName; a.href = url; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500); haptic('success'); showToast('리포트 이미지를 저장했어요');
     }
     document.getElementById('btnExportPng').addEventListener('click', () => exportOrSharePng(false));
     document.getElementById('btnSharePng').addEventListener('click', () => exportOrSharePng(true));
 
-    /* ==================== GUIDE & AI ADVICE ==================== */
     const GUIDE_WEEKS = [
       { minW: 1, maxW: 1, label: '1주차', feeds: '8–12회', dur: '15–30분', interval: '2–2.5시간', diaper: '소변 5+ · 대변 3+', note: '초유 적응기 · 젖 물리기를 자주 시도하세요' },
       { minW: 2, maxW: 2, label: '2주차', feeds: '8–12회', dur: '15–30분', interval: '2–3시간', diaper: '소변 6+ · 대변 3+', note: '출생 체중 회복 확인 시기' },
@@ -3180,9 +2691,7 @@ function openEnlargedVtlSheet(dateStr) {
     ];
 
     function buildRuleFallbackAdvice() {
-      const st = getDayStats(selectedDate);
-      const ws = getWeightStats();
-      const tips = [];
+      const st = getDayStats(selectedDate), ws = getWeightStats(), tips = [];
       if (st.peeCount < 6) tips.push(`선택일 소변이 ${st.peeCount}회예요. 24시간 기준 소변 6회 이상 나오는지 확인하세요.`);
       if (st.avgInterval > 0 && st.avgInterval < 100) tips.push(`평균 수유텀이 ${fmtDurationShort(st.avgInterval)}로 짧은 편이에요. 성장 급등기나 물림 상태를 점검해보세요.`);
       if (ws.avgPerDay !== null && ws.avgPerDay < 20) tips.push(`일평균 체중 증가가 ${ws.avgPerDay}g입니다. 수유 횟수와 후유 섭취를 확인하고 소아과 상담을 고려하세요.`);
@@ -3193,8 +2702,7 @@ function openEnlargedVtlSheet(dateStr) {
 
     function renderAiAdviceCache() {
       try {
-        const raw = localStorage.getItem(AI_ADVICE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(AI_ADVICE_KEY); if (!raw) return;
         const cached = JSON.parse(raw);
         document.getElementById('aiAdviceSource').textContent = cached.source || '캐시';
         document.getElementById('aiAdviceMeta').textContent = `분석 시각: ${cached.at} (${cached.date})`;
@@ -3204,21 +2712,10 @@ function openEnlargedVtlSheet(dateStr) {
 
     document.getElementById('btnRunAiAdvice').addEventListener('click', async () => {
       haptic('light');
-      const st = getDayStats(selectedDate);
-      const ws = getWeightStats();
-      const age = getBabyAgeOn(selectedDate);
-      const summaryPayload = {
-        date: selectedDate, ageDays: age?.days ?? null, week: age?.week ?? null,
-        feedCount: st.feedCount, feedDurMin: st.feedDur,
-        avgIntervalMin: Math.round(st.avgInterval), maxIntervalMin: Math.round(st.maxInterval), minIntervalMin: Math.round(st.minInterval),
-        peeCount: st.peeCount, poopCount: st.poopCount, pumpMl: st.pumpMl, bathDone: st.bathDone,
-        weightAvgPerDayG: ws.avgPerDay, latestWeightKg: ws.latest?.kg ?? null
-      };
-
-      const btn = document.getElementById('btnRunAiAdvice');
-      const old = btn.textContent;
+      const st = getDayStats(selectedDate), ws = getWeightStats(), age = getBabyAgeOn(selectedDate);
+      const summaryPayload = { date: selectedDate, ageDays: age?.days ?? null, week: age?.week ?? null, feedCount: st.feedCount, feedDurMin: st.feedDur, avgIntervalMin: Math.round(st.avgInterval), maxIntervalMin: Math.round(st.maxInterval), minIntervalMin: Math.round(st.minInterval), peeCount: st.peeCount, poopCount: st.poopCount, pumpMl: st.pumpMl, bathDone: st.bathDone, weightAvgPerDayG: ws.avgPerDay, latestWeightKg: ws.latest?.kg ?? null };
+      const btn = document.getElementById('btnRunAiAdvice'), old = btn.textContent;
       btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
-
       try {
         let items = [], source = '로컬 요약';
         if (state.customApiKey) {
@@ -3235,28 +2732,19 @@ function openEnlargedVtlSheet(dateStr) {
           items = Array.isArray(parsed.tips) && parsed.tips.length ? parsed.tips : buildRuleFallbackAdvice();
           source = model;
         } else items = buildRuleFallbackAdvice();
-
         localStorage.setItem(AI_ADVICE_KEY, JSON.stringify({ date: selectedDate, at: localTimeStr(), source, items }));
-        renderAiAdviceCache();
-        haptic('success');
-        showToast('AI 조언을 업데이트했어요');
+        renderAiAdviceCache(); haptic('success'); showToast('AI 조언을 업데이트했어요');
       } catch (err) {
         localStorage.setItem(AI_ADVICE_KEY, JSON.stringify({ date: selectedDate, at: localTimeStr(), source: '로컬 폴백', items: buildRuleFallbackAdvice() }));
-        renderAiAdviceCache();
-        haptic('warning');
-        showToast('API 오류로 기본 조언을 표시했어요');
+        renderAiAdviceCache(); haptic('warning'); showToast('API 오류로 기본 조언을 표시했어요');
       } finally { btn.disabled = false; btn.textContent = old; }
     });
 
     function renderGuide() {
-      const age = getBabyAge();
-      const clampedW = Math.min(12, Math.max(1, age ? age.week : 1));
+      const age = getBabyAge(), clampedW = Math.min(12, Math.max(1, age ? age.week : 1));
       const curStage = GUIDE_WEEKS.find((g) => clampedW >= g.minW && clampedW <= g.maxW) || GUIDE_WEEKS[GUIDE_WEEKS.length - 1];
       document.getElementById('guideCurrentCard').innerHTML = `
-        <div class="card-head" style="margin-bottom:4px">
-          <span class="badge blue">${age ? `생후 ${age.days}일 · ${age.week}주차` : '생후 1주차 기준'}</span>
-          ${!age ? `<button style="font-size:0.78rem;font-weight:700;color:var(--blue)" id="btnGuideSetBirth">출생일 설정 ›</button>` : ''}
-        </div>
+        <div class="card-head" style="margin-bottom:4px"><span class="badge blue">${age ? `생후 ${age.days}일 · ${age.week}주차` : '생후 1주차 기준'}</span>${!age ? `<button style="font-size:0.78rem;font-weight:700;color:var(--blue)" id="btnGuideSetBirth">출생일 설정 ›</button>` : ''}</div>
         <div class="card-q" style="font-size:1.2rem;margin-top:4px">${curStage.label} 권장 기준</div>
         <div class="guide-grid-4">
           <div class="guide-metric"><div class="guide-m-label">하루 수유</div><div class="guide-m-val tnum">${curStage.feeds}</div></div>
@@ -3266,9 +2754,7 @@ function openEnlargedVtlSheet(dateStr) {
         </div>
         <div class="guide-tip-line">${curStage.note}</div>
       `;
-      const setBtn = document.getElementById('btnGuideSetBirth');
-      if (setBtn) setBtn.onclick = openProfileSheet;
-
+      const setBtn = document.getElementById('btnGuideSetBirth'); if (setBtn) setBtn.onclick = openProfileSheet;
       document.getElementById('guideTable').innerHTML = `
         <thead><tr><th>주차</th><th>횟수</th><th>시간</th><th>수유텀</th><th>기저귀</th></tr></thead>
         <tbody>${GUIDE_WEEKS.map((g) => `<tr class="${g === curStage ? 'current-week' : ''}"><td>${g.label}</td><td class="tnum">${g.feeds}</td><td class="tnum">${g.dur}</td><td class="tnum">${g.interval}</td><td class="tnum">${g.diaper}</td></tr>`).join('')}</tbody>
@@ -3276,12 +2762,8 @@ function openEnlargedVtlSheet(dateStr) {
       renderAiAdviceCache();
     }
 
-    /* ==================== ALL TAB ==================== */
     function buildSummaryText(dateStr, memoText = '') {
-      const st = getDayStats(dateStr);
-      const age = getBabyAgeOn(dateStr);
-      const ws = getWeightStats();
-      const headerParts = [fmtShortDate(dateStr)];
+      const st = getDayStats(dateStr), age = getBabyAgeOn(dateStr), ws = getWeightStats(), headerParts = [fmtShortDate(dateStr)];
       if (age) headerParts.push(`생후 ${age.days}일차`);
       if (ws.latest) headerParts.push(`최근 체중 ${ws.latest.kg.toFixed(2)}kg`);
       return `[${headerParts.join(' · ')}]\n수유: ${st.feedCount}회 / 총 ${fmtDurationMin(st.feedDur)} (평균텀 ${st.avgInterval ? fmtDurationMin(st.avgInterval) : '-'}, 최장 ${st.maxInterval ? fmtDurationMin(st.maxInterval) : '-'}, 최단 ${st.minInterval ? fmtDurationMin(st.minInterval) : '-'})\n배변: 총 ${st.diaperTotal}개 (대변 ${st.poopCount} · 소변 ${st.peeCount}) / 유축 ${st.pumpMl}ml / 목욕: ${st.bathDone ? '완료' : '미기록'}\n특이사항: ${memoText}`;
@@ -3323,15 +2805,8 @@ function openEnlargedVtlSheet(dateStr) {
         state.profile.birthWeight = bw === '' ? '' : Number(bw) || '';
         if (state.profile.birthDate && state.profile.birthWeight !== '' && Number(state.profile.birthWeight) > 0) {
           const bwIdx = state.weights.findIndex((w) => w.isBirth || w.memo === '출생 체중');
-          const entry = {
-            id: bwIdx >= 0 ? state.weights[bwIdx].id : ('bw_' + Date.now()),
-            date: state.profile.birthDate,
-            kg: Number(state.profile.birthWeight),
-            memo: '출생 체중',
-            isBirth: true
-          };
-          if (bwIdx >= 0) state.weights[bwIdx] = entry;
-          else state.weights.push(entry);
+          const entry = { id: bwIdx >= 0 ? state.weights[bwIdx].id : ('bw_' + Date.now()), date: state.profile.birthDate, kg: Number(state.profile.birthWeight), memo: '출생 체중', isBirth: true };
+          if (bwIdx >= 0) state.weights[bwIdx] = entry; else state.weights.push(entry);
           state.weights.sort((a, b) => a.date.localeCompare(b.date));
         }
         saveState(); closeSheet(); renderCurrent(); haptic('success'); showToast('저장했어요');
@@ -3346,22 +2821,15 @@ function openEnlargedVtlSheet(dateStr) {
       catch (e) { showToast('복사 권한을 확인하세요'); }
     });
     document.getElementById('btnToggleDark').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyAppearance(); haptic('select'); });
-    document.getElementById('btnToggleHaptic').addEventListener('click', () => {
-      state.hapticEnabled = !(state.hapticEnabled !== false);
-      saveState(); applyAppearance();
-      if (state.hapticEnabled) haptic('medium');
-    });
-    document.querySelectorAll('#fontScaleRow .scale-btn').forEach((b) => b.addEventListener('click', () => {
-      haptic('select'); state.fontScale = Number(b.dataset.scale); saveState(); applyAppearance();
-    }));
+    document.getElementById('btnToggleHaptic').addEventListener('click', () => { state.hapticEnabled = !(state.hapticEnabled !== false); saveState(); applyAppearance(); if (state.hapticEnabled) haptic('medium'); });
+    document.querySelectorAll('#fontScaleRow .scale-btn').forEach((b) => b.addEventListener('click', () => { haptic('select'); state.fontScale = Number(b.dataset.scale); saveState(); applyAppearance(); }));
 
     function exportJsonBackup() {
       haptic('light');
       const payload = { ...state, exportedAt: new Date().toISOString(), version: '3.3' };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.download = `boardmom-babylog-${localDateStr().replace(/-/g, '')}.json`;
-      a.href = URL.createObjectURL(blob); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      showToast('백업 파일을 저장했어요');
+      a.href = URL.createObjectURL(blob); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); showToast('백업 파일을 저장했어요');
     }
     document.getElementById('btnExportJson').addEventListener('click', exportJsonBackup);
     document.getElementById('btnReportBackup').addEventListener('click', exportJsonBackup);
@@ -3396,8 +2864,7 @@ function openEnlargedVtlSheet(dateStr) {
     });
 
     document.getElementById('btnForceUpdate').addEventListener('click', async () => {
-      haptic('light');
-      showToast('캐시를 정리하고 새로 불러오는 중...');
+      haptic('light'); showToast('캐시를 정리하고 새로 불러오는 중...');
       try {
         if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); }
         if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); }
@@ -3405,6 +2872,7 @@ function openEnlargedVtlSheet(dateStr) {
       const url = new URL(location.href); url.searchParams.set('v', String(Date.now())); location.replace(url.toString());
     });
 
+    attachSheetSwipe(sheetEl);
     applyAppearance(); updateTimerUI(); startTimerLoop();
     if (state.timer.running) document.getElementById('timerAccordion').classList.add('open');
     renderCurrent();
