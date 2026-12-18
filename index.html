@@ -2695,7 +2695,6 @@
       const dayRecs = [...st.records].sort((a, b) => a.time.localeCompare(b.time));
       const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
 
-const sideLabel = (s) => s === 'L' ? '왼쪽' : s === 'R' ? '오른쪽' : '양쪽';
 
       const vtlRowsHtml = dayRecs.length ? dayRecs.map((r) => {
         const badges = [];
