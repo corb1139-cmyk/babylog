@@ -1,4 +1,4 @@
-const CACHE_NAME = 'babylog-v3.2';
+const CACHE_NAME = 'babylog-v3.3';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
