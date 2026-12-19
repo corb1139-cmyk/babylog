@@ -67,23 +67,27 @@
     .date-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-main);
     }
 
-    .date-nav button {
+    .icon-btn {
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 18px;
-      padding: 4px 8px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       border-radius: 8px;
+      transition: background-color 0.15s ease;
     }
 
-    .date-nav button:active {
+    .icon-btn:active {
       background: #e5e8eb;
     }
 
@@ -127,7 +131,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .card-title {
@@ -154,7 +158,7 @@
 
     /* 선택된 이벤트 콜아웃 배너 */
     .callout-bar {
-      min-height: 36px;
+      min-height: 38px;
       background: #f8fafc;
       border: 1px solid #edf0f4;
       border-radius: 12px;
@@ -224,17 +228,6 @@
       transform: scale(1.22);
     }
 
-    .interval-arc {
-      cursor: pointer;
-      transition: opacity 0.15s ease, stroke-width 0.15s ease;
-    }
-
-    .interval-arc:hover,
-    .interval-arc.selected {
-      opacity: 1 !important;
-      stroke-width: 10;
-    }
-
     /* 범례 */
     .legend-row {
       display: flex;
@@ -269,7 +262,7 @@
       display: inline-block;
     }
 
-    /* 시간순 간격 리스트 (시계 내부 텍스트 대체) */
+    /* 시간순 간격 리스트 */
     .log-drawer {
       margin-top: 14px;
       border-top: 1px solid #f2f4f6;
@@ -343,7 +336,7 @@
       border-radius: 999px;
     }
 
-    /* 하단 카드: 하루 시간 구성 (90% 잘림 방지 수정) */
+    /* 하단 카드: 하루 시간 구성 */
     .composition-body {
       display: flex;
       flex-direction: column;
@@ -413,7 +406,7 @@
       color: var(--text-main);
     }
 
-    /* 하단 탭바 */
+    /* 하단 탭바 (원본 스타일 SVG 아이콘 복원) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -442,23 +435,47 @@
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
+      height: 100%;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .nav-btn.active {
       color: var(--text-main);
       font-weight: 800;
     }
+
+    .nav-btn.active svg {
+      stroke-width: 2.3;
+    }
   </style>
-<script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBiMDdmMTY2MWVlOTg5NzVjMDAwNjYyZmIwMzYzMDRjZTA4ZWI3MDBmODMzNGI2MmUSCxIHENS1msyiFhgB%26filename%3Dbaby_timeline_report.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.wz4ehch5m8cmmW5La14_fQ&amp;type=user-script"></script></head>
+<script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3ZTVjNzRjNmJlNjIyMTRlMDAwNjYyZmIwYzBmM2RhMzA4ZWI2M2QyNzIwMGFhNzYSCxIHENS1msyiFhgB%26filename%3Dindex_3-v2.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.wz4ehch5m8cmmW5La14_fQ&amp;type=user-script"></script></head>
 <body>
   <div class="app-shell">
     <!-- 상단 헤더 -->
     <header class="top-header">
       <h1>리포트</h1>
       <div class="date-nav">
-        <button type="button" aria-label="이전 날짜">&lt;</button>
+        <button type="button" class="icon-btn" aria-label="이전 날짜">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
         <span>12/18 (금)</span>
-        <button type="button" aria-label="다음 날짜">&gt;</button>
+        <button type="button" class="icon-btn" aria-label="다음 날짜">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -472,10 +489,10 @@
       <section class="card" aria-label="하루 타임라인 24시간 시계">
         <div class="card-head">
           <h3 class="card-title">하루 타임라인 (24시간 시계)</h3>
-          <button type="button" class="summary-chip" id="toggleLogBtn">11회 · 간격 보기</button>
+          <button type="button" class="summary-chip" id="toggleLogBtn">11회 · 간격 접기</button>
         </div>
 
-        <!-- 선택형 콜아웃 (원 내부 겹치는 숫자를 대체) -->
+        <!-- 선택형 콜아웃 -->
         <div class="callout-bar" id="calloutBar">
           <div class="callout-left">
             <span class="callout-dot" id="calloutDot"></span>
@@ -489,7 +506,7 @@
           <svg class="clock-svg" viewBox="0 0 320 320" id="timelineClock" role="img" aria-label="24시간 수유 및 배변 시계"></svg>
         </div>
 
-        <!-- 정돈된 범례 -->
+        <!-- 범례 -->
         <div class="legend-row">
           <span class="legend-item"><span class="swatch-pill" style="background: var(--left-color);"></span>왼쪽</span>
           <span class="legend-item"><span class="swatch-pill" style="background: var(--right-color);"></span>오른쪽</span>
@@ -498,7 +515,7 @@
           <span class="legend-item"><span class="swatch-dot" style="background: var(--urine-color);"></span>소변</span>
         </div>
 
-        <!-- 시간순 간격 리스트 (시계와 양방향 연동) -->
+        <!-- 시간순 간격 리스트 -->
         <div class="log-drawer" id="logDrawer">
           <div class="log-drawer-head">
             <span>시간순 수유·배변 간격</span>
@@ -508,7 +525,7 @@
         </div>
       </section>
 
-      <!-- 2. 하루 시간 구성 카드 (90% 텍스트 잘림 수정 완료) -->
+      <!-- 2. 하루 시간 구성 카드 -->
       <section class="card" aria-label="하루 시간 구성">
         <div class="card-head">
           <h3 class="card-title">하루 시간 구성</h3>
@@ -518,9 +535,7 @@
         <div class="composition-body">
           <div class="donut-box">
             <svg width="176" height="176" viewBox="0 0 176 176">
-              <!-- 전체 24시간 트랙 -->
               <circle cx="88" cy="88" r="68" fill="none" stroke="#eef1f5" stroke-width="18" />
-              <!-- 휴식/수면 등 90% -->
               <circle
                 cx="88" cy="88" r="68" fill="none"
                 stroke="#2b908f" stroke-width="18"
@@ -528,7 +543,6 @@
                 stroke-linecap="round"
                 transform="rotate(-90 88 88)"
               />
-              <!-- 수유 활동 10% -->
               <circle
                 cx="88" cy="88" r="68" fill="none"
                 stroke="#3182f6" stroke-width="18"
@@ -562,30 +576,43 @@
       </section>
     </main>
 
-    <!-- 하단 내비게이션 -->
+    <!-- 하단 내비게이션 (기존 앱과 동일한 심플 라인 SVG 아이콘) -->
     <nav class="bottom-nav" aria-label="하단 메뉴">
       <button type="button" class="nav-btn">
-        <span>🏠</span><span>홈</span>
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>홈</span>
       </button>
       <button type="button" class="nav-btn active">
-        <span>📊</span><span>리포트</span>
+        <svg viewBox="0 0 24 24">
+          <line x1="7" y1="19" x2="7" y2="12"></line>
+          <line x1="12" y1="19" x2="12" y2="6"></line>
+          <line x1="17" y1="19" x2="17" y2="10"></line>
+        </svg>
+        <span>리포트</span>
       </button>
       <button type="button" class="nav-btn">
-        <span>📖</span><span>가이드</span>
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="4" width="14" height="16" rx="2"></rect>
+          <line x1="9" y1="9" x2="15" y2="9"></line>
+          <line x1="9" y1="13" x2="15" y2="13"></line>
+        </svg>
+        <span>가이드</span>
       </button>
       <button type="button" class="nav-btn">
-        <span>☰</span><span>전체</span>
+        <svg viewBox="0 0 24 24">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span>전체</span>
       </button>
     </nav>
   </div>
 
   <script>
-    /**
-     * 샘플 데이터 (스크린샷의 12/18 패턴을 기반으로 구성)
-     * - type: 'left' | 'right' | 'stool' | 'urine'
-     * - time: 'HH:MM' (24시간 표기, 00:00 = 12시 정각 위치)
-     * - durationMin: 수유 지속시간(분)
-     */
     const eventsData = [
       { id: 1,  time: "00:15", type: "left",  durationMin: 14 },
       { id: 2,  time: "02:11", type: "right", durationMin: 12 },
@@ -617,16 +644,15 @@
 
     const CX = 160;
     const CY = 160;
-    const R_OUTER_BAND = 114; // 밤/낮 2중 외곽 링
-    const R_MAIN_RING  = 94;  // 수유 메인 트랙
-    const R_DIAPER_PIN = 128; // 대소변 외곽 오프셋 반경 (수유와 겹침 방지)
+    const R_OUTER_BAND = 114;
+    const R_MAIN_RING  = 94;
+    const R_DIAPER_PIN = 128;
 
     function timeToMinutes(hhmm) {
       const [h, m] = hhmm.split(":").map(Number);
       return h * 60 + m;
     }
 
-    // 00:00이 위쪽(-90deg), 시계방향으로 24시간 = 360도
     function minutesToAngleRad(mins) {
       return ((mins / 1440) * 360 - 90) * (Math.PI / 180);
     }
@@ -656,8 +682,8 @@
       return `${h}h ${m}m`;
     }
 
-    // 수유 이벤트 간 직전 수유 간격 계산
-    const enrichedEvents = eventsData.map((ev) => ({ ...ev, mins: timeToMinutes(ev.time) }))
+    const enrichedEvents = eventsData
+      .map((ev) => ({ ...ev, mins: timeToMinutes(ev.time) }))
       .sort((a, b) => a.mins - b.mins);
 
     let lastFeedMins = null;
@@ -668,12 +694,13 @@
           ev.prevFeedMins = lastFeedMins;
         } else {
           ev.intervalMins = null;
+          ev.prevFeedMins = null;
         }
         lastFeedMins = ev.mins;
       }
     });
 
-    let selectedId = null;
+    let selectedId = 19;
 
     function createSvgEl(tag, attrs = {}) {
       const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -687,7 +714,7 @@
       const svg = document.getElementById("timelineClock");
       svg.innerHTML = "";
 
-      // 1. 바깥 얇은 링 (낮 07:00~21:00 연회색, 밤 21:00~07:00 연보라색)
+      // 1. 바깥 얇은 링 (낮/밤 배경)
       svg.appendChild(createSvgEl("circle", {
         cx: CX, cy: CY, r: R_OUTER_BAND,
         fill: "none",
@@ -695,7 +722,7 @@
         "stroke-width": "7"
       }));
 
-      // 밤 구간 21:00 (1260m) -> 24:00 (1440m) & 00:00 (0m) -> 07:00 (420m)
+      // 밤(21:00 ~ 07:00)
       svg.appendChild(createSvgEl("path", {
         d: describeArc(CX, CY, R_OUTER_BAND, 1260, 1439.9),
         fill: "none",
@@ -711,7 +738,7 @@
         "stroke-linecap": "round"
       }));
 
-      // 2. 메인 수유 트랙 배경 링
+      // 2. 메인 수유 트랙
       svg.appendChild(createSvgEl("circle", {
         cx: CX, cy: CY, r: R_MAIN_RING,
         fill: "none",
@@ -719,7 +746,7 @@
         "stroke-width": "14"
       }));
 
-      // 3. 3시간 단위 미세 눈금 + 00 / 06 / 12 / 18 시계 라벨
+      // 3. 3시간 눈금 및 00 / 06 / 12 / 18 라벨
       for (let h = 0; h < 24; h += 3) {
         const rad = minutesToAngleRad(h * 60);
         const isMajor = h % 6 === 0;
@@ -748,7 +775,7 @@
         }
       }
 
-      // 4. 선택된 수유 구간 하이라이트 아크 (겹침 없이 선택 시에만 표시)
+      // 4. 선택된 수유 구간 하이라이트 호
       const selectedEv = enrichedEvents.find((e) => e.id === selectedId);
       if (selectedEv && TYPE_META[selectedEv.type].isFeed && selectedEv.prevFeedMins !== null) {
         svg.appendChild(createSvgEl("path", {
@@ -760,7 +787,7 @@
         }));
       }
 
-      // 5. 수유 마커(메인 링) & 대소변 마커(외곽 오프셋 링)
+      // 5. 수유 및 대소변 마커
       enrichedEvents.forEach((ev) => {
         const meta = TYPE_META[ev.type];
         const rad = minutesToAngleRad(ev.mins);
@@ -773,7 +800,6 @@
             transform: `rotate(${(ev.mins / 1440) * 360} ${pos.x} ${pos.y})`
           });
 
-          // 선택 시 외곽 포커스 링
           if (isSelected) {
             g.appendChild(createSvgEl("rect", {
               x: pos.x - 9, y: pos.y - 12,
@@ -795,7 +821,6 @@
           g.addEventListener("click", () => selectEvent(ev.id));
           svg.appendChild(g);
         } else {
-          // 대소변은 외곽 오프셋 반경(R_DIAPER_PIN)에 배치하여 수유와 분리
           const pos = polarToCartesian(CX, CY, R_DIAPER_PIN, rad);
           const g = createSvgEl("g", {
             class: `clock-marker ${isSelected ? "selected" : ""}`
@@ -814,7 +839,7 @@
         }
       });
 
-      // 6. 중앙 KPI 텍스트 (지표명 + 값 명확화)
+      // 6. 중앙 KPI
       const dateText = createSvgEl("text", {
         x: CX, y: CY - 16,
         "text-anchor": "middle",
@@ -914,7 +939,6 @@
       }
     }
 
-    // 요약 버튼으로 하단 리스트 접기/펼치기
     const toggleBtn = document.getElementById("toggleLogBtn");
     const logDrawer = document.getElementById("logDrawer");
     let drawerOpen = true;
@@ -924,8 +948,6 @@
       toggleBtn.textContent = drawerOpen ? "11회 · 간격 접기" : "11회 · 간격 보기";
     });
 
-    // 초기 렌더링 (가장 최근 수유 하나를 기본 선택해 사용성을 직관적으로 안내)
-    selectedId = 19;
     renderClock();
     renderLogList();
     updateCallout();
