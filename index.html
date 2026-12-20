@@ -363,7 +363,7 @@
       border-bottom: none;
     }
   </style>
-<script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBjZjdlNTU5ZGU3OWFiYzFjMDAwNjYzMDgwMzY5MTMxYTA3ZjU3Mzc4MjUzNDQ1ZDISCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.hgmV7YI_yxdUqicVyFx71A&amp;type=user-script"></script></head>
+</head>
 <body>
   <div class="app-shell">
     <header class="top-bar">
@@ -616,10 +616,11 @@
     }
 
     function describeArc(cx, cy, r, startAngle, endAngle) {
-      const start = polarToCartesian(cx, cy, r, endAngle);
-      const end = polarToCartesian(cx, cy, r, startAngle);
-      const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
-      return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArcFlag} 0 ${end.x} ${end.y}`;
+      const start = polarToCartesian(cx, cy, r, startAngle);
+      const end = polarToCartesian(cx, cy, r, endAngle);
+      const sweep = ((endAngle - startAngle) % 360 + 360) % 360;
+      const largeArcFlag = sweep > 180 ? "1" : "0";
+      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
     }
 
     function renderRhythmClock(day) {
@@ -638,8 +639,8 @@
         return el;
       };
 
-      baseEl.appendChild(makeEl("path", {
-        d: describeArc(cx, cy, r, 0, 360),
+      baseEl.appendChild(makeEl("circle", {
+        cx, cy, r,
         fill: "none", stroke: "#eef1f5", "stroke-width": 18
       }));
       baseEl.appendChild(makeEl("path", {
