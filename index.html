@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA0OTA2M2U2YTE1Mzk5ZTEyMDAwNjYzMDdlMzk3ZjUyYzAxYWY4ZGVkNjkwMGJhMjMSCxIHENS1msyiFhgB%26filename%3Dindex-fixed.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.hgmV7YI_yxdUqicVyFx71A&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3N2IyNDVhNGI3ODMwOGU1MDAwNjYzMDdlZjg1NzVmODAxYWY4MDE1ZDExZjgwZTQSCxIHENS1msyiFhgB%26filename%3Dindex-v2.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.hgmV7YI_yxdUqicVyFx71A&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -425,23 +425,53 @@
       font-size: 0.78rem; font-weight: 800; color: var(--text-3);
       margin: 12px 0 6px;
     }
+    .ms-cat-title {
+      font-size: 0.80rem; font-weight: 800; color: var(--text-3);
+      margin: 16px 0 6px; letter-spacing: -0.01em;
+    }
     .ms-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 11px 12px; border-radius: 14px;
-      background: var(--surface-sub); margin-bottom: 7px;
+      width: 100%;
+      display: flex; align-items: center; gap: 13px;
+      padding: 13px 14px; border-radius: 16px;
+      background: var(--surface-sub); margin-bottom: 8px;
+      text-align: left;
+      transition: background 0.16s var(--ease-out), transform 0.12s var(--ease-out);
     }
-    .ms-check-btn {
-      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
-      border: 2px solid var(--text-4); background: var(--surface);
+    .ms-item:active { transform: scale(0.99); }
+    .ms-item.checked { background: var(--blue-soft); }
+    .ms-check-icon {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1.8px solid var(--text-4); background: var(--surface);
       display: inline-flex; align-items: center; justify-content: center;
-      margin-top: 1px; color: transparent;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
     }
-    .ms-item.checked .ms-check-btn {
-      background: var(--blue); border-color: var(--blue); color: #fff;
+    .ms-check-icon svg {
+      width: 13px; height: 13px;
+      stroke: transparent; stroke-width: 2.6;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+      transition: stroke 0.14s var(--ease-out);
     }
-    .ms-item-body { flex: 1; min-width: 0; text-align: left; }
-    .ms-item-text { font-size: 0.88rem; font-weight: 700; color: var(--text-1); line-height: 1.4; }
-    .ms-item-meta { font-size: 0.74rem; color: var(--text-3); font-weight: 600; margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ms-item.checked .ms-check-icon {
+      background: var(--blue); border-color: var(--blue);
+    }
+    .ms-item.checked .ms-check-icon svg { stroke: #FFFFFF; }
+    .ms-item-body { flex: 1; min-width: 0; }
+    .ms-item-text {
+      font-size: 0.90rem; font-weight: 700; color: var(--text-1);
+      line-height: 1.42; letter-spacing: -0.015em;
+    }
+    .ms-item.checked .ms-item-text { color: var(--blue-press); }
+    html.dark .ms-item.checked .ms-item-text { color: var(--text-1); }
+    .ms-item-meta {
+      margin-top: 4px; display: flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 600; color: var(--text-3);
+    }
+    .ms-done-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--surface); color: var(--blue);
+      font-size: 0.71rem; font-weight: 700;
+    }
 
     .danger-card { background: var(--red-soft); border-radius: var(--r-card); padding: 18px 20px; margin-bottom: 14px; }
     .danger-title { font-size: 0.96rem; font-weight: 800; color: var(--red); margin-bottom: 8px; }
@@ -939,30 +969,125 @@
 
     const MILESTONE_DATA = [
       { month: 1, label: '1개월', subtitle: '생후 1개월 무렵 초기 반사·감각 반응', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm1_1', text: '엎드려 놓았을 때 머리를 잠깐 옆으로 돌린다' }, { id: 'm1_2', text: '손바닥에 손가락을 대면 꽉 쥔다 (파악 반사)' }] },
-        { name: '언어/감각·사회성', items: [{ id: 'm1_3', text: '큰 소리에 깜짝 놀라거나 눈을 깜빡인다' }, { id: 'm1_4', text: '약 20~30cm 거리의 보호자 얼굴을 잠시 응시한다' }] }
-      ], tips: ['수유할 때 아기와 눈을 맞추고 부드러운 목소리로 이름을 불러 주세요.', '깨어 있을 때 하루 2~3회, 1~2분씩 보호자 가슴 위에서 짧은 터미타임을 시도해 보세요.'] },
+        { name: '움직임/신체발달', items: [
+          { id: 'm1_1', text: '엎드려 놓았을 때 머리를 잠깐 옆으로 돌린다' },
+          { id: 'm1_2', text: '손바닥에 손가락을 대면 꽉 쥔다 (파악 반사)' },
+          { id: 'm1_5', text: '누워 있을 때 양팔과 양다리를 번갈아 구부렸다 편다' },
+          { id: 'm1_6', text: '입 주변을 건드리면 젖을 찾듯 고개를 돌리고 빤다' }
+        ]},
+        { name: '언어/감각·사회성', items: [
+          { id: 'm1_3', text: '큰 소리에 깜짝 놀라거나 눈을 깜빡인다 (모로 반사)' },
+          { id: 'm1_4', text: '약 20~30cm 거리의 보호자 얼굴을 잠시 응시한다' },
+          { id: 'm1_7', text: '익숙한 보호자의 목소리를 들으면 울음을 멈추거나 진정한다' },
+          { id: 'm1_8', text: '명암 대비가 뚜렷한 흑백 그림이나 빛 쪽으로 시선을 준다' }
+        ]}
+      ], tips: [
+        '수유할 때 아기와 눈을 맞추고 부드러운 목소리로 이름을 불러 주세요.',
+        '깨어 있을 때 하루 2~3회, 1~2분씩 보호자 가슴 위에서 짧은 터미타임을 시도해 보세요.',
+        '초점이 맞는 20~30cm 거리에서 천천히 얼굴을 좌우로 움직이며 시선 맞춤을 유도해 주세요.'
+      ]},
       { month: 2, label: '2개월', subtitle: '생후 2개월 발달 선별 기준', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm2_1', text: '엎드린 자세에서 머리를 잠시 들어 올린다' }, { id: 'm2_2', text: '양팔과 양다리를 이전보다 부드럽게 움직인다' }] },
-        { name: '언어/의사소통', items: [{ id: 'm2_3', text: '울음 외에 "아-", "우-" 같은 옹알이 소리를 낸다' }, { id: 'm2_4', text: '말을 걸면 소리 나는 쪽으로 반응한다' }] },
-        { name: '인지/사회·정서', items: [{ id: 'm2_5', text: '사람을 보고 배시시 미소 짓는다 (사회적 미소)' }, { id: 'm2_6', text: '움직이는 장난감이나 얼굴을 눈으로 따라간다' }] }
-      ], tips: ['아기가 내는 옹알이 소리를 그대로 따라 해 주며 대화 차례를 주고받아 보세요.'] },
-      { month: 4, label: '4개월', subtitle: '생후 4개월 발달 선별 기준', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm4_1', text: '안아 올렸을 때 목을 가눈다' }, { id: 'm4_2', text: '엎드린 상태에서 팔꿈치로 버티며 가슴을 든다' }, { id: 'm4_3', text: '장난감을 손에 쥐어 주면 잡고 흔든다' }] },
-        { name: '언어/의사소통', items: [{ id: 'm4_4', text: '여러 억양의 옹알이를 한다' }, { id: 'm4_5', text: '까르르 소리 내어 웃는다' }] }
-      ], tips: ['딸랑이나 부드러운 천 장난감을 시야 중앙에 두어 손을 뻗게 유도해 보세요.'] },
-      { month: 6, label: '6개월', subtitle: '생후 6개월 발달 선별 기준', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm6_1', text: '양방향 뒤집기를 한다' }, { id: 'm6_2', text: '앉을 때 바닥에 손을 짚어 몸을 지탱한다' }] },
-        { name: '인지/사회·정서', items: [{ id: 'm6_3', text: '익숙한 가족과 낯선 사람을 구분한다' }, { id: 'm6_4', text: '거울 속 자기 모습을 보고 좋아한다' }] }
-      ], tips: ['그림책을 함께 보며 손가락으로 그림을 짚고 짧게 설명해 주세요.'] },
-      { month: 9, label: '9개월', subtitle: '생후 9개월 발달 선별 기준', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm9_1', text: '도움 없이 혼자 안정적으로 앉는다' }, { id: 'm9_2', text: '배밀이나 네발기기로 이동한다' }] },
-        { name: '인지/사회·정서', items: [{ id: 'm9_3', text: '까꿍 놀이를 즐기고 숨긴 물건을 찾는다' }, { id: 'm9_4', text: '이름을 부르면 고개를 돌려 반응한다' }] }
-      ], tips: ['천 아래에 장난감을 숨겼다가 찾는 까꿍 놀이를 해보세요.'] },
-      { month: 12, label: '12개월', subtitle: '생후 12개월(돌) 발달 선별 기준', categories: [
-        { name: '움직임/신체발달', items: [{ id: 'm12_1', text: '가구를 잡고 일어서며 걷는다' }, { id: 'm12_2', text: '엄지와 검지로 작은 물건을 집는다' }] },
-        { name: '언어/의사소통', items: [{ id: 'm12_3', text: '손을 흔들어 안녕 인사를 하거나 가리킨다' }] }
-      ], tips: ['아기가 가리키는 물건의 이름을 짧은 문장으로 들려주세요.'] }
+        { name: '움직임/신체발달', items: [
+          { id: 'm2_1', text: '엎드린 자세에서 머리를 45도 정도 잠시 들어 올린다' },
+          { id: 'm2_2', text: '양팔과 양다리를 이전보다 부드럽게 움직인다' },
+          { id: 'm2_7', text: '꽉 쥐고 있던 주먹을 가끔씩 편다' }
+        ]},
+        { name: '언어/의사소통', items: [
+          { id: 'm2_3', text: '울음 외에 "아-", "우-" 같은 쿠잉(옹알이) 소리를 낸다' },
+          { id: 'm2_4', text: '말을 걸면 소리 나는 쪽으로 고개나 시선을 돌린다' }
+        ]},
+        { name: '인지/사회·정서', items: [
+          { id: 'm2_5', text: '사람을 보고 배시시 미소 짓는다 (사회적 미소)' },
+          { id: 'm2_6', text: '움직이는 장난감이나 얼굴을 중앙선 너머까지 눈으로 따라간다' },
+          { id: 'm2_8', text: '잠시 동안 손가락을 입으로 가져가 빤다' }
+        ]}
+      ], tips: [
+        '아기가 내는 "아-", "우-" 소리를 그대로 따라 해 주며 대화 차례를 주고받아 보세요.',
+        '모빌이나 딸랑이를 천천히 좌우로 움직여 시각 추적 능력을 길러 주세요.'
+      ]},
+      { month: 3, label: '3개월', subtitle: '생후 3개월 목 가누기·상호작용 확장기', categories: [
+        { name: '움직임/신체발달', items: [
+          { id: 'm3_1', text: '엎드려 놓으면 팔뚝으로 버티며 머리와 가슴을 든다' },
+          { id: 'm3_2', text: '세워 안았을 때 머리가 심하게 뒤로 젖혀지지 않고 비교적 안정적이다' },
+          { id: 'm3_3', text: '양손을 가슴 앞으로 모아 서로 만지작거린다' }
+        ]},
+        { name: '언어/감각·사회성', items: [
+          { id: 'm3_4', text: '보호자가 웃으며 말을 걸면 소리를 내며 활짝 웃는다' },
+          { id: 'm3_5', text: '방 안을 걸어 다니는 보호자를 눈으로 끝까지 쫓아본다' },
+          { id: 'm3_6', text: '배고픔·졸림·불편함에 따라 울음소리의 톤이 조금씩 달라진다' }
+        ]}
+      ], tips: [
+        '아기 양손을 가슴 중앙에서 마주 잡게 도와주며 신체 인식을 높여 주세요.',
+        '하루 총 10~15분 정도 나누어 놀이 매트 위 터미타임을 연습해 보세요.'
+      ]},
+      { month: 4, label: '4개월', subtitle: '생후 4개월 영유아 1차 발달평가 기준', categories: [
+        { name: '움직임/신체발달', items: [
+          { id: 'm4_1', text: '안아 올렸을 때 목을 흔들림 없이 안정적으로 가눈다' },
+          { id: 'm4_2', text: '엎드린 상태에서 팔꿈치로 버티며 가슴을 높이 든다' },
+          { id: 'm4_3', text: '장난감을 손에 쥐어 주면 잡고 흔든다' },
+          { id: 'm4_6', text: '손이나 장난감을 입으로 가져가 탐색한다' },
+          { id: 'm4_7', text: '단단한 바닥에 발을 대어 주면 다리에 힘을 준다' }
+        ]},
+        { name: '언어/사회·인지', items: [
+          { id: 'm4_4', text: '여러 억양과 높낮이의 옹알이를 한다' },
+          { id: 'm4_5', text: '간지럽히거나 장난치면 까르르 소리 내어 웃는다' },
+          { id: 'm4_8', text: '보호자의 표정(웃음·놀람)을 보고 관심을 보인다' }
+        ]}
+      ], tips: [
+        '딸랑이나 부드러운 천 장난감을 시야 중앙에 두어 양손을 뻗게 유도해 보세요.',
+        '거울을 함께 보며 "여기 우리 아기 있네" 하고 표정 놀이를 해보세요.'
+      ]},
+      { month: 6, label: '6개월', subtitle: '생후 6개월 뒤집기·이유식 준비기 기준', categories: [
+        { name: '움직임/신체발달', items: [
+          { id: 'm6_1', text: '배에서 등으로, 등에서 배로 양방향 뒤집기를 한다' },
+          { id: 'm6_2', text: '앉을 때 바닥에 양손을 짚어 몸을 지탱한다' },
+          { id: 'm6_5', text: '한 손에 쥔 장난감을 다른 손으로 옮겨 잡는다' },
+          { id: 'm6_6', text: '근처에 있는 물건을 향해 손을 뻗어 끌어당긴다' }
+        ]},
+        { name: '언어/인지·사회성', items: [
+          { id: 'm6_3', text: '익숙한 가족과 낯선 사람을 구분하여 반응한다' },
+          { id: 'm6_4', text: '거울 속 자기 모습을 보고 반가워하며 손을 뻗는다' },
+          { id: 'm6_7', text: '부르는 소리에 고개를 돌리고 "바-바", "마-마" 같은 자음 소리를 낸다' },
+          { id: 'm6_8', text: '기쁨·불만 등의 감정을 표정과 소리로 분명히 표현한다' }
+        ]}
+      ], tips: [
+        '헝겊책이나 두꺼운 그림책을 함께 보며 손가락으로 그림을 짚고 짧게 설명해 주세요.',
+        '엎드린 자세에서 살짝 손이 닿을 거리에 장난감을 놓아 뒤집기와 배밀이를 유도하세요.'
+      ]},
+      { month: 9, label: '9개월', subtitle: '생후 9개월 영유아 2차 발달평가 기준', categories: [
+        { name: '움직임/신체발달', items: [
+          { id: 'm9_1', text: '도움 없이 혼자 허리를 세워 안정적으로 앉는다' },
+          { id: 'm9_2', text: '배밀이나 네발기기로 원하는 곳까지 이동한다' },
+          { id: 'm9_5', text: '가구 등을 붙잡고 스스로 일어선다' },
+          { id: 'm9_6', text: '엄지와 다른 손가락을 이용해 작은 핑거푸드를 집는다' }
+        ]},
+        { name: '언어/인지·사회성', items: [
+          { id: 'm9_3', text: '까꿍 놀이를 즐기고 천 아래 숨긴 물건을 찾는다 (대상영속성)' },
+          { id: 'm9_4', text: '이름을 부르면 고개를 돌려 보호자를 바라본다' },
+          { id: 'm9_7', text: '"안 돼"라는 말의 억양을 알아듣고 행동을 잠시 멈춘다' },
+          { id: 'm9_8', text: '양손에 물건을 하나씩 쥐고 서로 부딪치며 소리 내기를 좋아한다' }
+        ]}
+      ], tips: [
+        '천 아래에 장난감을 숨겼다가 찾는 까꿍 놀이를 반복해 대상영속성을 길러 주세요.',
+        '위험하지 않은 낮은 소파나 매트 주변에서 잡고 일어서기 연습을 안전하게 지켜봐 주세요.'
+      ]},
+      { month: 12, label: '12개월', subtitle: '생후 12개월(돌) 영유아 발달선별 기준', categories: [
+        { name: '움직임/신체발달', items: [
+          { id: 'm12_1', text: '가구를 잡고 옆으로 걷거나 손을 잡고 한 걸음씩 뗀다' },
+          { id: 'm12_2', text: '엄지와 검지 끝으로 작은 물건을 정확히 집는다 (집게 잡기)' },
+          { id: 'm12_4', text: '잠깐 동안 도움 없이 혼자 서 있는다' },
+          { id: 'm12_5', text: '컵이나 그릇 안에 작은 블록을 넣었다 뺀다' }
+        ]},
+        { name: '언어/인지·사회성', items: [
+          { id: 'm12_3', text: '손을 흔들어 "안녕" 인사를 하거나 원하는 곳을 손가락으로 가리킨다' },
+          { id: 'm12_6', text: '"엄마", "아빠" 등 의미 있는 첫 단어를 1~2개 말한다' },
+          { id: 'm12_7', text: '"이리 줘" 같은 간단한 한 단계 지시를 몸짓과 함께 이해한다' },
+          { id: 'm12_8', text: '옷을 입힐 때 팔이나 다리를 내밀어 협조한다' }
+        ]}
+      ], tips: [
+        '아기가 손가락으로 가리키는 물건의 이름을 "응, 강아지네!"처럼 짧은 문장으로 들려주세요.',
+        '공 굴리기, 블록 넣기처럼 차례를 주고받는 놀이를 함께 즐겨 보세요.'
+      ]}
     ];
 
     function pad(n) { return String(n).padStart(2, '0'); }
@@ -2001,8 +2126,9 @@
       const items = grp.categories.flatMap((c) => c.items), doneCnt = items.filter((it) => state.milestones[it.id]?.done).length;
       document.getElementById('msProgressBadge').textContent = `${doneCnt}/${items.length}`;
       document.getElementById('msProgressFill').style.width = `${items.length ? Math.round((doneCnt / items.length) * 100) : 0}%`;
-      document.getElementById('msListArea').innerHTML = grp.categories.map((cat) => `<div class="ms-cat-title">${esc(cat.name)}</div>${cat.items.map((it) => { const done = Boolean(state.milestones[it.id]?.done); return `<div class="ms-item ${done ? 'checked' : ''}"><button class="ms-check-btn" data-mst="${esc(it.id)}">✓</button><div class="ms-item-body"><div class="ms-item-text">${esc(it.text)}</div><div class="ms-item-meta">${done ? `달성 ${esc(state.milestones[it.id].date || '')}` : '미체크'}</div></div></div>`; }).join('')}`).join('');
-      document.querySelectorAll('[data-mst]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.mst; if (state.milestones[id]?.done) delete state.milestones[id]; else state.milestones[id] = { done: true, date: selectedDate, note: '' }; saveState(); renderGuide(); }));
+      const checkSvg = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5L6.6 11.5L12.8 4.8"/></svg>';
+      document.getElementById('msListArea').innerHTML = grp.categories.map((cat) => `<div class="ms-cat-title">${esc(cat.name)}</div>${cat.items.map((it) => { const done = Boolean(state.milestones[it.id]?.done); return `<button type="button" class="ms-item ${done ? 'checked' : ''}" data-mst="${esc(it.id)}" aria-pressed="${done}"><span class="ms-check-icon">${checkSvg}</span><div class="ms-item-body"><div class="ms-item-text">${esc(it.text)}</div><div class="ms-item-meta">${done ? `<span class="ms-done-pill tnum">달성 ${esc(state.milestones[it.id].date || '')}</span>` : '<span>탭하여 달성 체크</span>'}</div></div></button>`; }).join('')}`).join('');
+      document.querySelectorAll('[data-mst]').forEach((b) => b.addEventListener('click', () => { haptic('select'); const id = b.dataset.mst; if (state.milestones[id]?.done) delete state.milestones[id]; else state.milestones[id] = { done: true, date: selectedDate, note: '' }; saveState(); renderGuide(); }));
 
       document.getElementById('guideTable').innerHTML = `<thead><tr><th>시기</th><th>수유 횟수</th><th>소변</th><th>대변</th></tr></thead><tbody>${GUIDE_WEEKS.map((row, idx) => `<tr class="${idx === wkIdx ? 'current-week' : ''}"><td>${row.w}</td><td>${row.feeds}</td><td>${row.pee}</td><td>${row.poop}</td></tr>`).join('')}</tbody>`;
       renderAiAdviceCard();
