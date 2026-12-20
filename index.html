@@ -328,17 +328,56 @@
     }
     .big-clock-svg { width: 100%; max-width: 268px; height: auto; display: block; }
     .big-donut-svg { width: 100%; max-width: 214px; height: auto; display: block; }
-    .donut-legend-wide {
-      width: 100%; max-width: 310px;
-      display: flex; flex-direction: column; gap: 6px;
-      margin-top: 10px; font-size: 0.78rem; font-weight: 700;
+    .donut-summary-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
     }
-    .donut-leg-pill {
-      background: var(--surface); border-radius: 10px; padding: 7px 11px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .donut-summary-tile {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
     }
-    .donut-leg-left { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
-    .donut-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .donut-summary-tile.featured {
+      grid-column: 1 / -1;
+      padding: 16px 16px 15px;
+    }
+    .donut-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .donut-summary-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .donut-summary-tile.featured .donut-summary-val {
+      font-size: 1.38rem;
+    }
+    .donut-summary-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .vtl-header-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -752,11 +791,10 @@
 <section class="card">
         <div class="card-head" style="margin-bottom:12px"><span class="card-q">하루 시간 비율 &amp; 타임라인</span><span class="badge gray tnum" id="donutDateBadge">12/19</span></div>
         <div class="circle-stack">
-          <div class="big-circle-card clickable" id="cardDayClock" role="button" tabindex="0"></div>
+          <div class="big-circle-card" id="cardDayClock"></div>
           <div class="big-circle-card" id="cardDayDonut"></div>
         </div>
-        <div class="chart-detail-bar clickable tnum" id="clockSummaryToggle" style="margin-top:12px"></div>
-        <div class="hidden" id="clockSummaryDetail" style="margin-top:10px"></div>
+
 
       </section>
 
@@ -774,9 +812,10 @@
         </div>
         <div class="chart-box" id="chartVerticalTimeline"></div>
         <div class="vtl-legend">
-          <span class="vtl-leg-item"><span class="vtl-swatch" style="background:var(--blue)"></span>수유</span>
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변 배지</span>
-          <span class="vtl-leg-item"><span class="vtl-swatch" style="background:var(--teal);height:3px"></span>소변</span>
+          <span class="vtl-leg-item"><span class="vtl-swatch" style="background:var(--teal)"></span>왼쪽 수유</span>
+          <span class="vtl-leg-item"><span class="vtl-swatch" style="background:var(--blue)"></span>오른쪽 수유</span>
+          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변</span>
+          <span class="vtl-leg-item"><span class="vtl-swatch" style="background:var(--text-3);height:3px;opacity:0.75"></span>소변</span>
           <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple)"></span>유축</span>
           <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--green)"></span>목욕</span>
         </div>
@@ -1654,7 +1693,7 @@
       const avgLabel = st.avgInterval ? fmtDurationMin(st.avgInterval) : '기록 대기';
       const clockCard = document.getElementById('cardDayClock');
       clockCard.innerHTML = `
-        <div class="big-circle-head"><span>하루 타임라인 (24시간 시계)</span><span class="badge blue tnum">${st.feedCount}회 · 상세</span></div>
+        <div class="big-circle-head"><span>하루 타임라인 (24시간 시계)</span><span class="badge blue tnum">${st.feedCount}회</span></div>
         <svg viewBox="0 0 240 240" class="big-clock-svg">
           <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--surface)" stroke-width="13"/>
           <path d="${nightArc1}" fill="none" stroke="var(--purple)" stroke-width="13" opacity="0.18"/>
@@ -1671,34 +1710,51 @@
           <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--blue)"></span>오른쪽</span>
           <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple);opacity:0.5"></span>밤(21–07h)</span>
           <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변</span>
+          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--text-3);opacity:0.65"></span>소변</span>
         </div>
       `;
-      clockCard.onclick = () => openDayClockSummarySheet(selectedDate);
 
-      const toggleBar = document.getElementById('clockSummaryToggle');
-      const detailBox = document.getElementById('clockSummaryDetail');
-      const gapText = st.longestGap.min ? `최장 공백 ${fmtDurationMin(st.longestGap.min)} (${st.longestGap.from}–${st.longestGap.to})` : '최장 공백 기록 없음';
-      if (toggleBar && detailBox) {
-        toggleBar.innerHTML = `<span class="tnum">${st.feedCount}회 수유 · ${gapText}</span><span>▾</span>`;
-        detailBox.innerHTML = `<div class="sheet-kv-grid" style="margin-bottom:0"><div class="sheet-kv"><div class="sheet-kv-l">총 수유</div><div class="sheet-kv-v tnum">${fmtDurationMin(st.feedDur)}</div></div><div class="sheet-kv"><div class="sheet-kv-l">밤중 수유</div><div class="sheet-kv-v tnum">${st.nightFeedCount}회</div></div><div class="sheet-kv"><div class="sheet-kv-l">배변</div><div class="sheet-kv-v tnum">대 ${st.poopCount} · 소 ${st.peeCount}</div></div></div>`;
-        toggleBar.onclick = () => detailBox.classList.toggle('hidden');
-      }
+
+
 
       const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
       const nightGapMin = Math.min(1440 - feedMin, Math.round(getNightMaxGap(selectedDate) || 0));
       const feedPct = ((feedMin / 1440) * 100).toFixed(1);
-      const feedW = Math.min(100, (feedMin / 1440) * 100);
-      const gapW = Math.min(100 - feedW, (nightGapMin / 1440) * 100);
+
+      const prevDate = addDays(selectedDate, -1);
+      const nightStartTs = toTimestamp(prevDate, '21:00');
+      const nightEndTs = toTimestamp(selectedDate, '07:00');
+      const nightPts = [nightStartTs];
+      getAllFeedsSorted().forEach((f) => { if (f.ts >= nightStartTs && f.ts <= nightEndTs) nightPts.push(f.ts); });
+      nightPts.push(nightEndTs);
+      let longestNightGap = { from: '', to: '', min: 0 };
+      for (let i = 1; i < nightPts.length; i++) {
+        const diffMin = Math.round((nightPts[i] - nightPts[i - 1]) / 60000);
+        if (diffMin > longestNightGap.min) {
+          const sDt = new Date(nightPts[i - 1]), eDt = new Date(nightPts[i]);
+          longestNightGap = { from: `${pad(sDt.getHours())}:${pad(sDt.getMinutes())}`, to: `${pad(eDt.getHours())}:${pad(eDt.getMinutes())}`, min: diffMin };
+        }
+      }
+      const nightSub = longestNightGap.min ? `${longestNightGap.from}–${longestNightGap.to}` : '21:00–07:00';
 
       document.getElementById('cardDayDonut').innerHTML = `
-        <div class="big-circle-head"><span>24시간 수유·공백 분포</span><span class="badge gray tnum">${feedPct}%</span></div>
-        <div class="balance-bar" style="width:100%;height:18px;margin:8px 0 12px">
-          <div style="width:${feedW.toFixed(1)}%;background:var(--blue)"></div>
-          <div style="width:${gapW.toFixed(1)}%;background:var(--purple);opacity:0.55"></div>
-        </div>
-        <div class="donut-legend-wide" style="max-width:none">
-          <div class="donut-leg-pill"><span class="donut-leg-left"><span class="donut-dot" style="background:var(--blue)"></span>총 수유 (${st.feedCount}회)</span><strong class="tnum">${fmtDurationMin(feedMin)}</strong><span class="tnum">${feedPct}%</span></div>
-          <div class="donut-leg-pill"><span class="donut-leg-left"><span class="donut-dot" style="background:var(--purple);opacity:0.65"></span>밤중 최장 공백</span><strong class="tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</strong><span class="tnum">${st.longestGap.min ? `${st.longestGap.from}–${st.longestGap.to}` : '기록 대기'}</span></div>
+        <div class="big-circle-head"><span>24시간 수유 요약</span><span class="badge blue tnum">${feedPct}%</span></div>
+        <div class="donut-summary-grid">
+          <div class="donut-summary-tile featured">
+            <div class="donut-summary-top"><span>총 수유</span><span class="dot-ind" style="background:var(--blue)"></span></div>
+            <div class="donut-summary-val tnum">${fmtDurationMin(feedMin)}</div>
+            <div class="donut-summary-sub tnum">${st.feedCount}회 · 하루 24시간 중 ${feedPct}%</div>
+          </div>
+          <div class="donut-summary-tile">
+            <div class="donut-summary-top"><span>밤중 최장 공백</span><span class="dot-ind" style="background:var(--purple)"></span></div>
+            <div class="donut-summary-val tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</div>
+            <div class="donut-summary-sub tnum">${nightSub}</div>
+          </div>
+          <div class="donut-summary-tile">
+            <div class="donut-summary-top"><span>밤중 수유 횟수</span><span class="dot-ind" style="background:var(--teal)"></span></div>
+            <div class="donut-summary-val tnum">${st.nightFeedCount}회</div>
+            <div class="donut-summary-sub tnum">21:00–07:00 기준</div>
+          </div>
         </div>
       `;
 
@@ -1741,23 +1797,72 @@
     function renderVerticalTimeline() {
       const days = getLastNDates(7, selectedDate);
       if (!days.includes(selectedVtlDate)) selectedVtlDate = days[days.length - 1];
-      const W = 360, H = 220, PL = 34, PR = 6, PT = 14, PB = 26, cw = W - PL - PR, ch = H - PT - PB, colW = cw / 7;
-      const grid = [0, 6, 12, 18, 24].map((hr) => { const y = PT + (hr / 24) * ch; return `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${PL - 5}" y="${y + 3.5}" text-anchor="end" fill="var(--text-3)" font-size="9.5" font-weight="600">${pad(hr)}h</text>`; }).join('');
+      const W = 360, H = 296, PL = 34, PR = 6, PT = 14, PB = 28, cw = W - PL - PR, ch = H - PT - PB, colW = cw / 7;
+
+      const nightY1 = PT + (21 / 24) * ch;
+      const nightH1 = (3 / 24) * ch;
+      const nightH2 = (7 / 24) * ch;
+
+      const grid = [0, 6, 12, 18, 24].map((hr) => {
+        const y = PT + (hr / 24) * ch;
+        return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W - PR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="${hr === 0 || hr === 24 ? 'none' : '3 3'}"/><text x="${PL - 5}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--text-3)" font-size="9.5" font-weight="600">${pad(hr)}h</text>`;
+      }).join('');
+
       const cols = days.map((d, i) => {
-        const x0 = PL + i * colW, barX = x0 + 4, barW = colW - 8, sel = d === selectedVtlDate, recs = state.records.filter((r) => r.date === d);
+        const x0 = PL + i * colW, barX = x0 + 3.5, barW = colW - 7, sel = d === selectedVtlDate;
+        const recs = state.records.filter((r) => r.date === d);
         const showFeed = vtlMarkerMode === 'all' || vtlMarkerMode === 'feed';
         const showDiaper = vtlMarkerMode === 'all' || vtlMarkerMode === 'diaper';
         const showPump = vtlMarkerMode === 'all' || vtlMarkerMode === 'pump';
         const showBath = vtlMarkerMode === 'all' || vtlMarkerMode === 'bath';
 
-        const feedBlocks = recs.filter((r) => r.isFeed).map((r) => { const [h, m] = r.time.split(':').map(Number); const y = PT + (((h * 60 + m) / 1440) * ch); const hgt = Math.max(4.5, ((r.duration || 12) / 1440) * ch); return `<rect x="${barX}" y="${y}" width="${barW}" height="${hgt}" rx="3" fill="var(--blue)" opacity="${showFeed ? '0.92' : '0.16'}"/>`; }).join('');
-        const pees = showDiaper ? recs.filter((r) => r.pee).map((r) => { const [h, m] = r.time.split(':').map(Number); const y = PT + (((h * 60 + m) / 1440) * ch); return `<line x1="${barX + 2}" y1="${y}" x2="${barX + barW - 12}" y2="${y}" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>`; }).join('') : '';
-        const poops = showDiaper ? recs.filter((r) => r.poop).map((r) => { const [h, m] = r.time.split(':').map(Number); const y = PT + (((h * 60 + m) / 1440) * ch); return `<g><rect x="${barX + barW - 11}" y="${y - 5}" width="10" height="10" rx="5" fill="var(--orange)"/><text x="${barX + barW - 6}" y="${y + 2.4}" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="800">대</text></g>`; }).join('') : '';
-        const pumps = showPump ? recs.filter((r) => r.pumpMl > 0).map((r) => { const [h, m] = r.time.split(':').map(Number); const y = PT + (((h * 60 + m) / 1440) * ch); return `<circle cx="${barX + 5}" cy="${y}" r="3.2" fill="var(--purple)"/>`; }).join('') : '';
-        const baths = showBath ? recs.filter((r) => r.bath).map((r) => { const [h, m] = r.time.split(':').map(Number); const y = PT + (((h * 60 + m) / 1440) * ch); return `<circle cx="${barX + barW / 2}" cy="${y}" r="3.5" fill="var(--green)"/>`; }).join('') : '';
+        const feedBlocks = recs.filter((r) => r.isFeed).map((r) => {
+          const [h, m] = r.time.split(':').map(Number);
+          const y = PT + (((h * 60 + m) / 1440) * ch);
+          const hgt = Math.max(4.5, ((r.duration || 12) / 1440) * ch);
+          const fillCol = r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)');
+          return `<rect x="${barX}" y="${y.toFixed(1)}" width="${barW}" height="${hgt.toFixed(1)}" rx="2.5" fill="${fillCol}" opacity="${showFeed ? '0.9' : '0.14'}"/>`;
+        }).join('');
 
-        return `<g class="vtl-col" data-vd="${d}" style="cursor:pointer"><rect x="${x0 + 1}" y="${PT}" width="${colW - 2}" height="${ch}" rx="7" fill="${sel ? 'var(--blue-soft)' : 'var(--surface-sub)'}"/>${feedBlocks}${pees}${poops}${pumps}${baths}<text x="${x0 + colW / 2}" y="${H - 7}" text-anchor="middle" fill="${sel ? 'var(--text-1)' : 'var(--text-3)'}" font-size="9.5" font-weight="700">${fmtShortDate(d)}</text></g>`;
+        // 소변: 컬럼 왼쪽 세로 틱 (겹침 방지)
+        const pees = showDiaper ? recs.filter((r) => r.pee).map((r) => {
+          const [h, m] = r.time.split(':').map(Number);
+          const y = PT + (((h * 60 + m) / 1440) * ch);
+          return `<rect x="${barX - 1.5}" y="${(y - 1.2).toFixed(1)}" width="4.5" height="2.4" rx="1.2" fill="var(--text-3)" opacity="0.72"/>`;
+        }).join('') : '';
+
+        // 대변: 겹침 시 세로 오프셋으로 분리 배치
+        const poopRecs = showDiaper ? recs.filter((r) => r.poop).sort((a, b) => a.time.localeCompare(b.time)) : [];
+        const placedPoopY = [];
+        const poops = poopRecs.map((r) => {
+          const [h, m] = r.time.split(':').map(Number);
+          let y = PT + (((h * 60 + m) / 1440) * ch);
+          for (const py of placedPoopY) {
+            if (Math.abs(y - py) < 11) y = py + 11;
+          }
+          y = Math.min(PT + ch - 5, y);
+          placedPoopY.push(y);
+          const cx = barX + barW - 4.5;
+          return `<g><circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--orange)" stroke="var(--surface)" stroke-width="1"/><text x="${cx.toFixed(1)}" y="${(y + 2.2).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="6.2" font-weight="800">대</text></g>`;
+        }).join('');
+
+        const pumps = showPump ? recs.filter((r) => r.pumpMl > 0).map((r) => {
+          const [h, m] = r.time.split(':').map(Number);
+          const y = PT + (((h * 60 + m) / 1440) * ch);
+          return `<circle cx="${(barX + 5).toFixed(1)}" cy="${y.toFixed(1)}" r="3.1" fill="var(--purple)" stroke="var(--surface)" stroke-width="0.8"/>`;
+        }).join('') : '';
+
+        const baths = showBath ? recs.filter((r) => r.bath).map((r) => {
+          const [h, m] = r.time.split(':').map(Number);
+          const y = PT + (((h * 60 + m) / 1440) * ch);
+          return `<circle cx="${(barX + barW * 0.5).toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--green)" stroke="var(--surface)" stroke-width="1"/>`;
+        }).join('') : '';
+
+        const nightTint = `<rect x="${x0 + 1}" y="${PT}" width="${colW - 2}" height="${nightH2.toFixed(1)}" rx="6" fill="var(--purple)" opacity="0.06"/><rect x="${x0 + 1}" y="${nightY1.toFixed(1)}" width="${colW - 2}" height="${nightH1.toFixed(1)}" rx="6" fill="var(--purple)" opacity="0.06"/>`;
+
+        return `<g class="vtl-col" data-vd="${d}" style="cursor:pointer"><rect x="${x0 + 1}" y="${PT}" width="${colW - 2}" height="${ch}" rx="7" fill="${sel ? 'var(--blue-soft)' : 'var(--surface-sub)'}"/>${nightTint}${feedBlocks}${pees}${poops}${pumps}${baths}<text x="${x0 + colW / 2}" y="${H - 8}" text-anchor="middle" fill="${sel ? 'var(--text-1)' : 'var(--text-3)'}" font-size="9.5" font-weight="${sel ? '800' : '700'}">${fmtShortDate(d)}</text></g>`;
       }).join('');
+
       document.getElementById('chartVerticalTimeline').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${cols}</svg>`;
       const st = getDayStats(selectedVtlDate);
       const bar = document.getElementById('vtlDetailBar');
