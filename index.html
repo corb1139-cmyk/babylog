@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA1NmEyN2M3YjllMThlYzEzMDAwNjYyZmFlMGM4MjRkYTAxYWY5MzE4OWIwMDdjODcSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="2e013628da164007a53e1c7b231" src="//local.adguard.org?ts=1797679041095&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.wz4ehch5m8cmmW5La14_fQ&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA0OTA2M2U2YTE1Mzk5ZTEyMDAwNjYzMDdlMzk3ZjUyYzAxYWY4ZGVkNjkwMGJhMjMSCxIHENS1msyiFhgB%26filename%3Dindex-fixed.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="6780972ecd214d7b96b7d5d1833" src="//local.adguard.org?ts=1797733227373&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.hgmV7YI_yxdUqicVyFx71A&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -719,8 +719,7 @@
 
     <!-- REPORT VIEW -->
     <main class="view" id="view-report">
-
-      <section class="card">
+<section class="card">
         <div class="card-head" style="margin-bottom:12px"><span class="card-q">하루 시간 비율 &amp; 타임라인</span><span class="badge gray tnum" id="donutDateBadge">12/19</span></div>
         <div class="circle-stack">
           <div class="big-circle-card clickable" id="cardDayClock" role="button" tabindex="0"></div>
@@ -1460,35 +1459,6 @@
       return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
     }
 
-function renderReportBriefing() {
-      const chipsEl = document.getElementById('reportBriefingChips');
-      if (!chipsEl) return;
-      const st = getDayStats(selectedDate);
-      const ws = getWeightStats();
-      const weightText = ws.latest ? `${ws.latest.kg.toFixed(2)}kg` : '기록 없음';
-      const intervalText = st.avgInterval ? fmtDurationMin(st.avgInterval) : '-';
-
-      chipsEl.innerHTML = [
-        `<span class="chip tnum">수유 ${st.feedCount}회 (${fmtDurationMin(st.feedDur)})</span>`,
-        `<span class="chip tnum">평균 텀 ${intervalText}</span>`,
-        `<span class="chip tnum">대 ${st.poopCount} · 소 ${st.peeCount}</span>`,
-        `<span class="chip tnum">체중 ${weightText}</span>`
-      ].join('');
-
-      const copyBtn = document.getElementById('btnBriefingCopy');
-      if (copyBtn) {
-        copyBtn.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(buildPediatricSummaryText(selectedDate));
-            haptic('success');
-            showToast('소아과 요약을 복사했어요');
-          } catch (e) {
-            showToast('복사에 실패했어요');
-          }
-        };
-      }
-    }
-
     function renderClockIntervalList(st) {
       const badge = document.getElementById('clockFeedTotalBadge');
       const listEl = document.getElementById('clockIntervalList');
@@ -1639,6 +1609,15 @@ function renderReportBriefing() {
       `);
       document.getElementById('shAddFromClock').onclick = () => openRecordSheet(null, { date: dateStr, isFeed: true });
       document.getElementById('shOpenDayDetail').onclick = () => openEnlargedVtlSheet(dateStr);
+    }
+
+    function renderReport() {
+      renderDayClockAndDonut();
+      renderVerticalTimeline();
+      renderReportTemps();
+      renderReportGrowth();
+      renderReportFeedsAndRhythm();
+      renderReportBalance();
     }
 
     function renderVerticalTimeline() {
