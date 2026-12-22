@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5YzAyNjZkNDVjZmFiOTUyMDAwNjYzMzg5YzA0NTNlODAxYWY4MDQxODkwYzM4N2USCxIHENS1msyiFhgB%26filename%3Dindex-v10-4.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwOTA0YTMxYzQwYWQwNTQzMDAwNjYzMzgzNzg5ZDE5MjA0N2Q4OTY5NzMwN2E2ZWYSCxIHENS1msyiFhgB%26filename%3Dindex-v10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhZGRmN2M1ODc3YTgyYmZjMDAwNjYzMzhiZTE5MjZlNzAxYWY5ZmU2ZTYzYzE3NjQSCxIHENS1msyiFhgB%26filename%3Dindex-v10-4-fixed.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -1737,27 +1737,49 @@
         return { ...r, _idx: idx, min, ang: (min / 1440) * 360 };
       });
 
-      // 1) 수유 간격(텀) 부채꼴 섹터
+      // 1) 수유 간격(텀) 부채꼴 섹터 — 날짜 경계(전날 밤 ↔ 당일 ↔ 익일 새벽) 반영
+      const dayStartTs = toTimestamp(selectedDate, '00:00');
+      const dayEndTs = toTimestamp(addDays(selectedDate, 1), '00:00');
+      const nearbyFeeds = getAllFeedsSorted().filter(
+        (f) => f.ts >= toTimestamp(addDays(selectedDate, -1), '00:00') &&
+               f.ts <= toTimestamp(addDays(selectedDate, 2), '00:00')
+      );
+
       const sectors = [];
-      if (feedPts.length >= 2) {
-        for (let i = 0; i < feedPts.length; i++) {
-          const cur = feedPts[i];
-          const nxt = feedPts[(i + 1) % feedPts.length];
-          const isWrap = i === feedPts.length - 1;
-          const gapMin = isWrap ? (1440 - cur.min + nxt.min) : (nxt.min - cur.min);
-          if (gapMin <= 2) continue;
-          const startAng = cur.ang;
-          const endAng = cur.ang + (gapMin / 1440) * 360;
-          const midAng = startAng + ((gapMin / 1440) * 360) / 2;
-          const midHr = ((midAng % 360) / 360) * 24;
-          const isNight = midHr >= 21 || midHr < 7;
-          sectors.push({ startAng, endAng, midAng, gapMin, fromTime: cur.time, toTime: nxt.time, isNight, isLongest: false });
-        }
+      for (let i = 0; i < nearbyFeeds.length - 1; i++) {
+        const cur = nearbyFeeds[i];
+        const nxt = nearbyFeeds[i + 1];
+        const gapMin = Math.round((nxt.ts - cur.ts) / 60000);
+        if (gapMin <= 2 || gapMin > 1440) continue;
+
+        const ovStart = Math.max(cur.ts, dayStartTs);
+        const ovEnd = Math.min(nxt.ts, dayEndTs);
+        if (ovEnd <= ovStart) continue;
+
+        const startAng = ((ovStart - dayStartTs) / 60000 / 1440) * 360;
+        const endAng = ((ovEnd - dayStartTs) / 60000 / 1440) * 360;
+        const midAng = (startAng + endAng) / 2;
+        const midHr = ((midAng % 360) / 360) * 24;
+        const isNight = midHr >= 21 || midHr < 7;
+
+        const fromLabel = cur.date === selectedDate ? cur.time : `${fmtShortDate(cur.date)} ${cur.time}`;
+        const toLabel = nxt.date === selectedDate ? nxt.time : `${fmtShortDate(nxt.date)} ${nxt.time}`;
+
+        sectors.push({
+          startAng,
+          endAng,
+          midAng,
+          gapMin,
+          fromTime: fromLabel,
+          toTime: toLabel,
+          isNight,
+          isLongest: false
+        });
+      }
+      if (sectors.length) {
         let maxIdx = 0;
         sectors.forEach((s, idx) => { if (s.gapMin > sectors[maxIdx].gapMin) maxIdx = idx; });
-        if (sectors[maxIdx]) sectors[maxIdx].isLongest = true;
-      } else if (feedPts.length === 1) {
-        sectors.push({ startAng: feedPts[0].ang, endAng: feedPts[0].ang + 359.8, midAng: feedPts[0].ang + 180, gapMin: 1440, fromTime: feedPts[0].time, toTime: feedPts[0].time, isNight: false, isLongest: true });
+        sectors[maxIdx].isLongest = true;
       }
       const longestSector = sectors.find((s) => s.isLongest) || null;
 
