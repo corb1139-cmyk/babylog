@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwOTA0YTMxYzQwYWQwNTQzMDAwNjYzMzgzNzg5ZDE5MjA0N2Q4OTY5NzMwN2E2ZWYSCxIHENS1msyiFhgB%26filename%3Dindex-v10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5YzAyNjZkNDVjZmFiOTUyMDAwNjYzMzg5YzA0NTNlODAxYWY4MDQxODkwYzM4N2USCxIHENS1msyiFhgB%26filename%3Dindex-v10-4.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwOTA0YTMxYzQwYWQwNTQzMDAwNjYzMzgzNzg5ZDE5MjA0N2Q4OTY5NzMwN2E2ZWYSCxIHENS1msyiFhgB%26filename%3Dindex-v10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -314,12 +314,59 @@
     .card.clickable { cursor: pointer; }
     .card.clickable:active { background: var(--surface-sub); }
     .clock-canvas-wrap {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
     }
-    .big-clock-svg { width: 100%; max-width: 312px; height: auto; display: block; margin: 2px auto 0; }
+    .clock-popover {
+      position: absolute;
+      z-index: 20;
+      transform: translate(-50%, -100%);
+      background: rgba(25, 31, 40, 0.94);
+      color: #FFFFFF;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      pointer-events: auto;
+      animation: popIn 0.14s var(--ease-out);
+    }
+    html.dark .clock-popover {
+      background: rgba(44, 44, 53, 0.98);
+      border: 1px solid var(--line);
+    }
+    .clock-popover::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0;
+      border-style: solid;
+      border-color: rgba(25, 31, 40, 0.94) transparent transparent;
+    }
+    html.dark .clock-popover::after {
+      border-color: rgba(44, 44, 53, 0.98) transparent transparent;
+    }
+    .clock-popover-sub {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 1px;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translate(-50%, -92%) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+    }
+    .clock-node { cursor: pointer; }
+    .clock-node:active { opacity: 0.8; }
+    #cardDayClock { padding: 18px 14px; }
+    .big-clock-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 2px auto 0; }
     .clock-legend-row {
       display: flex;
       align-items: center;
@@ -789,7 +836,7 @@
 
     <!-- REPORT VIEW -->
     <main class="view" id="view-report">
-      <section class="card clickable" id="cardDayClock"></section>
+      <section class="card" id="cardDayClock"></section>
       <section class="card" id="cardDayDonut"></section>
 
       <section class="card">
@@ -1677,16 +1724,20 @@
       const st = getDayStats(selectedDate);
       const shortDate = fmtShortDate(selectedDate);
 
-      // 옵션 2: 부채꼴 간격 중심 그래프 (시계 중심 160,160 / 내경 52 / 외경 108)
-      const cx = 160, cy = 160, R_IN = 52, R_OUT = 108;
+      // 궁극적 겹침 방지: 동심원 레이어 분리 + 각도/화면좌표 충돌 해소 솔버
+      const cx = 220, cy = 220, R_IN = 56, R_OUT = 122;
+      const R_TICK_IN = R_OUT + 3, R_TICK_OUT = R_OUT + 9, R_HOUR = R_OUT + 21;
+      const R_EVENT = R_OUT + 36;
+      const R_PILL_BASE = R_OUT + 57;
+
       const feedsSorted = [...st.feeds].sort((a, b) => a.time.localeCompare(b.time));
-      const feedPts = feedsSorted.map((r) => {
+      const feedPts = feedsSorted.map((r, idx) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
         const min = Math.max(0, Math.min(1439, (hh || 0) * 60 + (mm || 0)));
-        return { ...r, min, ang: (min / 1440) * 360 };
+        return { ...r, _idx: idx, min, ang: (min / 1440) * 360 };
       });
 
-      // 수유 간격(텀) 부채꼴 섹터 생성
+      // 1) 수유 간격(텀) 부채꼴 섹터
       const sectors = [];
       if (feedPts.length >= 2) {
         for (let i = 0; i < feedPts.length; i++) {
@@ -1700,120 +1751,180 @@
           const midAng = startAng + ((gapMin / 1440) * 360) / 2;
           const midHr = ((midAng % 360) / 360) * 24;
           const isNight = midHr >= 21 || midHr < 7;
-          sectors.push({ startAng, endAng, midAng, gapMin, isNight, isLongest: false });
+          sectors.push({ startAng, endAng, midAng, gapMin, fromTime: cur.time, toTime: nxt.time, isNight, isLongest: false });
         }
-        // 최장 간격 부채꼴 판별
         let maxIdx = 0;
         sectors.forEach((s, idx) => { if (s.gapMin > sectors[maxIdx].gapMin) maxIdx = idx; });
         if (sectors[maxIdx]) sectors[maxIdx].isLongest = true;
       } else if (feedPts.length === 1) {
-        sectors.push({ startAng: feedPts[0].ang, endAng: feedPts[0].ang + 359.8, midAng: feedPts[0].ang + 180, gapMin: 1440, isNight: false, isLongest: true });
+        sectors.push({ startAng: feedPts[0].ang, endAng: feedPts[0].ang + 359.8, midAng: feedPts[0].ang + 180, gapMin: 1440, fromTime: feedPts[0].time, toTime: feedPts[0].time, isNight: false, isLongest: true });
       }
-
       const longestSector = sectors.find((s) => s.isLongest) || null;
 
-      // 1) 부채꼴 웨지(면) 및 경계선
+      // 밤 시간대 배경 링 (21:00~07:00)
+      const nightArcSvg = [
+        `<path d="${describeDonutSector(cx, cy, R_IN, R_OUT, 315, 360)}" fill="var(--purple)" fill-opacity="0.06"/>`,
+        `<path d="${describeDonutSector(cx, cy, R_IN, R_OUT, 0, 105)}" fill="var(--purple)" fill-opacity="0.06"/>`
+      ].join('');
+
       const sectorSvg = sectors.length ? sectors.map((s) => {
         const dPath = describeDonutSector(cx, cy, R_IN, R_OUT, s.startAng + 0.6, s.endAng - 0.6);
-        const fillCol = (s.isLongest || s.isNight) ? 'var(--purple)' : 'var(--blue)';
-        const fillOp = s.isLongest ? '0.24' : (s.isNight ? '0.16' : '0.11');
+        const fillCol = s.isLongest ? 'var(--purple)' : 'var(--blue)';
+        const fillOp = s.isLongest ? '0.24' : '0.11';
         const sweepDeg = s.endAng - s.startAng;
+        const lp = polarToCartesian(cx, cy, (R_IN + R_OUT) / 2, s.midAng);
         let labelSvg = '';
-        if (sweepDeg >= 20 && s.gapMin < 1440) {
-          const lp = polarToCartesian(cx, cy, (R_IN + R_OUT) / 2, s.midAng);
+        if (sweepDeg >= 22 && s.gapMin < 1440) {
           const lbl = fmtDurationMin(s.gapMin);
           const fontSize = sweepDeg >= 36 ? '9.8' : '8.4';
-          labelSvg = `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.2).toFixed(1)}" text-anchor="middle" fill="${s.isLongest ? 'var(--purple)' : 'var(--text-1)'}" font-size="${fontSize}" font-weight="800">${lbl}</text>`;
+          labelSvg = `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.2).toFixed(1)}" text-anchor="middle" fill="${s.isLongest ? 'var(--purple)' : 'var(--text-1)'}" font-size="${fontSize}" font-weight="800" pointer-events="none">${lbl}</text>`;
         }
-        return `<path d="${dPath}" fill="${fillCol}" fill-opacity="${fillOp}" stroke="var(--surface)" stroke-width="1.6"/>${labelSvg}`;
+        const longestStroke = s.isLongest ? `<path d="${describeArc(cx, cy, R_OUT - 1.5, s.startAng + 1.2, s.endAng - 1.2)}" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round" opacity="0.85" pointer-events="none"/>` : '';
+        const popTitle = s.isLongest ? `최장 수유 공백 · ${fmtDurationMin(s.gapMin)}` : `수유 간격 · ${fmtDurationMin(s.gapMin)}`;
+        const popSub = `${s.fromTime} → ${s.toTime}`;
+        return `<g class="clock-node" data-px="${lp.x.toFixed(1)}" data-py="${lp.y.toFixed(1)}" data-ptitle="${esc(popTitle)}" data-psub="${esc(popSub)}"><path d="${dPath}" fill="${fillCol}" fill-opacity="${fillOp}" stroke="var(--surface)" stroke-width="1.6"/>${longestStroke}${labelSvg}</g>`;
       }).join('') : `<circle cx="${cx}" cy="${cy}" r="${(R_IN + R_OUT) / 2}" fill="none" stroke="var(--surface-sub)" stroke-width="${R_OUT - R_IN}"/>`;
 
-      // 2) 3시간 간격 외곽 눈금선 (00, 03, 06, 09, 12, 15, 18, 21)
-      const hourTicksSvg = [0, 3, 6, 9, 12, 15, 18, 21].map((hr) => {
-        const ang = (hr / 24) * 360;
-        const p1 = polarToCartesian(cx, cy, R_OUT + 2, ang);
-        const p2 = polarToCartesian(cx, cy, R_OUT + 7, ang);
-        const lp = polarToCartesian(cx, cy, R_OUT + 15, ang);
+      // 2) 3시간 눈금선 + 시간 숫자 (R_HOUR 링에 고정)
+      const hourAngles = [0, 3, 6, 9, 12, 15, 18, 21].map((hr) => ({ hr, ang: (hr / 24) * 360 }));
+      const hourTicksSvg = hourAngles.map(({ hr, ang }) => {
+        const p1 = polarToCartesian(cx, cy, R_TICK_IN, ang);
+        const p2 = polarToCartesian(cx, cy, R_TICK_OUT, ang);
+        const lp = polarToCartesian(cx, cy, R_HOUR, ang);
         const isMain = hr % 6 === 0;
         return `
-          <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="var(--line)" stroke-width="${isMain ? '1.6' : '1.1'}" stroke-linecap="round"/>
-          <text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="${isMain ? 'var(--text-2)' : 'var(--text-3)'}" font-size="${isMain ? '10.2' : '9.2'}" font-weight="700">${pad(hr)}</text>
+          <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="var(--line)" stroke-width="${isMain ? '1.8' : '1.2'}" stroke-linecap="round"/>
+          <text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="${isMain ? 'var(--text-1)' : 'var(--text-3)'}" font-size="${isMain ? '10.2' : '9.2'}" font-weight="800">${pad(hr)}</text>
         `;
       }).join('');
 
-      // 3) 수유 시각 알약 배지 (시계 외곽 경계선 R_OUT + 18)
-      const feedPillsSvg = feedPts.map((f) => {
-        const p = polarToCartesian(cx, cy, R_OUT + 18, f.ang);
+      // 3) 이벤트 마커 (대/소/유/목) — 동일 시각 다중 이벤트(예: 대변+소변)도 개별 분해하여 모두 표시
+      const events = [];
+      st.records.forEach((r) => {
+        const [hh, mm] = (r.time || '00:00').split(':').map(Number);
+        const ang = (((hh || 0) * 60 + (mm || 0)) / 1440) * 360;
+        if (r.poop) events.push({ ...r, ang, kind: 'poop' });
+        if (r.pee) events.push({ ...r, ang, kind: 'pee' });
+        if (r.pumpMl > 0) events.push({ ...r, ang, kind: 'pump' });
+        if (r.bath) events.push({ ...r, ang, kind: 'bath' });
+      });
+      events.sort((a, b) => a.ang - b.ang);
+
+      const angDiff = (a, b) => {
+        let d = Math.abs((a - b) % 360);
+        if (d > 180) d = 360 - d;
+        return d;
+      };
+
+      const placedEvents = [];
+      const eventMarkersSvg = events.map((ev) => {
+        let rRing = R_EVENT;
+        const nearSame = placedEvents.filter((p) => angDiff(p.ang, ev.ang) < 16);
+        if (nearSame.length % 2 === 1) rRing = R_EVENT + 12;
+        placedEvents.push({ ang: ev.ang, rRing });
+
+        const p = polarToCartesian(cx, cy, rRing, ev.ang);
+        const anchorPt = polarToCartesian(cx, cy, R_OUT + 1, ev.ang);
+        const leader = rRing > R_EVENT ? `<line x1="${anchorPt.x.toFixed(1)}" y1="${anchorPt.y.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>` : '';
+
+        const kindTitle = ev.kind === 'poop'
+          ? `대변 · ${ev.time}`
+          : (ev.kind === 'pee'
+            ? `소변 · ${ev.time}`
+            : (ev.kind === 'pump'
+              ? `유축 ${ev.pumpMl}ml · ${ev.time}`
+              : `목욕 · ${ev.time}`));
+        const kindSub = ev.note ? ev.note : '';
+        const nodeAttrs = `class="clock-node" data-px="${p.x.toFixed(1)}" data-py="${(p.y - 8).toFixed(1)}" data-ptitle="${esc(kindTitle)}" data-psub="${esc(kindSub)}"`;
+
+        if (ev.kind === 'poop') {
+          return `${leader}<g ${nodeAttrs}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.4"/><text x="${p.x.toFixed(1)}" y="${(p.y + 2.8).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.6" font-weight="800" pointer-events="none">대</text></g>`;
+        }
+        if (ev.kind === 'pee') {
+          return `${leader}<g ${nodeAttrs}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.6" fill="var(--text-3)" stroke="var(--surface)" stroke-width="1.2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 2.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.0" font-weight="800" pointer-events="none">소</text></g>`;
+        }
+        if (ev.kind === 'pump') {
+          return `${leader}<g ${nodeAttrs}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.6" fill="var(--purple)" stroke="var(--surface)" stroke-width="1.2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 2.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="6.9" font-weight="800" pointer-events="none">유</text></g>`;
+        }
+        return `${leader}<g ${nodeAttrs}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.0" fill="var(--green)" stroke="var(--surface)" stroke-width="1.3"/><text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.2" font-weight="800" pointer-events="none">목</text></g>`;
+      }).join('');
+
+      // 4) 수유 시각 알약 배지 — 2D 바운딩 박스(AABB) 충돌 솔버로 겹침 완전 제거
+      const pillW = 38, pillH = 16;
+      const placedBoxes = [];
+      hourAngles.forEach(({ ang }) => {
+        const hp = polarToCartesian(cx, cy, R_HOUR, ang);
+        placedBoxes.push({ x: hp.x - 15, y: hp.y - 9, w: 30, h: 18 });
+      });
+      placedEvents.forEach(({ ang, rRing }) => {
+        const ep = polarToCartesian(cx, cy, rRing, ang);
+        placedBoxes.push({ x: ep.x - 10, y: ep.y - 10, w: 20, h: 20 });
+      });
+
+      const rectsOverlap = (a, b, padGap = 2.5) =>
+        !(a.x + a.w + padGap < b.x || b.x + b.w + padGap < a.x || a.y + a.h + padGap < b.y || b.y + b.h + padGap < a.y);
+
+      const feedPillsSvg = feedPts.map((f, idx) => {
         const bgCol = f.side === 'L' ? 'var(--teal)' : (f.side === 'R' ? 'var(--blue)' : 'var(--purple)');
+        const sideText = f.side === 'L' ? '왼쪽 직수' : (f.side === 'R' ? '오른쪽 직수' : '양쪽 직수');
+        const candidates = [R_PILL_BASE, R_PILL_BASE + 19, R_PILL_BASE - 10, R_PILL_BASE + 36];
+        let chosen = null;
+        for (const rad of candidates) {
+          const p = polarToCartesian(cx, cy, rad, f.ang);
+          const box = { x: p.x - pillW / 2, y: p.y - pillH / 2, w: pillW, h: pillH };
+          if (!placedBoxes.some((b) => rectsOverlap(box, b, 2))) {
+            chosen = { p, rad, box };
+            break;
+          }
+        }
+        if (!chosen) {
+          const p = polarToCartesian(cx, cy, R_PILL_BASE + 19, f.ang);
+          chosen = { p, rad: R_PILL_BASE + 19, box: { x: p.x - pillW / 2, y: p.y - pillH / 2, w: pillW, h: pillH } };
+        }
+        placedBoxes.push(chosen.box);
+
+        const anchorPt = polarToCartesian(cx, cy, R_OUT + 2, f.ang);
+        const leader = chosen.rad > R_PILL_BASE + 2
+          ? `<line x1="${anchorPt.x.toFixed(1)}" y1="${anchorPt.y.toFixed(1)}" x2="${chosen.p.x.toFixed(1)}" y2="${chosen.p.y.toFixed(1)}" stroke="${bgCol}" stroke-width="1" stroke-dasharray="2 2" opacity="0.55"/>`
+          : '';
+
+        let gapStr = '';
+        if (idx > 0) {
+          const diff = f.min - feedPts[idx - 1].min;
+          if (diff > 0) gapStr = ` · 이전 텀 ${fmtDurationMin(diff)}`;
+        }
+        const popTitle = `${sideText} · ${f.time}`;
+        const popSub = `${f.duration ? `${f.duration}분` : '시간 미입력'}${gapStr}${f.note ? ` (${f.note})` : ''}`;
+
         return `
-          <g>
-            <rect x="${(p.x - 17).toFixed(1)}" y="${(p.y - 7.5).toFixed(1)}" width="34" height="15" rx="7.5" fill="${bgCol}" stroke="var(--surface)" stroke-width="1.3"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="8.4" font-weight="800">${esc(f.time)}</text>
+          ${leader}
+          <g class="clock-node" data-px="${chosen.p.x.toFixed(1)}" data-py="${(chosen.p.y - 9).toFixed(1)}" data-ptitle="${esc(popTitle)}" data-psub="${esc(popSub)}">
+            <rect x="${(chosen.box.x - 3).toFixed(1)}" y="${(chosen.box.y - 3).toFixed(1)}" width="${pillW + 6}" height="${pillH + 6}" fill="transparent"/>
+            <rect x="${chosen.box.x.toFixed(1)}" y="${chosen.box.y.toFixed(1)}" width="${pillW}" height="${pillH}" rx="8" fill="${bgCol}" stroke="var(--surface)" stroke-width="1.4"/>
+            <text x="${chosen.p.x.toFixed(1)}" y="${(chosen.p.y + 3.2).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="8.6" font-weight="800" pointer-events="none">${esc(f.time)}</text>
           </g>
         `;
       }).join('');
 
-      // 4) 기저귀(대변/소변)·유축·목욕 마커 + 시각 텍스트
-      const eventMarkersSvg = st.records.filter((r) => r.poop || r.pee || r.pumpMl > 0 || r.bath).map((r) => {
-        const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const ang = (((hh || 0) * 60 + (mm || 0)) / 1440) * 360;
-        const isRightHalf = ang > 0 && ang < 180;
-        const anchor = (ang <= 10 || ang >= 350 || (ang >= 170 && ang <= 190)) ? 'middle' : (isRightHalf ? 'start' : 'end');
-        const dx = anchor === 'start' ? 10 : (anchor === 'end' ? -10 : 0);
-        const dy = anchor === 'middle' ? (ang < 90 || ang > 270 ? -10 : 15) : 3;
-
-        if (r.poop) {
-          const p = polarToCartesian(cx, cy, R_OUT - 9, ang);
-          const tp = polarToCartesian(cx, cy, R_OUT + 14, ang);
-          return `
-            <g>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.2" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.3"/>
-              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.8).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">대</text>
-              <text x="${tp.x.toFixed(1)}" y="${(tp.y + 3).toFixed(1)}" text-anchor="middle" fill="var(--orange)" font-size="8.2" font-weight="800">${esc(r.time)}</text>
-            </g>
-          `;
-        }
-        if (r.pee) {
-          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
-          return `
-            <g>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--text-3)" stroke="var(--surface)" stroke-width="1.2"/>
-              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.2" font-weight="800">소</text>
-            </g>
-          `;
-        }
-        if (r.pumpMl > 0) {
-          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
-          return `
-            <g>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--purple)" stroke="var(--surface)" stroke-width="1.2"/>
-              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.0" font-weight="800">유</text>
-            </g>
-          `;
-        }
-        if (r.bath) {
-          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
-          return `
-            <g>
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--green)" stroke="var(--surface)" stroke-width="1.2"/>
-              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.0" font-weight="800">목</text>
-            </g>
-          `;
-        }
-        return '';
-      }).join('');
-
       const avgLabel = st.avgInterval ? fmtDurationMin(st.avgInterval) : '기록 대기';
       const maxGapLabel = longestSector && longestSector.gapMin < 1440 ? `최장 공백 ${fmtDurationMin(longestSector.gapMin)}` : '수유 2회 이상 시 표시';
+      const bathRec = st.records.find((r) => r.bath);
+      const bathBadgeHtml = bathRec
+        ? `<span class="badge green tnum" style="padding:3px 7px;font-size:0.70rem">목욕 ${esc(bathRec.time)}</span>`
+        : `<span class="badge gray" style="padding:3px 7px;font-size:0.70rem">목욕 미기록</span>`;
 
       const clockCard = document.getElementById('cardDayClock');
       clockCard.innerHTML = `
         <div class="card-head" style="margin-bottom:6px">
           <span class="card-q">하루 타임라인 (24시간 시계)</span>
-          <span class="badge blue tnum">${shortDate} · ${st.feedCount}회</span>
+          <div style="display:flex;align-items:center;gap:5px">
+            ${bathBadgeHtml}
+            <span class="badge blue tnum">${shortDate} · ${st.feedCount}회</span>
+          </div>
         </div>
-        <div class="clock-canvas-wrap">
-          <svg viewBox="0 0 320 320" class="big-clock-svg">
+        <div class="clock-canvas-wrap" id="clockCanvasWrap">
+          <svg viewBox="0 0 440 440" class="big-clock-svg" id="dayClockSvg">
+            ${nightArcSvg}
             ${sectorSvg}
             ${hourTicksSvg}
             ${eventMarkersSvg}
@@ -1824,16 +1935,72 @@
             <text x="${cx}" y="${cy + 19}" text-anchor="middle" fill="var(--text-3)" font-size="9.2" font-weight="700">평균 수유 간격</text>
             <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="var(--purple)" font-size="8.8" font-weight="700">${maxGapLabel}</text>
           </svg>
+          <div class="clock-popover hidden tnum" id="clockPopover"></div>
           <div class="clock-legend-row">
             <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--teal)"></span>왼쪽</span>
             <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--blue)"></span>오른쪽</span>
-            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple);opacity:0.65"></span>밤·최장공백</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple);opacity:0.75"></span>최장공백</span>
             <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변</span>
             <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--text-3)"></span>소변</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--green)"></span>목욕</span>
           </div>
         </div>
       `;
-      clockCard.onclick = () => { haptic('light'); openDayClockSummarySheet(selectedDate); };
+
+      // 시계 요소 탭 시 작은 말풍선 팝업 표시
+      const wrapEl = document.getElementById('clockCanvasWrap');
+      const svgEl = document.getElementById('dayClockSvg');
+      const popEl = document.getElementById('clockPopover');
+      let activePopKey = '';
+
+      const hideClockPopover = () => {
+        popEl.classList.add('hidden');
+        activePopKey = '';
+      };
+
+      svgEl.addEventListener('click', (e) => {
+        const node = e.target.closest('.clock-node');
+        if (!node) {
+          hideClockPopover();
+          return;
+        }
+        e.stopPropagation();
+        const title = node.dataset.ptitle || '';
+        const sub = node.dataset.psub || '';
+        const key = `${title}|${sub}|${node.dataset.px}|${node.dataset.py}`;
+        if (activePopKey === key && !popEl.classList.contains('hidden')) {
+          hideClockPopover();
+          return;
+        }
+        activePopKey = key;
+        haptic('select');
+
+        const svgRect = svgEl.getBoundingClientRect();
+        const wrapRect = wrapEl.getBoundingClientRect();
+        const px = Number(node.dataset.px) || 220;
+        const py = Number(node.dataset.py) || 220;
+
+        let leftPx = (svgRect.left - wrapRect.left) + (px / 440) * svgRect.width;
+        let topPx = (svgRect.top - wrapRect.top) + (py / 440) * svgRect.height - 6;
+
+        popEl.innerHTML = `<div>${esc(title)}</div>${sub ? `<div class="clock-popover-sub">${esc(sub)}</div>` : ''}`;
+        popEl.classList.remove('hidden');
+
+        // 좌우 화면 밖 클리핑 방지
+        const popW = popEl.offsetWidth || 120;
+        const minLeft = popW / 2 + 8;
+        const maxLeft = wrapRect.width - popW / 2 - 8;
+        leftPx = Math.max(minLeft, Math.min(maxLeft, leftPx));
+        if (topPx < 44) topPx = (svgRect.top - wrapRect.top) + (py / 440) * svgRect.height + 46;
+
+        popEl.style.left = `${leftPx.toFixed(1)}px`;
+        popEl.style.top = `${topPx.toFixed(1)}px`;
+      });
+
+      popEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideClockPopover();
+      });
 
       const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
       const nightGapMin = Math.min(1440 - feedMin, Math.round(getNightMaxGap(selectedDate) || 0));
@@ -1877,31 +2044,6 @@
           </div>
         </div>
       `;
-    }
-
-    function openDayClockSummarySheet(dateStr) {
-      const st = getDayStats(dateStr);
-      const lastFeed = st.feeds.length ? st.feeds[st.feeds.length - 1] : null;
-      let nextFeedText = '기록 부족';
-      if (lastFeed && st.avgInterval > 0) {
-        const [h, m] = lastFeed.time.split(':').map(Number);
-        const nextTotal = (h * 60 + m + Math.round(st.avgInterval)) % 1440;
-        nextFeedText = `${pad(Math.floor(nextTotal / 60))}:${pad(nextTotal % 60)} 예상`;
-      }
-
-      openSheet(`${fmtShortDate(dateStr)} 수유 리듬`, `
-        <div class="sheet-kv-grid">
-          <div class="sheet-kv"><div class="sheet-kv-l">다음 수유</div><div class="sheet-kv-v tnum">${nextFeedText}</div></div>
-          <div class="sheet-kv"><div class="sheet-kv-l">최장 공백</div><div class="sheet-kv-v tnum">${st.longestGap.min ? fmtDurationMin(st.longestGap.min) : '-'}</div></div>
-          <div class="sheet-kv"><div class="sheet-kv-l">마지막 수유</div><div class="sheet-kv-v tnum">${lastFeed ? `${lastFeed.time} (${lastFeed.side === 'L' ? '왼' : lastFeed.side === 'R' ? '오' : '양'})` : '-'}</div></div>
-        </div>
-        <div class="sheet-actions">
-          <button class="btn btn-neutral" id="shAddFromClock" style="flex:1">+ 수유 기록</button>
-          <button class="btn btn-primary" id="shOpenDayDetail" style="flex:1">하루 상세</button>
-        </div>
-      `);
-      document.getElementById('shAddFromClock').onclick = () => openRecordSheet(null, { date: dateStr, isFeed: true });
-      document.getElementById('shOpenDayDetail').onclick = () => openEnlargedVtlSheet(dateStr);
     }
 
     function renderReport() {
