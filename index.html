@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwOTA0YTMxYzQwYWQwNTQzMDAwNjYzMzgzNzg5ZDE5MjA0N2Q4OTY5NzMwN2E2ZWYSCxIHENS1msyiFhgB%26filename%3Dindex-v10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -311,54 +311,58 @@
     .chart-detail-bar.clickable { cursor: pointer; }
     .chart-detail-bar.clickable:active { background: var(--line); }
 
-    .circle-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
-    .big-circle-card {
-      background: var(--surface-sub);
-      border-radius: 20px;
-      padding: 16px 14px 18px;
-      display: flex; flex-direction: column; align-items: center;
-      width: 100%; text-align: left;
-    }
-    .big-circle-card.clickable { cursor: pointer; }
-    .big-circle-card.clickable:active { background: var(--line); }
-    .big-circle-head {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 4px; margin-bottom: 6px;
-      font-size: 0.88rem; font-weight: 800; color: var(--text-1);
-    }
-    .big-clock-svg { width: 100%; max-width: 268px; height: auto; display: block; }
-    .big-donut-svg { width: 100%; max-width: 214px; height: auto; display: block; }
-    .donut-summary-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .donut-summary-tile {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 14px 14px 13px;
+    .card.clickable { cursor: pointer; }
+    .card.clickable:active { background: var(--surface-sub); }
+    .clock-canvas-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      width: 100%;
+    }
+    .big-clock-svg { width: 100%; max-width: 312px; height: auto; display: block; margin: 2px auto 0; }
+    .clock-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-top: 8px;
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .clock-legend-row::-webkit-scrollbar { display: none; }
+    .donut-hero { margin-bottom: 14px; }
+    .donut-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .donut-sub-tile {
+      background: var(--surface-sub);
+      border-radius: 16px;
+      padding: 13px 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       min-width: 0;
+      text-align: left;
     }
-    .donut-summary-tile.featured {
-      grid-column: 1 / -1;
-      padding: 16px 16px 15px;
-    }
-    .donut-summary-top {
+    .donut-sub-tile-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-2);
     }
-    .donut-summary-val {
-      font-size: 1.12rem;
+    .donut-sub-tile-val {
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--text-1);
@@ -367,10 +371,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .donut-summary-tile.featured .donut-summary-val {
-      font-size: 1.38rem;
-    }
-    .donut-summary-sub {
+    .donut-sub-tile-sub {
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-3);
@@ -788,15 +789,8 @@
 
     <!-- REPORT VIEW -->
     <main class="view" id="view-report">
-<section class="card">
-        <div class="card-head" style="margin-bottom:12px"><span class="card-q">하루 시간 비율 &amp; 타임라인</span><span class="badge gray tnum" id="donutDateBadge">12/19</span></div>
-        <div class="circle-stack">
-          <div class="big-circle-card" id="cardDayClock"></div>
-          <div class="big-circle-card" id="cardDayDonut"></div>
-        </div>
-
-
-      </section>
+      <section class="card clickable" id="cardDayClock"></section>
+      <section class="card" id="cardDayDonut"></section>
 
       <section class="card">
         <div class="vtl-header-row"><span class="card-q">일자별 24시간 패턴</span><button class="btn btn-sm btn-soft" id="btnEnlargeVtl">하루 상세</button></div>
@@ -1660,62 +1654,186 @@
       }).join('');
     }
 
- function renderDayClockAndDonut() {
+    function describeDonutSector(cx, cy, rIn, rOut, startAngle, endAngle) {
+      let sweep = endAngle - startAngle;
+      if (sweep <= 0.1) return '';
+      if (sweep >= 359.9) sweep = 359.8;
+      const e = startAngle + sweep;
+      const p1 = polarToCartesian(cx, cy, rOut, startAngle);
+      const p2 = polarToCartesian(cx, cy, rOut, e);
+      const p3 = polarToCartesian(cx, cy, rIn, e);
+      const p4 = polarToCartesian(cx, cy, rIn, startAngle);
+      const largeArc = sweep > 180 ? '1' : '0';
+      return [
+        `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+        `A ${rOut} ${rOut} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+        `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+        `A ${rIn} ${rIn} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function renderDayClockAndDonut() {
       const st = getDayStats(selectedDate);
-      document.getElementById('donutDateBadge').textContent = fmtShortDate(selectedDate);
+      const shortDate = fmtShortDate(selectedDate);
 
-      const cx = 120, cy = 120, R = 76;
-      const nightArc1 = describeArc(cx, cy, R, 315, 360);
-      const nightArc2 = describeArc(cx, cy, R, 0, 105);
-
-      const feedArcs = st.feeds.map((r) => {
+      // 옵션 2: 부채꼴 간격 중심 그래프 (시계 중심 160,160 / 내경 52 / 외경 108)
+      const cx = 160, cy = 160, R_IN = 52, R_OUT = 108;
+      const feedsSorted = [...st.feeds].sort((a, b) => a.time.localeCompare(b.time));
+      const feedPts = feedsSorted.map((r) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
-        const startMin = (hh || 0) * 60 + (mm || 0);
-        const durMin = Math.max(10, Math.min(45, r.duration || 15));
-        const col = r.side === 'L' ? 'var(--teal)' : (r.side === 'R' ? 'var(--blue)' : 'var(--purple)');
-        return `<path d="${describeArc(cx, cy, R, (startMin / 1440) * 360, ((startMin + durMin) / 1440) * 360)}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round"/>`;
+        const min = Math.max(0, Math.min(1439, (hh || 0) * 60 + (mm || 0)));
+        return { ...r, min, ang: (min / 1440) * 360 };
+      });
+
+      // 수유 간격(텀) 부채꼴 섹터 생성
+      const sectors = [];
+      if (feedPts.length >= 2) {
+        for (let i = 0; i < feedPts.length; i++) {
+          const cur = feedPts[i];
+          const nxt = feedPts[(i + 1) % feedPts.length];
+          const isWrap = i === feedPts.length - 1;
+          const gapMin = isWrap ? (1440 - cur.min + nxt.min) : (nxt.min - cur.min);
+          if (gapMin <= 2) continue;
+          const startAng = cur.ang;
+          const endAng = cur.ang + (gapMin / 1440) * 360;
+          const midAng = startAng + ((gapMin / 1440) * 360) / 2;
+          const midHr = ((midAng % 360) / 360) * 24;
+          const isNight = midHr >= 21 || midHr < 7;
+          sectors.push({ startAng, endAng, midAng, gapMin, isNight, isLongest: false });
+        }
+        // 최장 간격 부채꼴 판별
+        let maxIdx = 0;
+        sectors.forEach((s, idx) => { if (s.gapMin > sectors[maxIdx].gapMin) maxIdx = idx; });
+        if (sectors[maxIdx]) sectors[maxIdx].isLongest = true;
+      } else if (feedPts.length === 1) {
+        sectors.push({ startAng: feedPts[0].ang, endAng: feedPts[0].ang + 359.8, midAng: feedPts[0].ang + 180, gapMin: 1440, isNight: false, isLongest: true });
+      }
+
+      const longestSector = sectors.find((s) => s.isLongest) || null;
+
+      // 1) 부채꼴 웨지(면) 및 경계선
+      const sectorSvg = sectors.length ? sectors.map((s) => {
+        const dPath = describeDonutSector(cx, cy, R_IN, R_OUT, s.startAng + 0.6, s.endAng - 0.6);
+        const fillCol = (s.isLongest || s.isNight) ? 'var(--purple)' : 'var(--blue)';
+        const fillOp = s.isLongest ? '0.24' : (s.isNight ? '0.16' : '0.11');
+        const sweepDeg = s.endAng - s.startAng;
+        let labelSvg = '';
+        if (sweepDeg >= 20 && s.gapMin < 1440) {
+          const lp = polarToCartesian(cx, cy, (R_IN + R_OUT) / 2, s.midAng);
+          const lbl = fmtDurationMin(s.gapMin);
+          const fontSize = sweepDeg >= 36 ? '9.8' : '8.4';
+          labelSvg = `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.2).toFixed(1)}" text-anchor="middle" fill="${s.isLongest ? 'var(--purple)' : 'var(--text-1)'}" font-size="${fontSize}" font-weight="800">${lbl}</text>`;
+        }
+        return `<path d="${dPath}" fill="${fillCol}" fill-opacity="${fillOp}" stroke="var(--surface)" stroke-width="1.6"/>${labelSvg}`;
+      }).join('') : `<circle cx="${cx}" cy="${cy}" r="${(R_IN + R_OUT) / 2}" fill="none" stroke="var(--surface-sub)" stroke-width="${R_OUT - R_IN}"/>`;
+
+      // 2) 3시간 간격 외곽 눈금선 (00, 03, 06, 09, 12, 15, 18, 21)
+      const hourTicksSvg = [0, 3, 6, 9, 12, 15, 18, 21].map((hr) => {
+        const ang = (hr / 24) * 360;
+        const p1 = polarToCartesian(cx, cy, R_OUT + 2, ang);
+        const p2 = polarToCartesian(cx, cy, R_OUT + 7, ang);
+        const lp = polarToCartesian(cx, cy, R_OUT + 15, ang);
+        const isMain = hr % 6 === 0;
+        return `
+          <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="var(--line)" stroke-width="${isMain ? '1.6' : '1.1'}" stroke-linecap="round"/>
+          <text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="${isMain ? 'var(--text-2)' : 'var(--text-3)'}" font-size="${isMain ? '10.2' : '9.2'}" font-weight="700">${pad(hr)}</text>
+        `;
       }).join('');
 
-      const diaperDots = st.records.filter((r) => r.poop || r.pee).map((r) => {
+      // 3) 수유 시각 알약 배지 (시계 외곽 경계선 R_OUT + 18)
+      const feedPillsSvg = feedPts.map((f) => {
+        const p = polarToCartesian(cx, cy, R_OUT + 18, f.ang);
+        const bgCol = f.side === 'L' ? 'var(--teal)' : (f.side === 'R' ? 'var(--blue)' : 'var(--purple)');
+        return `
+          <g>
+            <rect x="${(p.x - 17).toFixed(1)}" y="${(p.y - 7.5).toFixed(1)}" width="34" height="15" rx="7.5" fill="${bgCol}" stroke="var(--surface)" stroke-width="1.3"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="8.4" font-weight="800">${esc(f.time)}</text>
+          </g>
+        `;
+      }).join('');
+
+      // 4) 기저귀(대변/소변)·유축·목욕 마커 + 시각 텍스트
+      const eventMarkersSvg = st.records.filter((r) => r.poop || r.pee || r.pumpMl > 0 || r.bath).map((r) => {
         const [hh, mm] = (r.time || '00:00').split(':').map(Number);
         const ang = (((hh || 0) * 60 + (mm || 0)) / 1440) * 360;
-        const p = polarToCartesian(cx, cy, R + 15, ang);
-        const col = r.poop ? 'var(--orange)' : 'var(--text-3)';
-        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.poop ? '3.8' : '2.6'}" fill="${col}" opacity="${r.poop ? '0.95' : '0.55'}"/>`;
-      }).join('');
+        const isRightHalf = ang > 0 && ang < 180;
+        const anchor = (ang <= 10 || ang >= 350 || (ang >= 170 && ang <= 190)) ? 'middle' : (isRightHalf ? 'start' : 'end');
+        const dx = anchor === 'start' ? 10 : (anchor === 'end' ? -10 : 0);
+        const dy = anchor === 'middle' ? (ang < 90 || ang > 270 ? -10 : 15) : 3;
 
-      const ticks = [0, 6, 12, 18].map((hr) => {
-        const ang = (hr / 24) * 360;
-        const lp = polarToCartesian(cx, cy, R + 33, ang);
-        return `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-weight="700">${pad(hr)}</text>`;
+        if (r.poop) {
+          const p = polarToCartesian(cx, cy, R_OUT - 9, ang);
+          const tp = polarToCartesian(cx, cy, R_OUT + 14, ang);
+          return `
+            <g>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.2" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.3"/>
+              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.8).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">대</text>
+              <text x="${tp.x.toFixed(1)}" y="${(tp.y + 3).toFixed(1)}" text-anchor="middle" fill="var(--orange)" font-size="8.2" font-weight="800">${esc(r.time)}</text>
+            </g>
+          `;
+        }
+        if (r.pee) {
+          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
+          return `
+            <g>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--text-3)" stroke="var(--surface)" stroke-width="1.2"/>
+              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.2" font-weight="800">소</text>
+            </g>
+          `;
+        }
+        if (r.pumpMl > 0) {
+          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
+          return `
+            <g>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--purple)" stroke="var(--surface)" stroke-width="1.2"/>
+              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.0" font-weight="800">유</text>
+            </g>
+          `;
+        }
+        if (r.bath) {
+          const p = polarToCartesian(cx, cy, R_OUT + 15, ang);
+          return `
+            <g>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.4" fill="var(--green)" stroke="var(--surface)" stroke-width="1.2"/>
+              <text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="7.0" font-weight="800">목</text>
+            </g>
+          `;
+        }
+        return '';
       }).join('');
 
       const avgLabel = st.avgInterval ? fmtDurationMin(st.avgInterval) : '기록 대기';
+      const maxGapLabel = longestSector && longestSector.gapMin < 1440 ? `최장 공백 ${fmtDurationMin(longestSector.gapMin)}` : '수유 2회 이상 시 표시';
+
       const clockCard = document.getElementById('cardDayClock');
       clockCard.innerHTML = `
-        <div class="big-circle-head"><span>하루 타임라인 (24시간 시계)</span><span class="badge blue tnum">${st.feedCount}회</span></div>
-        <svg viewBox="0 0 240 240" class="big-clock-svg">
-          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--surface)" stroke-width="13"/>
-          <path d="${nightArc1}" fill="none" stroke="var(--purple)" stroke-width="13" opacity="0.18"/>
-          <path d="${nightArc2}" fill="none" stroke="var(--purple)" stroke-width="13" opacity="0.18"/>
-          ${feedArcs}
-          ${diaperDots}
-          ${ticks}
-          <text x="${cx}" y="${cy - 18}" text-anchor="middle" fill="var(--text-3)" font-size="11" font-weight="700">${fmtShortDate(selectedDate)}</text>
-          <text x="${cx}" y="${cy + 6}" text-anchor="middle" fill="var(--text-1)" font-size="18" font-weight="800">${avgLabel}</text>
-          <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-weight="700">평균 수유 간격</text>
-        </svg>
-        <div class="vtl-legend" style="margin-top:4px;justify-content:center">
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--teal)"></span>왼쪽</span>
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--blue)"></span>오른쪽</span>
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple);opacity:0.5"></span>밤(21–07h)</span>
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변</span>
-          <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--text-3);opacity:0.65"></span>소변</span>
+        <div class="card-head" style="margin-bottom:6px">
+          <span class="card-q">하루 타임라인 (24시간 시계)</span>
+          <span class="badge blue tnum">${shortDate} · ${st.feedCount}회</span>
+        </div>
+        <div class="clock-canvas-wrap">
+          <svg viewBox="0 0 320 320" class="big-clock-svg">
+            ${sectorSvg}
+            ${hourTicksSvg}
+            ${eventMarkersSvg}
+            ${feedPillsSvg}
+            <circle cx="${cx}" cy="${cy}" r="${R_IN - 1}" fill="var(--surface)"/>
+            <text x="${cx}" y="${cy - 17}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-weight="700">${shortDate}</text>
+            <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--text-1)" font-size="15.5" font-weight="800">${avgLabel}</text>
+            <text x="${cx}" y="${cy + 19}" text-anchor="middle" fill="var(--text-3)" font-size="9.2" font-weight="700">평균 수유 간격</text>
+            <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="var(--purple)" font-size="8.8" font-weight="700">${maxGapLabel}</text>
+          </svg>
+          <div class="clock-legend-row">
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--teal)"></span>왼쪽</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--blue)"></span>오른쪽</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--purple);opacity:0.65"></span>밤·최장공백</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--orange)"></span>대변</span>
+            <span class="vtl-leg-item"><span class="vtl-marker" style="background:var(--text-3)"></span>소변</span>
+          </div>
         </div>
       `;
-
-
-
+      clockCard.onclick = () => { haptic('light'); openDayClockSummarySheet(selectedDate); };
 
       const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
       const nightGapMin = Math.min(1440 - feedMin, Math.round(getNightMaxGap(selectedDate) || 0));
@@ -1738,26 +1856,27 @@
       const nightSub = longestNightGap.min ? `${longestNightGap.from}–${longestNightGap.to}` : '21:00–07:00';
 
       document.getElementById('cardDayDonut').innerHTML = `
-        <div class="big-circle-head"><span>24시간 수유 요약</span><span class="badge blue tnum">${feedPct}%</span></div>
-        <div class="donut-summary-grid">
-          <div class="donut-summary-tile featured">
-            <div class="donut-summary-top"><span>총 수유</span><span class="dot-ind" style="background:var(--blue)"></span></div>
-            <div class="donut-summary-val tnum">${fmtDurationMin(feedMin)}</div>
-            <div class="donut-summary-sub tnum">${st.feedCount}회 · 하루 24시간 중 ${feedPct}%</div>
+        <div class="card-head" style="margin-bottom:6px">
+          <span class="card-q">24시간 수유 요약</span>
+          <span class="badge blue tnum">${feedPct}%</span>
+        </div>
+        <div class="donut-hero">
+          <div class="big-stat tnum">${fmtDurationMin(feedMin)}</div>
+          <div class="sub-stat tnum">${st.feedCount}회 · 하루 24시간 중 ${feedPct}%</div>
+        </div>
+        <div class="donut-tiles-grid">
+          <div class="donut-sub-tile">
+            <div class="donut-sub-tile-top"><span>밤중 최장 공백</span><span class="dot-ind" style="background:var(--purple)"></span></div>
+            <div class="donut-sub-tile-val tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</div>
+            <div class="donut-sub-tile-sub tnum">${nightSub}</div>
           </div>
-          <div class="donut-summary-tile">
-            <div class="donut-summary-top"><span>밤중 최장 공백</span><span class="dot-ind" style="background:var(--purple)"></span></div>
-            <div class="donut-summary-val tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</div>
-            <div class="donut-summary-sub tnum">${nightSub}</div>
-          </div>
-          <div class="donut-summary-tile">
-            <div class="donut-summary-top"><span>밤중 수유 횟수</span><span class="dot-ind" style="background:var(--teal)"></span></div>
-            <div class="donut-summary-val tnum">${st.nightFeedCount}회</div>
-            <div class="donut-summary-sub tnum">21:00–07:00 기준</div>
+          <div class="donut-sub-tile">
+            <div class="donut-sub-tile-top"><span>밤중 수유 횟수</span><span class="dot-ind" style="background:var(--teal)"></span></div>
+            <div class="donut-sub-tile-val tnum">${st.nightFeedCount}회</div>
+            <div class="donut-sub-tile-sub tnum">21:00–07:00 기준</div>
           </div>
         </div>
       `;
-
     }
 
     function openDayClockSummarySheet(dateStr) {
