@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwNDI0NjRiNjcyZTZlZjg5MDAwNjYzNmY5NzQ5OTAxZDA0N2Q5MTYzOWYzYTc4NGISCxIHENS1msyiFhgB%26filename%3Dindex-v11-1.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBkMmJiNzM4ZDhjYzI2OTA2MDAwNjYzNmZiNjlmZGVlZTA0N2Q4YTQ3MzgxYjU4NmESCxIHENS1msyiFhgB%26filename%3Dindex-v11-3.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -38,7 +38,13 @@
       --r-card: 24px;
       --r-box: 16px;
       --r-btn: 14px;
-      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-snappy: cubic-bezier(0.28, 1.32, 0.45, 1);
+      --spring-bouncy: cubic-bezier(0.34, 1.52, 0.56, 1);
+      --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+      --glass-bg: rgba(242, 244, 246, 0.74);
+      --glass-nav: rgba(255, 255, 255, 0.78);
+      --glass-pill: rgba(255, 255, 255, 0.92);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bot: env(safe-area-inset-bottom, 0px);
     }
@@ -64,6 +70,9 @@
       --purple-soft: rgba(151, 117, 250, 0.16);
       --red: #FF6B6B;
       --red-soft: rgba(255, 107, 107, 0.16);
+      --glass-bg: rgba(16, 16, 18, 0.74);
+      --glass-nav: rgba(23, 23, 28, 0.80);
+      --glass-pill: rgba(44, 44, 54, 0.94);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { font-size: 16px; }
@@ -77,8 +86,12 @@
       overflow-x: hidden;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
-    button { border: none; background: none; cursor: pointer; touch-action: manipulation; }
-    button:active { opacity: 0.85; }
+    button {
+      border: none; background: none; cursor: pointer; touch-action: manipulation;
+      transition: transform 0.28s var(--spring-snappy), background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), opacity 0.18s ease, box-shadow 0.26s var(--ease-out);
+      will-change: transform;
+    }
+    button:active { transform: scale(0.955); opacity: 0.92; }
     .tnum { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
@@ -86,8 +99,11 @@
     .topbar {
       position: sticky; top: 0; z-index: 40;
       padding-top: var(--safe-top);
-      background: var(--bg);
-      transition: background 0.16s var(--ease-out);
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid rgba(128, 128, 128, 0.12);
+      transition: background 0.28s var(--ease-out);
     }
     .topbar-inner {
       height: var(--header-h);
@@ -119,15 +135,26 @@
       position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
     }
 
-    .view { display: none; padding: 6px 16px 20px; }
-    .view.active { display: block; animation: viewIn 0.16s var(--ease-out); }
-    @keyframes viewIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .view { display: none; padding: 8px 16px 22px; will-change: transform, opacity; }
+    .view.active { display: block; animation: viewIn 0.34s var(--spring-sheet) both; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
 
     .card {
       background: var(--surface);
       border-radius: var(--r-card);
       padding: 20px;
       margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025);
+      transition: transform 0.32s var(--spring-snappy), box-shadow 0.32s var(--ease-out);
+    }
+    html.dark .card { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22); }
+    .card.stagger-in { animation: cardSpringIn 0.42s var(--spring-sheet) both; }
+    @keyframes cardSpringIn {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     .card-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -156,7 +183,7 @@
       display: flex; flex-direction: column; gap: 4px;
       text-align: left; width: 100%;
     }
-    .summary-tile:active { background: var(--line); }
+    .summary-tile:active { background: var(--line); transform: scale(0.95); }
     .summary-tile-top {
       display: flex; align-items: center; justify-content: space-between;
       font-size: 0.80rem; font-weight: 700; color: var(--text-2);
@@ -173,12 +200,14 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       min-height: 70px; position: relative;
     }
-    .quick-btn:active { background: var(--line); }
+    .quick-btn:active { background: var(--line); transform: scale(0.91); }
+    .quick-btn:active .quick-icon { transform: scale(1.14); }
     .quick-btn.primary { background: var(--blue-soft); color: var(--blue); }
     .quick-btn.done-bath { background: var(--teal-soft); color: var(--teal); }
     .quick-icon {
       width: 28px; height: 28px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
+      transition: transform 0.34s var(--spring-bouncy);
     }
     .quick-label { font-size: 0.72rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
     .quick-check {
@@ -187,6 +216,11 @@
       background: var(--teal); color: #fff;
       font-size: 9px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
+      animation: badgePop 0.36s var(--spring-bouncy) both;
+    }
+    @keyframes badgePop {
+      from { opacity: 0; transform: scale(0.3); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .accordion-header {
@@ -198,10 +232,21 @@
       width: 34px; height: 34px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .chevron { transition: transform 0.16s var(--ease-out); color: var(--text-3); }
+    .chevron { transition: transform 0.38s var(--spring-snappy); color: var(--text-3); }
     .accordion-card.open .chevron { transform: rotate(180deg); }
-    .accordion-body { display: none; padding-top: 16px; }
-    .accordion-card.open .accordion-body { display: block; }
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding-top: 0;
+      transition: grid-template-rows 0.38s var(--spring-sheet), opacity 0.26s var(--ease-out), padding-top 0.34s var(--spring-sheet);
+    }
+    .accordion-body-inner { overflow: hidden; min-height: 0; }
+    .accordion-card.open .accordion-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      padding-top: 16px;
+    }
 
     .timer-side-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .side-pill {
@@ -360,7 +405,7 @@
       margin-top: 1px;
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translate(-50%, -92%) scale(0.95); }
+      from { opacity: 0; transform: translate(-50%, -86%) scale(0.84); }
       to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
     }
     .clock-node { cursor: pointer; }
@@ -457,16 +502,29 @@
     .weight-kg { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 4px; }
 
     .seg-control {
+      position: relative;
       display: inline-flex; background: var(--surface-sub);
-      padding: 3px; border-radius: 11px; gap: 2px;
+      padding: 3px; border-radius: 12px; gap: 2px;
+      isolation: isolate;
     }
+    .seg-glider {
+      position: absolute; top: 3px; bottom: 3px; left: 0;
+      border-radius: 9px;
+      background: var(--glass-pill);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      transition: transform 0.36s var(--spring-snappy), width 0.36s var(--spring-snappy), background-color 0.24s ease;
+      z-index: 0; pointer-events: none;
+    }
+    .seg-glider.side-l { background: var(--teal-soft); box-shadow: none; }
+    .seg-glider.side-r { background: var(--blue-soft); box-shadow: none; }
     .seg-btn {
-      padding: 5px 10px; border-radius: 8px;
+      position: relative; z-index: 1;
+      padding: 5px 10px; border-radius: 9px;
       font-size: 0.76rem; font-weight: 700; color: var(--text-3);
     }
-    .seg-btn.active { background: var(--surface); color: var(--text-1); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-    .seg-btn.active.side-l { background: var(--teal-soft); color: var(--teal); box-shadow: none; }
-    .seg-btn.active.side-r { background: var(--blue-soft); color: var(--blue); box-shadow: none; }
+    .seg-btn.active { background: transparent; color: var(--text-1); }
+    .seg-btn.active.side-l { background: transparent; color: var(--teal); }
+    .seg-btn.active.side-r { background: transparent; color: var(--blue); }
 
     .balance-bar {
       height: 14px; border-radius: 99px; overflow: hidden;
@@ -540,6 +598,12 @@
     }
     .ms-item.checked .ms-check-icon {
       background: var(--blue); border-color: var(--blue);
+      animation: checkPop 0.36s var(--spring-bouncy);
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0.75); }
+      55% { transform: scale(1.22); }
+      100% { transform: scale(1); }
     }
     .ms-item.checked .ms-check-icon svg { stroke: #FFFFFF; }
     .ms-item-body { flex: 1; min-width: 0; }
@@ -606,17 +670,19 @@
     .setting-desc { font-size: 0.78rem; color: var(--text-3); font-weight: 600; margin-top: 1px; }
 
     .switch {
-      width: 46px; height: 28px; border-radius: 99px;
+      width: 48px; height: 28px; border-radius: 99px;
       background: var(--line); padding: 3px;
-      transition: background 0.16s var(--ease-out); flex-shrink: 0;
+      transition: background 0.28s var(--ease-out), transform 0.24s var(--spring-snappy); flex-shrink: 0;
     }
     .switch.on { background: var(--blue); }
     .switch-knob {
       width: 22px; height: 22px; border-radius: 50%; background: #fff;
-      transition: transform 0.16s var(--ease-out);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.36s var(--spring-bouncy), width 0.2s var(--ease-out);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.22);
     }
-    .switch.on .switch-knob { transform: translateX(18px); }
+    .switch:active .switch-knob { width: 26px; }
+    .switch.on:active .switch-knob { transform: translateX(16px); }
+    .switch.on .switch-knob { transform: translateX(20px); }
 
     .scale-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .scale-btn {
@@ -626,41 +692,80 @@
     }
     .scale-btn.active { background: var(--blue-soft); color: var(--blue); }
 
-    /* Bottom Nav */
+    /* Bottom Nav - Apple Floating Liquid Pill */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding-bottom: var(--safe-bot);
+      padding: 6px 14px calc(var(--safe-bot) + 8px);
+      pointer-events: none;
+      background: linear-gradient(to top, var(--bg) 35%, transparent);
     }
     .bottom-nav-inner {
-      max-width: 480px; margin: 0 auto; height: var(--nav-h);
+      position: relative;
+      max-width: 448px; margin: 0 auto; height: 60px;
       display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--glass-nav);
+      backdrop-filter: saturate(190%) blur(24px);
+      -webkit-backdrop-filter: saturate(190%) blur(24px);
+      border-radius: 30px;
+      padding: 5px;
+      border: 0.5px solid rgba(128, 128, 128, 0.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      pointer-events: auto;
+      isolation: isolate;
+    }
+    html.dark .bottom-nav-inner {
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    .nav-pill-indicator {
+      position: absolute; top: 5px; bottom: 5px; left: 0;
+      border-radius: 25px;
+      background: var(--blue-soft);
+      transition: transform 0.42s var(--spring-snappy), width 0.42s var(--spring-snappy);
+      z-index: 0; pointer-events: none;
     }
     .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      color: var(--text-3); font-size: 0.70rem; font-weight: 700;
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--text-3); font-size: 0.69rem; font-weight: 700;
+      border-radius: 25px;
     }
-    .nav-btn.active { color: var(--text-1); }
+    .nav-btn svg { transition: transform 0.38s var(--spring-bouncy); }
+    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn.active { color: var(--blue); }
+    .nav-btn.active svg { transform: translateY(-1px) scale(1.08); }
 
-    /* Bottom Sheet */
+    /* Bottom Sheet - Apple Spring Detent */
     .sheet-backdrop {
       position: fixed; inset: 0; z-index: 70;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0; pointer-events: none;
-      transition: opacity 0.18s var(--ease-out);
+      transition: opacity 0.28s var(--ease-out);
     }
     .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
     .sheet {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 75;
       max-width: 480px; margin: 0 auto;
       background: var(--surface);
-      border-radius: 26px 26px 0 0;
-      max-height: 50dvh;
+      border-radius: 30px 30px 0 0;
+      max-height: 54dvh;
       display: flex; flex-direction: column;
-      transform: translate3d(0, 100%, 0);
-      transition: transform 0.2s var(--ease-out);
+      transform: translate3d(0, 104%, 0) scale(0.98);
+      transition: transform 0.44s var(--spring-sheet), max-height 0.42s var(--spring-sheet), border-radius 0.32s var(--ease-out);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.14);
       padding-bottom: var(--safe-bot);
+      will-change: transform;
+    }
+    .app-frame {
+      transition: transform 0.44s var(--spring-sheet), border-radius 0.44s var(--spring-sheet), filter 0.32s ease;
+      transform-origin: top center;
+      will-change: transform;
+    }
+    .app-frame.sheet-bg-depth {
+      transform: scale(0.965) translate3d(0, 6px, 0);
+      border-radius: 24px;
     }
     .sheet.expanded { max-height: 82dvh; }
     .sheet.open { transform: translate3d(0, 0, 0); }
@@ -722,19 +827,25 @@
     .rhythm-night { position: absolute; top: 0; bottom: 0; background: var(--purple-soft); opacity: 0.75; }
     .rhythm-feed-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--blue); min-width: 4px; }
 
+    /* Dynamic Island Style Morphing Toast */
     .toast {
-      position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bot) + 14px);
-      transform: translate(-50%, 16px); z-index: 90;
-      background: rgba(25, 31, 40, 0.94); color: #fff;
-      padding: 11px 16px; border-radius: 99px;
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bot) + 20px);
+      transform: translate3d(-50%, 24px, 0) scale(0.84); z-index: 90;
+      background: rgba(20, 24, 31, 0.88); color: #fff;
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      padding: 11px 18px; border-radius: 99px;
       font-size: 0.84rem; font-weight: 700;
       display: inline-flex; align-items: center; gap: 12px;
       opacity: 0; pointer-events: none;
-      transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+      transition: opacity 0.26s var(--ease-out), transform 0.44s var(--spring-bouncy);
       white-space: nowrap; max-width: calc(100vw - 32px);
+      will-change: transform, opacity;
     }
-    html.dark .toast { background: rgba(44, 44, 53, 0.96); }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    html.dark .toast { background: rgba(38, 38, 46, 0.90); }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); pointer-events: auto; }
     .toast-undo { color: #7CC4FA; font-weight: 800; }
     .spinner {
       width: 16px; height: 16px; border-radius: 50%;
@@ -745,8 +856,19 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
-    .view.swipe-out-left { transform: translateX(-28px); opacity: 0.35; transition: transform 0.14s var(--ease-out), opacity 0.14s var(--ease-out); }
-    .view.swipe-out-right { transform: translateX(28px); opacity: 0.35; transition: transform 0.14s var(--ease-out), opacity 0.14s var(--ease-out); }
+    .view.dragging-x { transition: none !important; }
+    .view.swipe-out-left { transform: translate3d(-44px, 0, 0) scale(0.97); opacity: 0; transition: transform 0.18s var(--ease-out), opacity 0.16s ease; }
+    .view.swipe-out-right { transform: translate3d(44px, 0, 0) scale(0.97); opacity: 0; transition: transform 0.18s var(--ease-out), opacity 0.16s ease; }
+    .view.swipe-in-from-right { animation: swipeInRight 0.34s var(--spring-snappy) both; }
+    .view.swipe-in-from-left { animation: swipeInLeft 0.34s var(--spring-snappy) both; }
+    @keyframes swipeInRight {
+      from { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes swipeInLeft {
+      from { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -795,7 +917,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px"><span class="badge blue tnum hidden" id="timerLiveBadge">00:00</span><svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
         </button>
-        <div class="accordion-body">
+        <div class="accordion-body"><div class="accordion-body-inner">
           <div class="timer-side-row">
             <button class="side-pill left active" id="timerSideL">왼쪽 <span class="rec-tag hidden" id="timerRecL">권장</span></button>
             <button class="side-pill right" id="timerSideR">오른쪽 <span class="rec-tag hidden" id="timerRecR">권장</span></button>
@@ -807,7 +929,7 @@
             <button class="btn btn-primary" id="btnTimerPlay">시작</button>
             <button class="btn btn-soft" id="btnTimerSave">저장</button>
           </div>
-        </div>
+        </div></div>
       </section>
 
       <section class="card">
@@ -953,7 +1075,7 @@
       </section>
 
       <section class="card">
-        <div class="card-head" style="margin-bottom:8px"><span class="card-q">AI 맞춤 수유 조언</span><button class="btn btn-sm btn-primary" id="btnRunAiAdvice">조언 받기</button></div>
+        <div class="card-head" style="margin-bottom:8px"><span class="card-q">AI 맞춤 조언</span><button class="btn btn-sm btn-primary" id="btnRunAiAdvice">조언 받기</button></div>
         <div style="margin-bottom:10px"><span class="badge gray" id="aiAdviceSource">기본 요약</span></div>
         <div class="ai-advice-box" id="aiAdviceBody"></div>
         <div class="ai-advice-meta" id="aiAdviceMeta"></div>
@@ -1005,7 +1127,8 @@
   </div>
 
   <nav class="bottom-nav" aria-label="하단 탭">
-    <div class="bottom-nav-inner">
+    <div class="bottom-nav-inner" id="bottomNavInner">
+      <div class="nav-pill-indicator" id="navPillIndicator"></div>
       <button class="nav-btn active" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>홈</span></button>
       <button class="nav-btn" data-tab="report"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg><span>리포트</span></button>
       <button class="nav-btn" data-tab="guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M8 7h8M8 11h6"/></svg><span>가이드</span></button>
@@ -1504,10 +1627,64 @@ async function syncStateFromSupabase(isInitial = false) {
     let tlFilter = 'all', feedChartMetric = 'count', selectedFeedDate = selectedDate, selectedVtlDate = selectedDate, vtlMarkerMode = 'all', selectedWeightId = null, selectedMsMonth = null, copyDate = selectedDate;
     let wbImageDataUrl = '', wbImageMime = 'image/jpeg', timerInterval = null, toastTimer = null;
 
+    /* Apple Taptic Engine Style Micro-Haptics */
+    let lastTickTs = 0;
     function haptic(type = 'light') {
       if (!state.hapticEnabled || !navigator.vibrate) return;
-      try { navigator.vibrate(type === 'select' ? 8 : type === 'success' ? [14, 40, 22] : type === 'warning' ? [26, 45, 26] : 16); } catch (e) {}
+      const now = performance.now();
+      if (type === 'tick' && now - lastTickTs < 28) return;
+      if (type === 'tick') lastTickTs = now;
+      const patterns = {
+        tick: 4,              // 다이얼/스크롤 눈금 미세 틱
+        select: 7,            // 탭/칩 전환 가벼운 탭
+        light: 11,            // 일반 버튼 터치
+        medium: 18,           // 시트 열림/스위치 토글
+        rigid: [6, 18, 8],    // 단단한 물리 멈춤쇠(Detent)
+        success: [10, 34, 18],// 완료 이중 탭
+        warning: [22, 40, 22] // 경고 진동
+      };
+      try { navigator.vibrate(patterns[type] ?? 10); } catch (e) {}
     }
+
+    /* Liquid Pill Morphing Controller (Bottom Nav & Segmented Controls) */
+    function updateNavPill(instant = false) {
+      const wrap = document.getElementById('bottomNavInner');
+      const pill = document.getElementById('navPillIndicator');
+      const activeBtn = wrap?.querySelector('.nav-btn.active');
+      if (!wrap || !pill || !activeBtn) return;
+      if (instant) pill.style.transition = 'none';
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      if (instant) {
+        pill.getBoundingClientRect();
+        pill.style.transition = '';
+      }
+    }
+
+    function syncSegmentedGliders(root = document, instant = false) {
+      root.querySelectorAll('.seg-control').forEach((ctrl) => {
+        let glider = ctrl.querySelector('.seg-glider');
+        if (!glider) {
+          glider = document.createElement('div');
+          glider.className = 'seg-glider';
+          ctrl.prepend(glider);
+        }
+        const active = ctrl.querySelector('.seg-btn.active');
+        if (!active) { glider.style.opacity = '0'; return; }
+        glider.style.opacity = '1';
+        glider.classList.toggle('side-l', active.classList.contains('side-l'));
+        glider.classList.toggle('side-r', active.classList.contains('side-r'));
+        if (instant) glider.style.transition = 'none';
+        glider.style.width = `${active.offsetWidth}px`;
+        glider.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+        if (instant) {
+          glider.getBoundingClientRect();
+          glider.style.transition = '';
+        }
+      });
+    }
+    window.addEventListener('resize', () => { updateNavPill(true); syncSegmentedGliders(document, true); });
+
     function showToast(msg, onUndo = null) {
       const bar = document.getElementById('toastBar'), undoBtn = document.getElementById('toastUndo');
       document.getElementById('toastMsg').textContent = msg;
@@ -1517,28 +1694,70 @@ async function syncStateFromSupabase(isInitial = false) {
     }
     function hideToast() { document.getElementById('toastBar').classList.remove('show'); }
 
-    /* Sheet Controller */
-    const backdrop = document.getElementById('sheetBackdrop'), sheetEl = document.getElementById('bottomSheet'), sheetTopBar = document.getElementById('sheetTopBar');
-    let sheetOpenFlag = false, dragStartY = null, dragDeltaY = 0;
+    /* Apple Spring Sheet Controller with Rubber-Banding & Velocity Flick */
+    const backdrop = document.getElementById('sheetBackdrop'), sheetEl = document.getElementById('bottomSheet'), sheetTopBar = document.getElementById('sheetTopBar'), appFrameEl = document.querySelector('.app-frame');
+    let sheetOpenFlag = false, dragStartY = null, dragDeltaY = 0, dragLastY = 0, dragLastT = 0, dragVelY = 0, detentHapticFired = false;
     function openSheet(title, html, options = {}) {
       document.getElementById('sheetTitle').textContent = title;
       const bodyEl = document.getElementById('sheetBody');
       bodyEl.innerHTML = html; bodyEl.scrollTop = 0;
       sheetEl.classList.toggle('expanded', Boolean(options.expanded));
       sheetEl.style.transform = ''; backdrop.classList.add('open'); sheetEl.classList.add('open');
+      if (appFrameEl) appFrameEl.classList.add('sheet-bg-depth');
+      haptic('medium');
+      requestAnimationFrame(() => syncSegmentedGliders(bodyEl, true));
       if (!sheetOpenFlag) { sheetOpenFlag = true; try { history.pushState({ babySheet: true }, ''); } catch (e) {} }
     }
     function closeSheet(fromPopstate = false) {
       if (!sheetOpenFlag) return;
       sheetOpenFlag = false; sheetEl.classList.remove('dragging', 'open', 'expanded'); sheetEl.style.transform = ''; backdrop.classList.remove('open');
+      if (appFrameEl) appFrameEl.classList.remove('sheet-bg-depth');
       if (!fromPopstate && history.state && history.state.babySheet) { try { history.back(); } catch (e) {} }
     }
     window.addEventListener('popstate', () => { if (sheetOpenFlag) closeSheet(true); });
-    backdrop.addEventListener('click', () => closeSheet(false));
+    backdrop.addEventListener('click', () => { haptic('select'); closeSheet(false); });
     document.getElementById('sheetCloseBtn').addEventListener('click', () => { haptic('select'); closeSheet(false); });
-    sheetTopBar.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; dragStartY = e.clientY; dragDeltaY = 0; sheetEl.classList.add('dragging'); try { sheetTopBar.setPointerCapture(e.pointerId); } catch (err) {} });
-    sheetTopBar.addEventListener('pointermove', (e) => { if (dragStartY === null) return; dragDeltaY = Math.max(0, e.clientY - dragStartY); sheetEl.style.transform = `translate3d(0, ${dragDeltaY}px, 0)`; });
-    function endSheetDrag() { if (dragStartY === null) return; sheetEl.classList.remove('dragging'); const shouldClose = dragDeltaY > 64; dragStartY = null; dragDeltaY = 0; if (shouldClose) { haptic('select'); closeSheet(false); } else sheetEl.style.transform = ''; }
+    sheetTopBar.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragStartY = dragLastY = e.clientY;
+      dragLastT = performance.now();
+      dragDeltaY = 0; dragVelY = 0; detentHapticFired = false;
+      sheetEl.classList.add('dragging');
+      try { sheetTopBar.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    sheetTopBar.addEventListener('pointermove', (e) => {
+      if (dragStartY === null) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - dragLastT);
+      dragVelY = (e.clientY - dragLastY) / dt;
+      dragLastY = e.clientY; dragLastT = now;
+      const rawDy = e.clientY - dragStartY;
+      if (rawDy < 0) {
+        // 위로 당길 때 iOS 러버밴드 저항 감쇠
+        dragDeltaY = -Math.pow(Math.abs(rawDy), 0.68);
+        if (rawDy < -44 && !sheetEl.classList.contains('expanded') && !detentHapticFired) {
+          detentHapticFired = true; haptic('rigid');
+        }
+      } else {
+        dragDeltaY = rawDy;
+        if (rawDy > 68 && !detentHapticFired) {
+          detentHapticFired = true; haptic('tick');
+        }
+      }
+      sheetEl.style.transform = `translate3d(0, ${dragDeltaY.toFixed(1)}px, 0)`;
+    });
+    function endSheetDrag() {
+      if (dragStartY === null) return;
+      sheetEl.classList.remove('dragging');
+      const shouldClose = dragDeltaY > 68 || dragVelY > 0.55;
+      const shouldExpand = dragDeltaY < -14 && !sheetEl.classList.contains('expanded');
+      dragStartY = null; dragDeltaY = 0; dragVelY = 0;
+      if (shouldClose) { haptic('select'); closeSheet(false); }
+      else {
+        if (shouldExpand) sheetEl.classList.add('expanded');
+        sheetEl.style.transform = '';
+      }
+    }
     sheetTopBar.addEventListener('pointerup', endSheetDrag); sheetTopBar.addEventListener('pointercancel', endSheetDrag);
 
     function applyAppearance() {
@@ -1622,11 +1841,21 @@ async function syncStateFromSupabase(isInitial = false) {
       if (currentTab === tab) return;
       haptic('select'); currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      updateNavPill(false);
       document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${tab}`));
       document.getElementById('headerTitle').textContent = TAB_TITLES[tab] || '홈';
       document.getElementById('headerDateNav').classList.toggle('hidden', tab !== 'home' && tab !== 'report');
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderCurrent();
+      const activeView = document.getElementById(`view-${tab}`);
+      if (activeView) {
+        activeView.querySelectorAll('.card').forEach((c, idx) => {
+          c.classList.remove('stagger-in');
+          c.style.animationDelay = `${Math.min(idx, 5) * 28}ms`;
+          void c.offsetWidth;
+          c.classList.add('stagger-in');
+        });
+      }
     }
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -1636,6 +1865,10 @@ async function syncStateFromSupabase(isInitial = false) {
       else if (currentTab === 'report') renderReport();
       else if (currentTab === 'guide') renderGuide();
       else if (currentTab === 'all') renderAll();
+      requestAnimationFrame(() => {
+        updateNavPill(true);
+        syncSegmentedGliders(document, false);
+      });
     }
     function renderHeaderDate() {
       document.getElementById('dateLabel').textContent = fmtHeaderDate(selectedDate);
@@ -1648,38 +1881,84 @@ async function syncStateFromSupabase(isInitial = false) {
 
     function shiftSelectedDateWithSwipe(delta) {
       const viewEl = document.getElementById(`view-${currentTab}`);
-      const cls = delta > 0 ? 'swipe-out-left' : 'swipe-out-right';
-      haptic('select');
+      const outCls = delta > 0 ? 'swipe-out-left' : 'swipe-out-right';
+      const inCls = delta > 0 ? 'swipe-in-from-right' : 'swipe-in-from-left';
+      haptic('rigid');
       if (viewEl) {
-        viewEl.classList.add(cls);
+        viewEl.style.transform = '';
+        viewEl.style.opacity = '';
+        viewEl.classList.remove('dragging-x', 'swipe-in-from-right', 'swipe-in-from-left');
+        viewEl.classList.add(outCls);
         setTimeout(() => {
           setSelectedDate(addDays(selectedDate, delta));
           viewEl.classList.remove('swipe-out-left', 'swipe-out-right');
-        }, 90);
+          viewEl.classList.add(inCls);
+          setTimeout(() => viewEl.classList.remove(inCls), 360);
+        }, 125);
       } else {
         setSelectedDate(addDays(selectedDate, delta));
       }
     }
 
+    /* 120Hz Interactive Finger-Tracking Date Swipe with Threshold Detent */
     (() => {
-      let sx = 0, sy = 0, tracking = false;
+      let sx = 0, sy = 0, lastX = 0, lastT = 0, vx = 0, tracking = false, lockedX = false, thresholdDetent = false;
       const targets = ['view-home', 'view-report'].map((id) => document.getElementById(id)).filter(Boolean);
       targets.forEach((el) => {
         el.addEventListener('touchstart', (e) => {
           if (sheetOpenFlag || e.touches.length !== 1) { tracking = false; return; }
-          if (e.target.closest('input, textarea, select, .chip-row, .sheet.open')) { tracking = false; return; }
-          sx = e.touches[0].clientX;
+          if (e.target.closest('input, textarea, select, .chip-row, .sheet.open, .guide-table-wrap')) { tracking = false; return; }
+          sx = lastX = e.touches[0].clientX;
           sy = e.touches[0].clientY;
-          tracking = true;
+          lastT = performance.now();
+          vx = 0; tracking = true; lockedX = false; thresholdDetent = false;
         }, { passive: true });
-        el.addEventListener('touchend', (e) => {
-          if (!tracking || !e.changedTouches.length) return;
+        el.addEventListener('touchmove', (e) => {
+          if (!tracking || !e.touches.length) return;
+          const cx = e.touches[0].clientX;
+          const cy = e.touches[0].clientY;
+          const dx = cx - sx;
+          const dy = cy - sy;
+          if (!lockedX) {
+            if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { tracking = false; return; }
+            if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              lockedX = true;
+              el.classList.add('dragging-x');
+            } else return;
+          }
+          const now = performance.now();
+          vx = (cx - lastX) / Math.max(1, now - lastT);
+          lastX = cx; lastT = now;
+          // Apple 러버밴드 댐핑 곡선
+          const dampX = Math.sign(dx) * Math.min(88, Math.pow(Math.abs(dx), 0.84));
+          el.style.transform = `translate3d(${dampX.toFixed(1)}px, 0, 0)`;
+          el.style.opacity = String(Math.max(0.55, 1 - Math.abs(dampX) / 220));
+          if (Math.abs(dx) >= 62 && !thresholdDetent) {
+            thresholdDetent = true;
+            haptic('tick');
+          } else if (Math.abs(dx) < 52 && thresholdDetent) {
+            thresholdDetent = false;
+          }
+        }, { passive: true });
+        const finishTouch = (e) => {
+          if (!tracking) return;
           tracking = false;
-          const dx = e.changedTouches[0].clientX - sx;
-          const dy = e.changedTouches[0].clientY - sy;
-          if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
-          shiftSelectedDateWithSwipe(dx < 0 ? 1 : -1);
-        }, { passive: true });
+          if (!lockedX) return;
+          lockedX = false;
+          const endX = e.changedTouches?.[0]?.clientX ?? lastX;
+          const dx = endX - sx;
+          if (Math.abs(dx) >= 62 || Math.abs(vx) > 0.45) {
+            shiftSelectedDateWithSwipe(dx < 0 ? 1 : -1);
+          } else {
+            el.classList.remove('dragging-x');
+            el.style.transition = 'transform 0.36s var(--spring-snappy), opacity 0.24s ease';
+            el.style.transform = '';
+            el.style.opacity = '';
+            setTimeout(() => { el.style.transition = ''; }, 370);
+          }
+        };
+        el.addEventListener('touchend', finishTouch, { passive: true });
+        el.addEventListener('touchcancel', finishTouch, { passive: true });
       });
     })();
     document.getElementById('btnPrevDay').addEventListener('click', () => { haptic('select'); setSelectedDate(addDays(selectedDate, -1)); });
@@ -1769,12 +2048,12 @@ async function syncStateFromSupabase(isInitial = false) {
         <div class="sheet-actions">${isEdit ? '<button class="btn btn-danger" id="shDelete" style="flex:0.6">삭제</button>' : ''}<button class="btn btn-primary" id="shSave" style="flex:1">저장</button></div>
       `);
       let side = d.isFeed ? (d.side || 'L') : '', pee = d.pee, poop = d.poop, bath = d.bath;
-      document.querySelectorAll('#shSideCtrl .seg-btn').forEach((b) => b.onclick = () => { side = b.dataset.s; document.querySelectorAll('#shSideCtrl .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); });
-      document.querySelectorAll('[data-dstep]').forEach((b) => b.onclick = () => { const el = document.getElementById('shDur'); el.value = Math.max(0, (Number(el.value) || 0) + Number(b.dataset.dstep)); });
-      document.querySelectorAll('[data-pstep]').forEach((b) => b.onclick = () => { const el = document.getElementById('shPump'); el.value = Math.max(0, (Number(el.value) || 0) + Number(b.dataset.pstep)); });
-      document.getElementById('shPee').onclick = (e) => { pee = !pee; e.currentTarget.classList.toggle('active-pee', pee); };
-      document.getElementById('shPoop').onclick = (e) => { poop = !poop; e.currentTarget.classList.toggle('active-poop', poop); };
-      document.getElementById('shBath').onclick = (e) => { bath = !bath; e.currentTarget.classList.toggle('active-bath', bath); };
+      document.querySelectorAll('#shSideCtrl .seg-btn').forEach((b) => b.onclick = () => { haptic('select'); side = b.dataset.s; document.querySelectorAll('#shSideCtrl .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); syncSegmentedGliders(document.getElementById('sheetBody')); });
+      document.querySelectorAll('[data-dstep]').forEach((b) => b.onclick = () => { haptic('tick'); const el = document.getElementById('shDur'); el.value = Math.max(0, (Number(el.value) || 0) + Number(b.dataset.dstep)); });
+      document.querySelectorAll('[data-pstep]').forEach((b) => b.onclick = () => { haptic('tick'); const el = document.getElementById('shPump'); el.value = Math.max(0, (Number(el.value) || 0) + Number(b.dataset.pstep)); });
+      document.getElementById('shPee').onclick = (e) => { haptic('select'); pee = !pee; e.currentTarget.classList.toggle('active-pee', pee); };
+      document.getElementById('shPoop').onclick = (e) => { haptic('select'); poop = !poop; e.currentTarget.classList.toggle('active-poop', poop); };
+      document.getElementById('shBath').onclick = (e) => { haptic('select'); bath = !bath; e.currentTarget.classList.toggle('active-bath', bath); };
       document.getElementById('shSave').onclick = () => {
         const dur = Math.max(0, Number(document.getElementById('shDur').value) || 0), pump = Math.max(0, Number(document.getElementById('shPump').value) || 0), isFeed = Boolean(side);
         if (!isFeed && !pee && !poop && !bath && pump <= 0) { showToast('내용을 입력하세요'); return; }
@@ -1805,15 +2084,16 @@ async function syncStateFromSupabase(isInitial = false) {
     }
     function startTimerLoop() { clearInterval(timerInterval); if (state.timer.running) timerInterval = setInterval(updateTimerUI, 500); }
     function commitRunningTime() { if (!state.timer.running || !state.timer.startedAt) return; const ex = Math.max(0, (Date.now() - state.timer.startedAt) / 1000); if (state.timer.side === 'L') state.timer.leftSec += ex; else state.timer.rightSec += ex; state.timer.startedAt = Date.now(); }
-    document.getElementById('btnToggleTimer').addEventListener('click', (e) => { const open = document.getElementById('timerAccordion').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
-    document.getElementById('timerSideL').addEventListener('click', () => { if (state.timer.running) commitRunningTime(); state.timer.side = 'L'; saveState(); updateTimerUI(); });
-    document.getElementById('timerSideR').addEventListener('click', () => { if (state.timer.running) commitRunningTime(); state.timer.side = 'R'; saveState(); updateTimerUI(); });
+    document.getElementById('btnToggleTimer').addEventListener('click', (e) => { haptic('select'); const open = document.getElementById('timerAccordion').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
+    document.getElementById('timerSideL').addEventListener('click', () => { haptic('select'); if (state.timer.running) commitRunningTime(); state.timer.side = 'L'; saveState(); updateTimerUI(); });
+    document.getElementById('timerSideR').addEventListener('click', () => { haptic('select'); if (state.timer.running) commitRunningTime(); state.timer.side = 'R'; saveState(); updateTimerUI(); });
     document.getElementById('btnTimerPlay').addEventListener('click', () => {
+      haptic('medium');
       if (state.timer.running) { commitRunningTime(); state.timer.running = false; state.timer.startedAt = null; }
       else { state.timer.running = true; state.timer.startedAt = Date.now(); }
       saveState(); updateTimerUI(); startTimerLoop();
     });
-    document.getElementById('btnTimerReset').addEventListener('click', () => { state.timer = { running: false, side: getNextRecommendedSide(), startedAt: null, leftSec: 0, rightSec: 0 }; saveState(); updateTimerUI(); startTimerLoop(); });
+    document.getElementById('btnTimerReset').addEventListener('click', () => { haptic('rigid'); state.timer = { running: false, side: getNextRecommendedSide(), startedAt: null, leftSec: 0, rightSec: 0 }; saveState(); updateTimerUI(); startTimerLoop(); });
     document.getElementById('btnTimerSave').addEventListener('click', () => {
       const { l, r, total } = getTimerCurrentSplits(); if (total < 10) { showToast('10초 이상 측정 후 저장하세요'); return; }
       const lMin = Math.round(l / 60), rMin = Math.round(r / 60);
@@ -2215,7 +2495,7 @@ async function syncStateFromSupabase(isInitial = false) {
       const clockCard = document.getElementById('cardDayClock');
       clockCard.innerHTML = `
         <div class="card-head" style="margin-bottom:6px">
-          <span class="card-q">하루 타임라인 (24시간 시계)</span>
+          <span class="card-q">하루 타임라인</span>
           <div style="display:flex;align-items:center;gap:5px">
             ${bathBadgeHtml}
             <span class="badge blue tnum">${shortDate} · ${st.feedCount}회</span>
@@ -2490,8 +2770,8 @@ async function syncStateFromSupabase(isInitial = false) {
         <div class="sheet-actions">${isEdit ? '<button class="btn btn-danger" id="tDel" style="flex:0.6">삭제</button>' : ''}<button class="btn btn-primary" id="tSave" style="flex:1">저장</button></div>
       `);
       let site = d.site || '귀';
-      document.querySelectorAll('#tSiteCtrl .seg-btn').forEach((b) => b.onclick = () => { site = b.dataset.tsite; document.querySelectorAll('#tSiteCtrl .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); });
-      document.querySelectorAll('[data-tstep]').forEach((b) => b.onclick = () => { const el = document.getElementById('tVal'); el.value = (Math.round(((Number(el.value) || 36.8) + Number(b.dataset.tstep)) * 10) / 10).toFixed(1); });
+      document.querySelectorAll('#tSiteCtrl .seg-btn').forEach((b) => b.onclick = () => { haptic('select'); site = b.dataset.tsite; document.querySelectorAll('#tSiteCtrl .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); syncSegmentedGliders(document.getElementById('sheetBody')); });
+      document.querySelectorAll('[data-tstep]').forEach((b) => b.onclick = () => { haptic('tick'); const el = document.getElementById('tVal'); el.value = (Math.round(((Number(el.value) || 36.8) + Number(b.dataset.tstep)) * 10) / 10).toFixed(1); });
       document.getElementById('tSave').onclick = () => {
         const val = Number(document.getElementById('tVal').value); if (!val || val < 34 || val > 42.5) { showToast('체온을 확인하세요'); return; }
         const saved = { id: d.id, date: document.getElementById('tDate').value || selectedDate, time: document.getElementById('tTime').value || localTimeStr(), celsius: Math.round(val * 10) / 10, site, memo: document.getElementById('tMemo').value.trim() };
@@ -2610,7 +2890,7 @@ async function syncStateFromSupabase(isInitial = false) {
     }
 
     /* 7-day charts */
-    document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((b) => b.addEventListener('click', () => { feedChartMetric = b.dataset.m; document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); renderReportFeedsAndRhythm(); }));
+    document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((b) => b.addEventListener('click', () => { haptic('select'); feedChartMetric = b.dataset.m; document.querySelectorAll('#feedMetricToggle .seg-btn').forEach((x) => x.classList.toggle('active', x === b)); syncSegmentedGliders(document); renderReportFeedsAndRhythm(); }));
     function renderReportFeedsAndRhythm() {
       const days = getLastNDates(7, selectedDate), stats = days.map((d) => getDayStats(d)), isCount = feedChartMetric === 'count';
       if (!days.includes(selectedFeedDate)) selectedFeedDate = days[days.length - 1];
@@ -2796,27 +3076,243 @@ async function syncStateFromSupabase(isInitial = false) {
       openSheet(`${grp.label} 발달 놀이 팁`, `<div class="ai-advice-box"><ul>${grp.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`);
     });
 
+    function getGuideRangeForDays(days) {
+      if (!days || days <= 7) return { idx: 0, label: '생후 1주 (1~7일)', feedMin: 8, feedMax: 12, peeMin: 4, poopMin: 2, gainMin: 0, gainMax: 35 };
+      if (days <= 14) return { idx: 1, label: '생후 2주 (8~14일)', feedMin: 8, feedMax: 12, peeMin: 6, poopMin: 3, gainMin: 15, gainMax: 35 };
+      if (days <= 28) return { idx: 2, label: '생후 3~4주 (15~28일)', feedMin: 8, feedMax: 10, peeMin: 6, poopMin: 2, gainMin: 20, gainMax: 35 };
+      if (days <= 56) return { idx: 3, label: '생후 5~8주 (29~56일)', feedMin: 7, feedMax: 9, peeMin: 6, poopMin: 1, gainMin: 25, gainMax: 35 };
+      return { idx: 4, label: '생후 9~12주+ (57일 이상)', feedMin: 6, feedMax: 8, peeMin: 6, poopMin: 1, gainMin: 20, gainMax: 30 };
+    }
+
+    function buildComprehensiveHistoryReport(refDateStr = selectedDate) {
+      const todayStr = localDateStr();
+      const ageNow = getBabyAgeOn(todayStr);
+      const ageRef = getBabyAgeOn(refDateStr);
+      const activeAge = ageNow || ageRef;
+      const guide = getGuideRangeForDays(activeAge ? activeAge.days : null);
+
+      const allDateSet = new Set([
+        ...state.records.map((r) => r.date),
+        ...state.weights.map((w) => w.date),
+        ...state.temps.map((t) => t.date)
+      ]);
+      const sortedDates = [...allDateSet].sort();
+      const recDates = [...new Set(state.records.map((r) => r.date))].sort();
+      const firstDate = sortedDates[0] || refDateStr;
+      const lastDate = sortedDates[sortedDates.length - 1] || refDateStr;
+
+      const dailySummaries = recDates.map((d) => {
+        const s = getDayStats(d);
+        const nightMax = getNightMaxGap(d);
+        return {
+          date: d,
+          feedCount: s.feedCount,
+          feedDur: s.feedDur,
+          avgInterval: Math.round(s.avgInterval || 0),
+          nightFeedCount: s.nightFeedCount,
+          nightMax,
+          peeCount: s.peeCount,
+          poopCount: s.poopCount,
+          bathDone: s.bathDone,
+          pumpMl: s.pumpMl
+        };
+      });
+
+      const activeDays = dailySummaries.filter((d) => d.feedCount > 0 || d.peeCount > 0 || d.poopCount > 0);
+      const recent7 = activeDays.slice(-7);
+      const prev7 = activeDays.slice(-14, -7);
+
+      const avgOf = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+      const totalFeedsAll = state.records.filter((r) => r.isFeed).length;
+      const totalFeedMinAll = state.records.filter((r) => r.isFeed).reduce((a, r) => a + (r.duration || 0), 0);
+      const totalPeeAll = state.records.filter((r) => r.pee).length;
+      const totalPoopAll = state.records.filter((r) => r.poop).length;
+      const totalPumpAll = state.records.reduce((a, r) => a + (r.pumpMl || 0), 0);
+      const bathDaysCount = activeDays.filter((d) => d.bathDone).length;
+
+      const r7FeedCnt = avgOf(recent7, (d) => d.feedCount);
+      const r7FeedDur = avgOf(recent7, (d) => d.feedDur);
+      const r7Pee = avgOf(recent7, (d) => d.peeCount);
+      const r7Poop = avgOf(recent7, (d) => d.poopCount);
+      const r7Pump = avgOf(recent7, (d) => d.pumpMl);
+      const r7Ints = recent7.filter((d) => d.avgInterval > 0);
+      const r7AvgInt = avgOf(r7Ints, (d) => d.avgInterval);
+      const r7NightMax = Math.max(0, ...recent7.map((d) => d.nightMax));
+      const p7FeedCnt = avgOf(prev7, (d) => d.feedCount);
+
+      const ws = getWeightStats();
+      const temps = getSortedTemps();
+      const latestTemp = temps.length ? temps[temps.length - 1] : null;
+      const highTemps = temps.filter((t) => t.celsius >= 37.5);
+      const bal = get7DayBalance(lastDate);
+
+      let msSummary = '미체크';
+      if (activeAge) {
+        const bestGrp = [...MILESTONE_DATA].reverse().find((g) => activeAge.months >= g.month) || MILESTONE_DATA[0];
+        const mItems = bestGrp.categories.flatMap((c) => c.items);
+        const mDone = mItems.filter((it) => state.milestones[it.id]?.done).length;
+        msSummary = `${bestGrp.label} 기준 ${mDone}/${mItems.length}개 달성`;
+      } else {
+        const totalDoneMs = Object.values(state.milestones || {}).filter((v) => v?.done).length;
+        msSummary = `총 ${totalDoneMs}개 항목 달성 체크됨`;
+      }
+
+      const recentNotes = state.records
+        .filter((r) => r.note && r.note.trim())
+        .slice(-10)
+        .map((r) => `${r.date} ${r.time}: ${r.note.trim()}`);
+
+      const lines = [
+        `[전체 누적 육아 기록 종합 브리핑]`,
+        `• 아기 이름: ${state.profile.name || '우리 아기'}`,
+        `• 출생일 및 현재 생후 일수: ${state.profile.birthDate ? `${state.profile.birthDate} 출생 (오늘 기준 생후 ${ageNow ? ageNow.days : '-'}일 / ${ageNow ? ageNow.week : '-'}주차, ${guide.label})` : '출생일 미입력 (프로필에서 출생일 입력 시 생후 일수 정밀 비교 가능)'}`,
+        `• 전체 기록 기간: ${sortedDates.length ? `${firstDate} ~ ${lastDate} (총 ${activeDays.length}일치 활동 기록)` : '기록 없음'}`,
+        `• 전체 누적 통계: 총 수유 ${totalFeedsAll}회(${fmtDurationMin(totalFeedMinAll)}), 소변 ${totalPeeAll}회, 대변 ${totalPoopAll}회, 유축 ${totalPumpAll}ml, 목욕 ${bathDaysCount}일`,
+        `• 최근 ${recent7.length}일 일평균 (vs ${guide.label} 권장 기준):`,
+        `  - 수유: 일평균 ${r7FeedCnt.toFixed(1)}회 / ${fmtDurationMin(r7FeedDur)} (권장 ${guide.feedMin}~${guide.feedMax}회)${prev7.length ? ` [직전 7일 ${p7FeedCnt.toFixed(1)}회]` : ''}`,
+        `  - 평균 수유 텀: ${r7AvgInt ? fmtDurationMin(r7AvgInt) : '-'} / 최근 밤중 최장 공백: ${r7NightMax ? fmtDurationMin(r7NightMax) : '-'}`,
+        `  - 배변: 소변 일평균 ${r7Pee.toFixed(1)}개 (권장 ${guide.peeMin}개+), 대변 일평균 ${r7Poop.toFixed(1)}회`,
+        `  - 좌우 수유 균형(7일): ${bal.total ? `왼쪽 ${bal.lPct}% (${Math.round(bal.lMin)}분) vs 오른쪽 ${bal.rPct}% (${Math.round(bal.rMin)}분)` : '기록 없음'}`,
+        `  - 유축: 일평균 ${Math.round(r7Pump)}ml`,
+        `• 체중 성장 추이: ${ws.list.length ? ws.list.map((w) => `${w.date} ${w.kg.toFixed(2)}kg${w.isBirth ? '(출생)' : ''}`).join(' → ') + (ws.avgPerDay !== null ? ` [일평균 ${ws.avgPerDay >= 0 ? '+' : ''}${ws.avgPerDay}g, 누적 ${ws.totalGain >= 0 ? '+' : ''}${ws.totalGain}g]` : '') : '체중 기록 없음'}`,
+        `• 체온 기록: ${temps.length ? `총 ${temps.length}회 측정, 최근 ${latestTemp.date} ${latestTemp.time} ${latestTemp.celsius.toFixed(1)}℃ (${latestTemp.site})${highTemps.length ? `, 37.5℃ 이상 이력 ${highTemps.length}건` : ', 발열 이력 없음'}` : '체온 기록 없음'}`,
+        `• 발달 마일스톤: ${msSummary}`,
+        recentNotes.length ? `• 최근 보호자 메모: ${recentNotes.join(' / ')}` : '',
+        `• 일자별 전체 추이(최대 최근 21일):`,
+        ...activeDays.slice(-21).map((d) => `  ${d.date}: 수유 ${d.feedCount}회(${d.feedDur}분, 텀 ${d.avgInterval ? Math.round(d.avgInterval) + '분' : '-'}, 밤공백 ${d.nightMax ? Math.round(d.nightMax) + '분' : '-'}), 소변 ${d.peeCount}, 대변 ${d.poopCount}${d.pumpMl ? `, 유축 ${d.pumpMl}ml` : ''}${d.bathDone ? ', 목욕' : ''}`)
+      ].filter(Boolean);
+
+      return {
+        promptText: lines.join('\n'),
+        ageNow,
+        guide,
+        activeDaysCount: activeDays.length,
+        firstDate,
+        lastDate,
+        totalFeedsAll,
+        r7FeedCnt,
+        r7FeedDur,
+        r7Pee,
+        r7Poop,
+        r7AvgInt,
+        r7NightMax,
+        ws,
+        latestTemp,
+        highTemps,
+        bal
+      };
+    }
+
+    function buildLocalComprehensiveAdviceHtml(rep) {
+      if (!rep.activeDaysCount && !rep.ws.list.length && !rep.latestTemp) {
+        return `<p>아직 분석할 누적 기록이 없어요. 홈 화면에서 수유·기저귀·체중을 기록하고 <strong>전체</strong> 탭에서 아기 출생일을 입력하면 생후 일수와 비교해 종합 조언을 드릴게요.</p>`;
+      }
+
+      const ageHeadline = rep.ageNow
+        ? `오늘 기준 <strong>생후 ${rep.ageNow.days}일 (${rep.guide.label})</strong> · 총 <strong>${rep.activeDaysCount}일</strong> 누적 기록 분석`
+        : `총 <strong>${rep.activeDaysCount}일</strong> 누적 기록 분석 <span style="color:var(--text-3);font-weight:600">(출생일 입력 시 생후 일수 정밀 비교)</span>`;
+
+      const goodPts = [];
+      const checkPts = [];
+
+      // 1. 수유 횟수 평가
+      if (rep.r7FeedCnt > 0) {
+        if (rep.r7FeedCnt >= rep.guide.feedMin && rep.r7FeedCnt <= rep.guide.feedMax + 2) {
+          goodPts.push(`최근 일평균 수유 <strong>${rep.r7FeedCnt.toFixed(1)}회</strong>(${fmtDurationMin(rep.r7FeedDur)})로 ${rep.guide.label} 권장 범위(${rep.guide.feedMin}~${rep.guide.feedMax}회)에 잘 맞고 있어요.`);
+        } else if (rep.r7FeedCnt < rep.guide.feedMin) {
+          checkPts.push(`최근 일평균 수유가 <strong>${rep.r7FeedCnt.toFixed(1)}회</strong>로 ${rep.guide.label} 권장(${rep.guide.feedMin}~${rep.guide.feedMax}회)보다 다소 적어요. 낮 시간 수유 간격을 조금 좁혀 보세요.`);
+        } else {
+          goodPts.push(`일평균 <strong>${rep.r7FeedCnt.toFixed(1)}회</strong>로 아기 요구에 맞춰 부지런히 수유하고 있어요. 급성장기라면 자연스러운 흐름입니다.`);
+        }
+      }
+
+      // 2. 배변 평가
+      if (rep.r7Pee > 0) {
+        if (rep.r7Pee >= rep.guide.peeMin) {
+          goodPts.push(`소변 기저귀가 일평균 <strong>${rep.r7Pee.toFixed(1)}개</strong>로 수분 섭취와 수유량이 충분한 신호예요.`);
+        } else {
+          checkPts.push(`소변 기저귀가 일평균 <strong>${rep.r7Pee.toFixed(1)}개</strong>로 권장(${rep.guide.peeMin}개 이상)보다 적게 기록되었어요. 누락된 기록이 없다면 수유량을 확인해 주세요.`);
+        }
+      }
+
+      // 3. 체중 증가 평가
+      if (rep.ws.avgPerDay !== null) {
+        if (rep.ws.avgPerDay >= 20) {
+          goodPts.push(`체중이 일평균 <strong>+${rep.ws.avgPerDay}g</strong>씩 꾸준히 늘어(누적 +${rep.ws.totalGain}g) 아주 건강하게 성장하고 있어요.`);
+        } else if (rep.ws.avgPerDay > 0) {
+          checkPts.push(`체중 증가 속도가 일평균 <strong>+${rep.ws.avgPerDay}g</strong>입니다. 생후 2주 이후라면 일평균 +20~35g 추이를 함께 살펴보세요.`);
+        } else {
+          checkPts.push(`최근 체중 변화가 <strong>${rep.ws.avgPerDay}g/일</strong>로 확인됩니다. 출생 직후 생리적 체중 감소 시기가 아니라면 수유량과 체중을 다시 점검해 주세요.`);
+        }
+      }
+
+      // 4. 좌우 균형 및 체온
+      if (rep.bal.total > 0) {
+        if (Math.abs(rep.bal.lPct - 50) >= 18) {
+          const lessSide = rep.bal.lPct < 50 ? '왼쪽' : '오른쪽';
+          checkPts.push(`최근 7일 수유 비율이 왼 ${rep.bal.lPct}% : 오 ${rep.bal.rPct}%로 한쪽 비중이 높아요. 다음 수유는 <strong>${lessSide}</strong>부터 시작해 보세요.`);
+        } else {
+          goodPts.push(`최근 7일 좌우 수유 비율이 <strong>${rep.bal.lPct}% : ${rep.bal.rPct}%</strong>로 고르게 유지되고 있어요.`);
+        }
+      }
+      if (rep.latestTemp) {
+        if (rep.latestTemp.celsius >= 38.0) {
+          checkPts.push(`최근 체온이 <strong>${rep.latestTemp.celsius.toFixed(1)}℃</strong>로 고열 범위입니다. 즉시 소아과 진료를 권장합니다.`);
+        } else if (rep.latestTemp.celsius >= 37.5) {
+          checkPts.push(`최근 체온이 <strong>${rep.latestTemp.celsius.toFixed(1)}℃</strong>(미열)로 기록되었으니 수분 보충과 재측정을 이어가세요.`);
+        }
+      }
+
+      const goodHtml = goodPts.length
+        ? `<div style="margin-top:8px"><strong style="color:var(--green)">✓ 잘 하고 있는 점</strong><ul>${goodPts.map((x) => `<li>${x}</li>`).join('')}</ul></div>`
+        : '';
+      const checkHtml = checkPts.length
+        ? `<div style="margin-top:8px"><strong style="color:var(--orange)">• 함께 살필 점</strong><ul>${checkPts.map((x) => `<li>${x}</li>`).join('')}</ul></div>`
+        : `<div style="margin-top:8px"><strong style="color:var(--blue)">• 종합 총평</strong><ul><li>전체 누적 지표가 전반적으로 안정적이에요. 지금의 수유·배변 리듬을 편안하게 이어가세요.</li></ul></div>`;
+
+      return `<p style="margin-bottom:4px">${ageHeadline}</p>${goodHtml}${checkHtml}`;
+    }
+
     function renderAiAdviceCard() {
       const srcEl = document.getElementById('aiAdviceSource'), bodyEl = document.getElementById('aiAdviceBody'), metaEl = document.getElementById('aiAdviceMeta');
+      const rep = buildComprehensiveHistoryReport(selectedDate);
       let cached = null; try { cached = JSON.parse(localStorage.getItem(AI_ADVICE_KEY) || 'null'); } catch (e) {}
       if (cached?.text) {
-        srcEl.className = 'badge blue'; srcEl.textContent = 'Gemini AI';
+        srcEl.className = 'badge blue'; srcEl.textContent = rep.ageNow ? `Gemini AI · 생후 ${rep.ageNow.days}일` : 'Gemini AI · 전체 분석';
         bodyEl.innerHTML = cached.text.split('\n').filter(Boolean).map((line) => `<p style="margin-bottom:6px">${esc(line)}</p>`).join('');
-        metaEl.textContent = `생성 시각: ${cached.at || ''}`;
+        metaEl.textContent = `전체 ${rep.activeDaysCount}일 기록 기반 · 생성 시각: ${cached.at || ''}`;
       } else {
-        const st = getDayStats(selectedDate);
-        srcEl.className = 'badge gray'; srcEl.textContent = '기본 요약';
-        bodyEl.innerHTML = `<p>${fmtShortDate(selectedDate)} 기준 수유 ${st.feedCount}회(${fmtDurationMin(st.feedDur)}), 소변 ${st.peeCount}회, 대변 ${st.poopCount}회 기록되어 있습니다.</p>`;
-        metaEl.textContent = state.customApiKey ? '조언 받기 버튼으로 AI 분석 가능' : 'API 연결 시 맞춤 조언 제공';
+        srcEl.className = 'badge teal';
+        srcEl.textContent = rep.ageNow ? `생후 ${rep.ageNow.days}일 기준 자동 분석` : '전체 누적 자동 분석';
+        bodyEl.innerHTML = buildLocalComprehensiveAdviceHtml(rep);
+        metaEl.textContent = state.customApiKey
+          ? '상단 [조언 받기]를 누르면 Gemini AI가 전체 기록을 심층 코칭해 드려요'
+          : '전체 탭에서 Gemini API 연결 시 더욱 세밀한 맞춤 코칭을 받을 수 있어요';
       }
     }
 
     document.getElementById('btnRunAiAdvice').addEventListener('click', async () => {
-      if (!state.customApiKey) { openApiSettingsSheet(); showToast('API 키를 먼저 입력하세요'); return; }
+      const rep = buildComprehensiveHistoryReport(selectedDate);
+      if (!state.customApiKey) {
+        localStorage.removeItem(AI_ADVICE_KEY);
+        renderAiAdviceCard();
+        showToast('전체 누적 기록과 생후 일수를 비교해 분석했어요');
+        return;
+      }
       const btn = document.getElementById('btnRunAiAdvice'); btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>';
       try {
-        const summary = buildPediatricSummaryText(selectedDate);
-        const prompt = `당신은 한국 모유수유 상담 전문가입니다. 아래 기록을 바탕으로 보호자에게 따뜻하고 실용적인 조언을 4줄 이내로 작성해 주세요.\n${summary}`;
+        const prompt = `당신은 한국 소아·모유수유 및 영유아 성장 발달 전문 코치입니다.
+아래는 첫 기록일부터 현재까지 누적된 아기의 전체 육아 데이터와 현재 생후 일수 기준입니다.
+이 전체 흐름을 현재 생후 일수(월령/주차) 발달·수유 기준과 비교하여 보호자가 지금 잘하고 있는지 종합적으로 평가해 주세요.
+
+작성 규칙:
+1. 첫 문장에서 현재 생후 일수 대비 전반적인 상태를 따뜻하고 명확하게 총평해 주세요.
+2. [잘하고 있는 점], [점검·보완할 점], [오늘부터 실천 팁] 순서로 핵심만 간결하고 읽기 쉽게 정리해 주세요.
+3. 수유 횟수·시간·밤중 공백·배변·좌우 균형·체중 증가·체온·마일스톤 데이터를 구체적 수치로 근거 삼아 설명해 주세요.
+4. 마크다운 별표(**)나 특수 기호 남발 없이 깔끔한 문장으로 6~9줄 이내로 작성해 주세요.
+
+${rep.promptText}`;
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.selectedModel || DEFAULT_MODELS[0])}:generateContent?key=${encodeURIComponent(state.customApiKey)}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -2825,9 +3321,9 @@ async function syncStateFromSupabase(isInitial = false) {
         const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
         if (!text) throw new Error('응답 없음');
         localStorage.setItem(AI_ADVICE_KEY, JSON.stringify({ text, at: `${localDateStr()} ${localTimeStr()}` }));
-        renderAiAdviceCard(); showToast('AI 조언 업데이트됨');
-      } catch (e) { showToast('AI 요청 실패'); }
-      finally { btn.disabled = false; }
+        renderAiAdviceCard(); haptic('success'); showToast('전체 기록 기반 AI 종합 조언을 업데이트했어요');
+      } catch (e) { showToast('AI 요청 실패 · API 키와 네트워크를 확인하세요'); }
+      finally { btn.disabled = false; btn.textContent = '조언 받기'; }
     });
 
     /* All Tab */
@@ -2902,9 +3398,9 @@ async function syncStateFromSupabase(isInitial = false) {
       };
     });
 
-    document.getElementById('btnToggleDark').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyAppearance(); });
-    document.getElementById('btnToggleHaptic').addEventListener('click', () => { state.hapticEnabled = !state.hapticEnabled; saveState(); applyAppearance(); });
-    document.querySelectorAll('#fontScaleRow .scale-btn').forEach((b) => b.addEventListener('click', () => { state.fontScale = Number(b.dataset.scale) || 1; saveState(); applyAppearance(); }));
+    document.getElementById('btnToggleDark').addEventListener('click', () => { haptic('medium'); state.darkMode = !state.darkMode; saveState(); applyAppearance(); });
+    document.getElementById('btnToggleHaptic').addEventListener('click', () => { state.hapticEnabled = !state.hapticEnabled; if (state.hapticEnabled) haptic('medium'); saveState(); applyAppearance(); });
+    document.querySelectorAll('#fontScaleRow .scale-btn').forEach((b) => b.addEventListener('click', () => { haptic('select'); state.fontScale = Number(b.dataset.scale) || 1; saveState(); applyAppearance(); }));
 
     function exportJsonFile() {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: '베이비로그', data: state }, null, 2)], { type: 'application/json' });
@@ -2929,7 +3425,7 @@ async function syncStateFromSupabase(isInitial = false) {
       localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(AI_ADVICE_KEY); state = defaultState(); setSelectedDate(localDateStr()); applyAppearance(); showToast('초기화했어요');
     });
 
-    applyAppearance(); updateTimerUI(); startTimerLoop(); renderCurrent(); initSupabaseRealtime(); syncFromSupabase(true); syncStateFromSupabase(true);
+    applyAppearance(); updateTimerUI(); startTimerLoop(); renderCurrent(); updateNavPill(true); syncSegmentedGliders(document, true); initSupabaseRealtime(); syncFromSupabase(true); syncStateFromSupabase(true);
   })();
   </script>
 </body>
