@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBhZGRmN2M1ODc3YTgyYmZjMDAwNjYzMzhiZTE5MjZlNzAxYWY5ZmU2ZTYzYzE3NjQSCxIHENS1msyiFhgB%26filename%3Dindex-v10-4-fixed.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="0abbb5b609a046ec9ea4f7899c0" src="//local.adguard.org?ts=1797937940271&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.P78eyna_PPbbeAsjr-bdBA&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798178874039&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBlMGZhZjNiYTUwMjQ0ODkxMDAwNjYzNmYzODE5YjQzMjA3ZjU3ZDVhYWMyM2NiMDgSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798178874039&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -746,6 +746,7 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="app-frame">
@@ -1032,6 +1033,19 @@
     const STORAGE_KEY = 'boardmom_tds_final_v6';
     const AI_ADVICE_KEY = 'babylog_ai_advice_v1';
     const DEFAULT_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const SUPABASE_URL = 'https://obceltoipvdaljtexucj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_jpiEmOvheed8VkNqmD3XWw_uohfwgFT';
+    const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    function newUuid() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
 
     const GUIDE_WEEKS = [
       { w: '1주', range: '1~7일', feeds: '8~12회', dur: '회당 15~30분', pee: '1일차 1개 → 6개+', poop: '태변 → 황금변 3~4회+', gain: '출생 체중 7% 이내 감소 후 회복', tip: '초유는 양이 적어도 면역 성분이 풍부하므로 자주 물려주세요.' },
@@ -1174,7 +1188,7 @@
     function fmtDurationMin(totalMin) { const m = Math.round(totalMin || 0); if (m <= 0) return '0분'; const h = Math.floor(m / 60), r = m % 60; return h === 0 ? `${r}분` : (r === 0 ? `${h}시간` : `${h}시간 ${r}분`); }
     function fmtDurationShort(totalMin) { const m = Math.round(totalMin || 0); if (m <= 0) return '0m'; const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h ${r}m` : `${r}m`; }
     function fmtClock(sec) { const s = Math.max(0, Math.floor(sec || 0)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
-    function uid() { return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
+    function uid() { return newUuid(); }
     function esc(str) { return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function toTimestamp(dateStr, timeStr) {
       const [y, m, d] = (dateStr || localDateStr()).split('-').map(Number);
@@ -1245,6 +1259,144 @@
     function loadState() { try { return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')); } catch (e) { return defaultState(); } }
     let state = loadState();
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function recToDbRow(rec) {
+      const cat = rec.isFeed ? 'feed' : (rec.pumpMl > 0 ? 'pump' : (rec.bath ? 'bath' : (rec.poop ? 'poop' : 'pee')));
+      const metaObj = {
+        v: 1,
+        isFeed: Boolean(rec.isFeed),
+        side: rec.side || '',
+        duration: Number(rec.duration) || 0,
+        leftMin: Number(rec.leftMin) || 0,
+        rightMin: Number(rec.rightMin) || 0,
+        pee: Boolean(rec.pee),
+        poop: Boolean(rec.poop),
+        bath: Boolean(rec.bath),
+        pumpMl: Number(rec.pumpMl) || 0,
+        note: String(rec.note || '')
+      };
+      return {
+        id: UUID_RE.test(String(rec.id || '')) ? rec.id : newUuid(),
+        log_date: rec.date,
+        log_time: /^\d{2}:\d{2}$/.test(rec.time) ? `${rec.time}:00` : rec.time,
+        category: cat,
+        side: rec.isFeed ? (rec.side || 'L') : null,
+        duration_min: rec.isFeed ? (Number(rec.duration) || 0) : null,
+        memo: JSON.stringify(metaObj),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function dbRowToRec(row) {
+      if (!row) return null;
+      let meta = null;
+      if (row.memo && typeof row.memo === 'string' && row.memo.trim().startsWith('{')) {
+        try {
+          const parsed = JSON.parse(row.memo);
+          if (parsed && typeof parsed === 'object' && 'v' in parsed) meta = parsed;
+        } catch (e) {}
+      }
+      const timeStr = String(row.log_time || '00:00').slice(0, 5);
+      if (meta) {
+        return normalizeRecord({
+          id: row.id,
+          date: row.log_date,
+          time: timeStr,
+          isFeed: meta.isFeed,
+          side: meta.side,
+          duration: meta.duration,
+          leftMin: meta.leftMin,
+          rightMin: meta.rightMin,
+          pee: meta.pee,
+          poop: meta.poop,
+          bath: meta.bath,
+          pumpMl: meta.pumpMl,
+          note: meta.note
+        });
+      }
+      const cat = String(row.category || '').toLowerCase();
+      return normalizeRecord({
+        id: row.id,
+        date: row.log_date,
+        time: timeStr,
+        isFeed: cat === 'feed',
+        side: cat === 'feed' ? (row.side || 'L') : '',
+        duration: cat === 'feed' ? (Number(row.duration_min) || 0) : 0,
+        pee: cat === 'pee',
+        poop: cat === 'poop',
+        bath: cat === 'bath',
+        pumpMl: cat === 'pump' ? (Number(row.duration_min) || 0) : 0,
+        note: row.memo || ''
+      });
+    }
+
+    async function dbUpsertRecords(recs) {
+      if (!sb || !recs || !recs.length) return;
+      try {
+        const rows = recs.map((r) => {
+          if (!UUID_RE.test(String(r.id || ''))) r.id = newUuid();
+          return recToDbRow(r);
+        });
+        saveState();
+        const { error } = await sb.from('baby_logs').upsert(rows, { onConflict: 'id' });
+        if (error) console.warn('Supabase upsert error:', error.message);
+      } catch (e) { console.warn('Supabase upsert exception:', e); }
+    }
+
+    async function dbDeleteRecord(id) {
+      if (!sb || !id || !UUID_RE.test(String(id))) return;
+      try {
+        const { error } = await sb.from('baby_logs').delete().eq('id', id);
+        if (error) console.warn('Supabase delete error:', error.message);
+      } catch (e) { console.warn('Supabase delete exception:', e); }
+    }
+
+    let dbReloadTimer = null;
+    async function syncFromSupabase(isInitial = false) {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb
+          .from('baby_logs')
+          .select('*')
+          .order('log_date', { ascending: true })
+          .order('log_time', { ascending: true });
+        if (error) {
+          console.warn('Supabase load error:', error.message);
+          return;
+        }
+        const remoteRecs = (data || []).map(dbRowToRec).filter(Boolean);
+        // 초기 접속 시 서버가 비어 있고 로컬에만 기록이 있다면 1회 자동 업로드
+        if (isInitial && remoteRecs.length === 0 && state.records.length > 0) {
+          await dbUpsertRecords(state.records);
+          return;
+        }
+        const prevLatest = getLatestRecordedDate(state);
+        state.records = remoteRecs;
+        saveState();
+        if (isInitial && remoteRecs.length > 0) {
+          const newLatest = getLatestRecordedDate(state);
+          if (selectedDate === prevLatest && newLatest !== selectedDate) {
+            selectedDate = newLatest;
+            selectedVtlDate = newLatest;
+            selectedFeedDate = newLatest;
+          }
+        }
+        renderCurrent();
+      } catch (e) { console.warn('Supabase sync exception:', e); }
+    }
+
+    function initSupabaseRealtime() {
+      if (!sb) return;
+      sb.channel('baby-logs-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'baby_logs' }, () => {
+          clearTimeout(dbReloadTimer);
+          dbReloadTimer = setTimeout(() => syncFromSupabase(false), 180);
+        })
+        .subscribe();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncFromSupabase(false);
+      });
+    }
 
     function getLatestRecordedDate(stObj = state) {
       let latestTs = -1, latestDate = '';
@@ -1474,8 +1626,8 @@
       if (q === 'pee' || q === 'poop' || q === 'bath') {
         haptic('success');
         const rec = { id: uid(), date: selectedDate, time: localTimeStr(), isFeed: false, side: '', duration: 0, leftMin: 0, rightMin: 0, pee: q === 'pee', poop: q === 'poop', bath: q === 'bath', pumpMl: 0, note: '' };
-        state.records.push(rec); saveState(); renderHome();
-        showToast('기록했어요', () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); renderHome(); });
+        state.records.push(rec); saveState(); dbUpsertRecords([rec]); renderHome();
+        showToast('기록했어요', () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); dbDeleteRecord(rec.id); renderHome(); });
       } else if (q === 'pump') openRecordSheet(null, { isFeed: false, pumpMl: 60 });
       else openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 });
     }));
@@ -1505,9 +1657,9 @@
         const saved = { id: d.id, date: document.getElementById('shDate').value || selectedDate, time: document.getElementById('shTime').value || localTimeStr(), isFeed, side, duration: isFeed ? dur : 0, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl: pump, note: document.getElementById('shNote').value.trim() };
         if (isEdit) { const idx = state.records.findIndex((x) => x.id === d.id); if (idx >= 0) state.records[idx] = saved; }
         else state.records.push(saved);
-        setSelectedDate(saved.date); saveState(); closeSheet(); haptic('success'); showToast('저장했어요');
+        setSelectedDate(saved.date); saveState(); dbUpsertRecords([saved]); closeSheet(); haptic('success'); showToast('저장했어요');
       };
-      if (isEdit) document.getElementById('shDelete').onclick = () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); closeSheet(); renderCurrent(); showToast('삭제했어요'); };
+      if (isEdit) document.getElementById('shDelete').onclick = () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); dbDeleteRecord(rec.id); closeSheet(); renderCurrent(); showToast('삭제했어요'); };
     }
 
     /* Timer */
@@ -1543,9 +1695,10 @@
       const lMin = Math.round(l / 60), rMin = Math.round(r / 60);
       const side = (lMin > 0 && rMin > 0) ? 'B' : (r > l ? 'R' : 'L');
       const dur = Math.max(1, Math.round(total / 60));
-      state.records.push({ id: uid(), date: selectedDate, time: localTimeStr(), isFeed: true, side, duration: dur, leftMin: lMin, rightMin: rMin, pee: false, poop: false, bath: false, pumpMl: 0, note: '' });
+      const timerRec = { id: uid(), date: selectedDate, time: localTimeStr(), isFeed: true, side, duration: dur, leftMin: lMin, rightMin: rMin, pee: false, poop: false, bath: false, pumpMl: 0, note: '' };
+      state.records.push(timerRec);
       state.timer = { running: false, side: (r > l ? 'L' : 'R'), startedAt: null, leftSec: 0, rightSec: 0 };
-      saveState(); updateTimerUI(); startTimerLoop(); renderHome(); haptic('success'); showToast('수유 기록했어요');
+      saveState(); dbUpsertRecords([timerRec]); updateTimerUI(); startTimerLoop(); renderHome(); haptic('success'); showToast('수유 기록했어요');
     });
 
     /* Whiteboard OCR & Bulk */
@@ -1600,7 +1753,7 @@
         <div class="sheet-actions"><button class="btn btn-primary btn-block" id="btnOcrApply">선택 항목 저장</button></div>
       `);
       document.getElementById('btnOcrApply').onclick = () => {
-        let added = 0;
+        let added = 0; const addedRecs = [];
         document.querySelectorAll('.ocr-check:checked').forEach((chk) => {
           const it = items[Number(chk.dataset.oidx)]; if (!it) return;
           const time = /^\d{1,2}:\d{2}$/.test(it.time || '') ? `${pad(it.time.split(':')[0])}:${pad(it.time.split(':')[1])}` : localTimeStr();
@@ -1609,10 +1762,10 @@
             added++;
           } else {
             const rec = normalizeRecord({ date: selectedDate, time, side: it.side, duration: it.duration, pee: it.pee, poop: it.poop, bath: it.bath, pumpMl: it.pumpMl, note: it.note });
-            if (rec) { state.records.push(rec); added++; }
+            if (rec) { state.records.push(rec); addedRecs.push(rec); added++; }
           }
         });
-        saveState(); closeSheet(); wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden');
+        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); closeSheet(); wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden');
         renderCurrent(); haptic('success'); showToast(`${added}건 저장했어요`);
       };
     }
@@ -1621,7 +1774,7 @@
       openSheet('일괄 입력', `<div class="field"><label>줄바꿈으로 여러 건을 한 번에 입력해요</label><textarea class="textarea tnum" id="bulkText" placeholder="02:10 왼 10분 소변&#10;07:00 유축 80ml&#10;14:20 체온 36.8℃"></textarea></div><div class="sheet-actions"><button class="btn btn-primary btn-block" id="btnBulkRun">추가</button></div>`);
       document.getElementById('btnBulkRun').onclick = () => {
         const lines = document.getElementById('bulkText').value.split('\n').map((s) => s.trim()).filter(Boolean);
-        let added = 0;
+        let added = 0; const addedRecs = [];
         for (const line of lines) {
           const tm = line.match(/(\d{1,2}):(\d{2})/), time = tm ? `${pad(tm[1])}:${pad(tm[2])}` : localTimeStr();
           const cMatch = line.match(/(3[4-9]\.\d|4[0-2]\.\d)/);
@@ -1630,9 +1783,9 @@
           const dur = Number((line.match(/(\d+)\s*분/) || [])[1] || 0);
           const pumpMl = Number((line.match(/(\d+)\s*ml/i) || [])[1] || 0);
           const pee = /소변|소/.test(line), poop = /대변|대|똥/.test(line), bath = /목욕/.test(line);
-          if (side || dur || pumpMl || pee || poop || bath) { state.records.push({ id: uid(), date: selectedDate, time, isFeed: Boolean(side || dur), side: side || 'L', duration: dur, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' }); added++; }
+          if (side || dur || pumpMl || pee || poop || bath) { const bRec = { id: uid(), date: selectedDate, time, isFeed: Boolean(side || dur), side: side || 'L', duration: dur, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' }; state.records.push(bRec); addedRecs.push(bRec); added++; }
         }
-        saveState(); closeSheet(); renderCurrent(); showToast(`${added}건 추가했어요`);
+        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); closeSheet(); renderCurrent(); showToast(`${added}건 추가했어요`);
       };
     });
 
@@ -2632,7 +2785,7 @@
       const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        try { const parsed = JSON.parse(reader.result); state = normalizeState(parsed?.data || parsed); setSelectedDate(getLatestRecordedDate(state)); saveState(); applyAppearance(); showToast('복원했어요'); }
+        try { const parsed = JSON.parse(reader.result); state = normalizeState(parsed?.data || parsed); setSelectedDate(getLatestRecordedDate(state)); saveState(); if (state.records.length) dbUpsertRecords(state.records); applyAppearance(); showToast('복원했어요'); }
         catch (err) { showToast('JSON 파일 오류'); }
       };
       reader.readAsText(file); e.target.value = '';
@@ -2645,7 +2798,7 @@
       localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(AI_ADVICE_KEY); state = defaultState(); setSelectedDate(localDateStr()); applyAppearance(); showToast('초기화했어요');
     });
 
-    applyAppearance(); updateTimerUI(); startTimerLoop(); renderCurrent();
+    applyAppearance(); updateTimerUI(); startTimerLoop(); renderCurrent(); initSupabaseRealtime(); syncFromSupabase(true);
   })();
   </script>
 </body>
