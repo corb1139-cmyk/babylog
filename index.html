@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798178874039&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBlMGZhZjNiYTUwMjQ0ODkxMDAwNjYzNmYzODE5YjQzMjA3ZjU3ZDVhYWMyM2NiMDgSCxIHENS1msyiFhgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798178874039&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwNDI0NjRiNjcyZTZlZjg5MDAwNjYzNmY5NzQ5OTAxZDA0N2Q5MTYzOWYzYTc4NGISCxIHENS1msyiFhgB%26filename%3Dindex-v11-1.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -745,6 +745,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+    .view.swipe-out-left { transform: translateX(-28px); opacity: 0.35; transition: transform 0.14s var(--ease-out), opacity 0.14s var(--ease-out); }
+    .view.swipe-out-right { transform: translateX(28px); opacity: 0.35; transition: transform 0.14s var(--ease-out), opacity 0.14s var(--ease-out); }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1476,7 +1478,10 @@ async function syncStateFromSupabase(isInitial = false) {
       })
       .subscribe();
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') syncFromSupabase(false);
+        if (document.visibilityState === 'visible') {
+          syncFromSupabase(false);
+          syncStateFromSupabase(false);
+        }
       });
     }
 
@@ -1640,6 +1645,43 @@ async function syncStateFromSupabase(isInitial = false) {
     function setSelectedDate(d) {
       selectedDate = d; selectedVtlDate = d; selectedFeedDate = d; renderCurrent();
     }
+
+    function shiftSelectedDateWithSwipe(delta) {
+      const viewEl = document.getElementById(`view-${currentTab}`);
+      const cls = delta > 0 ? 'swipe-out-left' : 'swipe-out-right';
+      haptic('select');
+      if (viewEl) {
+        viewEl.classList.add(cls);
+        setTimeout(() => {
+          setSelectedDate(addDays(selectedDate, delta));
+          viewEl.classList.remove('swipe-out-left', 'swipe-out-right');
+        }, 90);
+      } else {
+        setSelectedDate(addDays(selectedDate, delta));
+      }
+    }
+
+    (() => {
+      let sx = 0, sy = 0, tracking = false;
+      const targets = ['view-home', 'view-report'].map((id) => document.getElementById(id)).filter(Boolean);
+      targets.forEach((el) => {
+        el.addEventListener('touchstart', (e) => {
+          if (sheetOpenFlag || e.touches.length !== 1) { tracking = false; return; }
+          if (e.target.closest('input, textarea, select, .chip-row, .sheet.open')) { tracking = false; return; }
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          tracking = true;
+        }, { passive: true });
+        el.addEventListener('touchend', (e) => {
+          if (!tracking || !e.changedTouches.length) return;
+          tracking = false;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
+          shiftSelectedDateWithSwipe(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      });
+    })();
     document.getElementById('btnPrevDay').addEventListener('click', () => { haptic('select'); setSelectedDate(addDays(selectedDate, -1)); });
     document.getElementById('btnNextDay').addEventListener('click', () => { haptic('select'); setSelectedDate(addDays(selectedDate, 1)); });
     document.getElementById('headerDateInput').addEventListener('change', (e) => { if (e.target.value) { haptic('select'); setSelectedDate(e.target.value); } });
@@ -1847,7 +1889,7 @@ async function syncStateFromSupabase(isInitial = false) {
             if (rec) { state.records.push(rec); addedRecs.push(rec); added++; }
           }
         });
-        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); closeSheet(); wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden');
+        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); dbUpsertState(); closeSheet(); wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden');
         renderCurrent(); haptic('success'); showToast(`${added}건 저장했어요`);
       };
     }
@@ -1867,7 +1909,7 @@ async function syncStateFromSupabase(isInitial = false) {
           const pee = /소변|소/.test(line), poop = /대변|대|똥/.test(line), bath = /목욕/.test(line);
           if (side || dur || pumpMl || pee || poop || bath) { const bRec = { id: uid(), date: selectedDate, time, isFeed: Boolean(side || dur), side: side || 'L', duration: dur, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' }; state.records.push(bRec); addedRecs.push(bRec); added++; }
         }
-        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); closeSheet(); renderCurrent(); showToast(`${added}건 추가했어요`);
+        saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); dbUpsertState(); closeSheet(); renderCurrent(); showToast(`${added}건 추가했어요`);
       };
     });
 
@@ -2454,9 +2496,9 @@ async function syncStateFromSupabase(isInitial = false) {
         const val = Number(document.getElementById('tVal').value); if (!val || val < 34 || val > 42.5) { showToast('체온을 확인하세요'); return; }
         const saved = { id: d.id, date: document.getElementById('tDate').value || selectedDate, time: document.getElementById('tTime').value || localTimeStr(), celsius: Math.round(val * 10) / 10, site, memo: document.getElementById('tMemo').value.trim() };
         if (isEdit) { const i = state.temps.findIndex((x) => x.id === d.id); if (i >= 0) state.temps[i] = saved; } else state.temps.push(saved);
-        saveState(); closeSheet(); renderReport(); showToast('체온 저장했어요');
+        saveState(); dbUpsertState(); closeSheet(); renderReport(); showToast('체온 저장했어요');
       };
-      if (isEdit) document.getElementById('tDel').onclick = () => { state.temps = state.temps.filter((x) => x.id !== d.id); saveState(); closeSheet(); renderReport(); showToast('삭제했어요'); };
+      if (isEdit) document.getElementById('tDel').onclick = () => { state.temps = state.temps.filter((x) => x.id !== d.id); saveState(); dbUpsertState(); closeSheet(); renderReport(); showToast('삭제했어요'); };
     }
 
     /* Weight Line Chart */
@@ -2562,9 +2604,9 @@ async function syncStateFromSupabase(isInitial = false) {
         const kg = Number(document.getElementById('wKg').value); if (!kg || kg <= 0 || kg > 30) { showToast('체중을 확인하세요'); return; }
         const saved = { id: d.id, date: document.getElementById('wDate').value || selectedDate, kg: Math.round(kg * 1000) / 1000, isBirth: d.isBirth, memo: document.getElementById('wMemo').value.trim() };
         if (isEdit) { const i = state.weights.findIndex((x) => x.id === d.id); if (i >= 0) state.weights[i] = saved; } else state.weights.push(saved);
-        selectedWeightId = saved.id; saveState(); closeSheet(); renderReport(); showToast('체중 저장했어요');
+        selectedWeightId = saved.id; saveState(); dbUpsertState(); closeSheet(); renderReport(); showToast('체중 저장했어요');
       };
-      if (isEdit) document.getElementById('wDel').onclick = () => { state.weights = state.weights.filter((x) => x.id !== d.id); saveState(); closeSheet(); renderReport(); showToast('삭제했어요'); };
+      if (isEdit) document.getElementById('wDel').onclick = () => { state.weights = state.weights.filter((x) => x.id !== d.id); saveState(); dbUpsertState(); closeSheet(); renderReport(); showToast('삭제했어요'); };
     }
 
     /* 7-day charts */
@@ -2744,7 +2786,7 @@ async function syncStateFromSupabase(isInitial = false) {
       document.getElementById('msProgressFill').style.width = `${items.length ? Math.round((doneCnt / items.length) * 100) : 0}%`;
       const checkSvg = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5L6.6 11.5L12.8 4.8"/></svg>';
       document.getElementById('msListArea').innerHTML = grp.categories.map((cat) => `<div class="ms-cat-title">${esc(cat.name)}</div>${cat.items.map((it) => { const done = Boolean(state.milestones[it.id]?.done); return `<button type="button" class="ms-item ${done ? 'checked' : ''}" data-mst="${esc(it.id)}" aria-pressed="${done}"><span class="ms-check-icon">${checkSvg}</span><div class="ms-item-body"><div class="ms-item-text">${esc(it.text)}</div><div class="ms-item-meta">${done ? '' : '<span>탭하여 달성 체크</span>'}</div></div></button>`; }).join('')}`).join('');
-      document.querySelectorAll('[data-mst]').forEach((b) => b.addEventListener('click', () => { haptic('select'); const id = b.dataset.mst; if (state.milestones[id]?.done) delete state.milestones[id]; else state.milestones[id] = { done: true, date: selectedDate, note: '' }; saveState(); renderGuide(); }));
+      document.querySelectorAll('[data-mst]').forEach((b) => b.addEventListener('click', () => { haptic('select'); const id = b.dataset.mst; if (state.milestones[id]?.done) delete state.milestones[id]; else state.milestones[id] = { done: true, date: selectedDate, note: '' }; saveState(); dbUpsertState(); renderGuide(); }));
 
       document.getElementById('guideTable').innerHTML = `<thead><tr><th>시기</th><th>수유 횟수</th><th>소변</th><th>대변</th></tr></thead><tbody>${GUIDE_WEEKS.map((row, idx) => `<tr class="${idx === wkIdx ? 'current-week' : ''}"><td>${row.w}</td><td>${row.feeds}</td><td>${row.pee}</td><td>${row.poop}</td></tr>`).join('')}</tbody>`;
       renderAiAdviceCard();
@@ -2811,7 +2853,7 @@ async function syncStateFromSupabase(isInitial = false) {
           const minS = Math.min(img.width, img.height);
           c.getContext('2d').drawImage(img, (img.width - minS) / 2, (img.height - minS) / 2, minS, minS, 0, 0, 160, 160);
           state.profile.photo = c.toDataURL('image/jpeg', 0.85);
-          saveState(); renderAll(); showToast('사진 변경했어요');
+          saveState(); dbUpsertState(); renderAll(); showToast('사진 변경했어요');
         };
         img.src = reader.result;
       };
@@ -2836,7 +2878,14 @@ async function syncStateFromSupabase(isInitial = false) {
     }
     function updateSummaryPreview() { document.getElementById('summaryPreview').textContent = buildPediatricSummaryText(copyDate); }
     document.getElementById('copyDateInput').addEventListener('change', (e) => { if (e.target.value) { copyDate = e.target.value; updateSummaryPreview(); } });
-    document.getElementById('copyMemoInput').addEventListener('input', (e) => { state.copyMemo = e.target.value; saveState(); updateSummaryPreview(); });
+    let memoSyncTimer = null;
+    document.getElementById('copyMemoInput').addEventListener('input', (e) => {
+      state.copyMemo = e.target.value;
+      saveState();
+      updateSummaryPreview();
+      clearTimeout(memoSyncTimer);
+      memoSyncTimer = setTimeout(() => dbUpsertState(), 500);
+    });
     document.getElementById('btnCopySummary').addEventListener('click', async () => { try { await navigator.clipboard.writeText(buildPediatricSummaryText(copyDate)); showToast('복사했어요'); } catch (e) { showToast('복사 실패'); } });
 
     document.getElementById('btnEditProfile').addEventListener('click', () => {
@@ -2849,7 +2898,7 @@ async function syncStateFromSupabase(isInitial = false) {
         if (state.profile.birthDate && bw > 0 && !state.weights.some((w) => w.isBirth)) {
           state.weights.push({ id: uid(), date: state.profile.birthDate, kg: bw, isBirth: true, memo: '출생 체중' });
         }
-        saveState(); closeSheet(); renderCurrent(); showToast('저장했어요');
+        saveState(); dbUpsertState(); closeSheet(); renderCurrent(); showToast('저장했어요');
       };
     });
 
@@ -2867,7 +2916,7 @@ async function syncStateFromSupabase(isInitial = false) {
       const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        try { const parsed = JSON.parse(reader.result); state = normalizeState(parsed?.data || parsed); setSelectedDate(getLatestRecordedDate(state)); saveState(); if (state.records.length) dbUpsertRecords(state.records); applyAppearance(); showToast('복원했어요'); }
+        try { const parsed = JSON.parse(reader.result); state = normalizeState(parsed?.data || parsed); setSelectedDate(getLatestRecordedDate(state)); saveState(); if (state.records.length) dbUpsertRecords(state.records); dbUpsertState(); applyAppearance(); showToast('복원했어요'); }
         catch (err) { showToast('JSON 파일 오류'); }
       };
       reader.readAsText(file); e.target.value = '';
