@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBkMmJiNzM4ZDhjYzI2OTA2MDAwNjYzNmZiNjlmZGVlZTA0N2Q4YTQ3MzgxYjU4NmESCxIHENS1msyiFhgB%26filename%3Dindex-v11-3.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d042ed6ddab44b3d9930f82dd37" src="//local.adguard.org?ts=1798179466625&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.1rrj2pL-ya09F_8fe-4Hjw&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5ZDgzYTcxNGU3YTFmNDk2MDAwNjYzZDA4ZmIyMzJlZDA3ZjU1NGEzY2UzYzE5MTkSCxIHENS1msyiFhgB%26filename%3Dindex-v13_5.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.PUKd0URXs5sFVs0eiE9wKQ&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -43,7 +43,9 @@
       --spring-bouncy: cubic-bezier(0.34, 1.52, 0.56, 1);
       --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
       --glass-bg: rgba(242, 244, 246, 0.74);
-      --glass-nav: rgba(255, 255, 255, 0.78);
+      --glass-nav: rgba(255, 255, 255, 0.62);
+      --glass-nav-border: rgba(255, 255, 255, 0.78);
+      --glass-nav-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -0.5px 0 rgba(0, 0, 0, 0.06);
       --glass-pill: rgba(255, 255, 255, 0.92);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bot: env(safe-area-inset-bottom, 0px);
@@ -71,7 +73,9 @@
       --red: #FF6B6B;
       --red-soft: rgba(255, 107, 107, 0.16);
       --glass-bg: rgba(16, 16, 18, 0.74);
-      --glass-nav: rgba(23, 23, 28, 0.80);
+      --glass-nav: rgba(28, 28, 34, 0.60);
+      --glass-nav-border: rgba(255, 255, 255, 0.16);
+      --glass-nav-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -0.5px 0 rgba(0, 0, 0, 0.45);
       --glass-pill: rgba(44, 44, 54, 0.94);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -270,6 +274,39 @@
       margin-bottom: 14px;
     }
     .timer-actions { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; }
+    .timer-quick-divider {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .timer-quick-caption {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.74rem; font-weight: 700; color: var(--text-3);
+      margin-bottom: 8px;
+    }
+    @keyframes sideFocusPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.035); box-shadow: 0 0 0 3px var(--blue-soft); }
+      100% { transform: scale(1); box-shadow: none; }
+    }
+    .side-focus-pulse { animation: sideFocusPulse 0.5s var(--spring-snappy); }
+    .balance-daily-row {
+      padding: 11px 12px; border-radius: 14px; background: var(--surface-sub);
+      margin-bottom: 8px;
+    }
+    .balance-daily-row:last-child { margin-bottom: 0; }
+    .balance-daily-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.84rem; font-weight: 800; margin-bottom: 6px;
+    }
+    .balance-mini-bar {
+      height: 8px; border-radius: 99px; overflow: hidden;
+      display: flex; background: var(--line); margin-bottom: 5px;
+    }
+    .balance-daily-sub {
+      display: flex; justify-content: space-between;
+      font-size: 0.75rem; font-weight: 700; color: var(--text-3);
+    }
 
     .btn {
       height: 46px; border-radius: var(--r-btn);
@@ -692,48 +729,116 @@
     }
     .scale-btn.active { background: var(--blue-soft); color: var(--blue); }
 
-    /* Bottom Nav - Apple Floating Liquid Pill */
+    /* Bottom Nav - Apple Liquid Glass & Scroll Morphing Pill (4 Icons Compact) */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
       padding: 6px 14px calc(var(--safe-bot) + 8px);
       pointer-events: none;
-      background: linear-gradient(to top, var(--bg) 35%, transparent);
+      display: flex; justify-content: center;
+      background: transparent;
     }
     .bottom-nav-inner {
       position: relative;
-      max-width: 448px; margin: 0 auto; height: 60px;
+      width: 100%; max-width: 448px; height: 60px;
       display: grid; grid-template-columns: repeat(4, 1fr);
       background: var(--glass-nav);
-      backdrop-filter: saturate(190%) blur(24px);
-      -webkit-backdrop-filter: saturate(190%) blur(24px);
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
       border-radius: 30px;
       padding: 5px;
-      border: 0.5px solid rgba(128, 128, 128, 0.18);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 0.5px solid var(--glass-nav-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04), var(--glass-nav-specular);
       pointer-events: auto;
       isolation: isolate;
+      will-change: max-width, height, border-radius, padding, transform;
+      transition:
+        max-width 0.44s var(--spring-snappy),
+        height 0.40s var(--spring-snappy),
+        border-radius 0.40s var(--spring-snappy),
+        padding 0.40s var(--spring-snappy),
+        background-color 0.28s var(--ease-out),
+        box-shadow 0.32s var(--ease-out),
+        transform 0.38s var(--spring-snappy);
     }
     html.dark .bottom-nav-inner {
-      border-color: rgba(255, 255, 255, 0.10);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54), 0 2px 8px rgba(0, 0, 0, 0.28), var(--glass-nav-specular);
     }
     .nav-pill-indicator {
       position: absolute; top: 5px; bottom: 5px; left: 0;
       border-radius: 25px;
       background: var(--blue-soft);
-      transition: transform 0.42s var(--spring-snappy), width 0.42s var(--spring-snappy);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.55);
+      transition:
+        transform 0.42s var(--spring-snappy),
+        width 0.42s var(--spring-snappy),
+        top 0.38s var(--spring-snappy),
+        bottom 0.38s var(--spring-snappy),
+        border-radius 0.38s var(--spring-snappy);
       z-index: 0; pointer-events: none;
+    }
+    html.dark .nav-pill-indicator {
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
     }
     .nav-btn {
       position: relative; z-index: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       color: var(--text-3); font-size: 0.69rem; font-weight: 700;
       border-radius: 25px;
+      overflow: hidden;
+      transition:
+        color 0.22s var(--ease-out),
+        gap 0.34s var(--spring-snappy),
+        transform 0.28s var(--spring-snappy),
+        opacity 0.18s ease;
     }
-    .nav-btn svg { transition: transform 0.38s var(--spring-bouncy); }
+    .nav-btn svg {
+      flex-shrink: 0;
+      transition: transform 0.38s var(--spring-bouncy);
+    }
+    .nav-btn span {
+      display: block;
+      max-height: 16px;
+      line-height: 1.15;
+      white-space: nowrap;
+      transform-origin: center top;
+      transition:
+        opacity 0.20s var(--ease-out),
+        max-height 0.34s var(--spring-snappy),
+        transform 0.32s var(--spring-snappy);
+    }
     .nav-btn:active { transform: scale(0.92); }
     .nav-btn.active { color: var(--blue); }
     .nav-btn.active svg { transform: translateY(-1px) scale(1.08); }
+
+    /* Compact Scroll-Minimized State (4 Icons Retained) */
+    .bottom-nav.compact .bottom-nav-inner {
+      max-width: 232px;
+      height: 46px;
+      border-radius: 23px;
+      padding: 4px 6px;
+      transform: translate3d(0, 3px, 0);
+    }
+    .bottom-nav.compact .nav-pill-indicator {
+      top: 4px;
+      bottom: 4px;
+      border-radius: 19px;
+    }
+    .bottom-nav.compact .nav-btn {
+      gap: 0;
+      border-radius: 19px;
+    }
+    .bottom-nav.compact .nav-btn span {
+      opacity: 0;
+      max-height: 0;
+      transform: translateY(4px) scale(0.75);
+      pointer-events: none;
+    }
+    .bottom-nav.compact .nav-btn svg {
+      transform: scale(0.92);
+    }
+    .bottom-nav.compact .nav-btn.active svg {
+      transform: translateY(0) scale(1.04);
+    }
 
     /* Bottom Sheet - Apple Spring Detent */
     .sheet-backdrop {
@@ -898,27 +1003,17 @@
     <!-- HOME VIEW -->
     <main class="view active" id="view-home">
       <section class="card"><div class="summary-grid" id="homeSummary"></div></section>
-      <section class="card">
-        <div class="quick-grid">
-          <button class="quick-btn primary" data-quick="feed"><span class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="quick-label">직수</span></button>
-          <button class="quick-btn" data-quick="pee"><span class="quick-icon" style="color:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></span><span class="quick-label">소변</span></button>
-          <button class="quick-btn" data-quick="poop"><span class="quick-icon" style="color:var(--orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="6"/><path d="M9 9c1-2 5-2 6 0"/></svg></span><span class="quick-label">대변</span></button>
-          <button class="quick-btn" data-quick="pump"><span class="quick-icon" style="color:var(--purple)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="6" width="10" height="14" rx="3"/><path d="M10 3h4v3h-4z"/></svg></span><span class="quick-label">유축</span></button>
-          <button class="quick-btn" data-quick="bath" id="btnQuickBath"><span class="quick-check hidden" id="bathCheckBadge">✓</span><span class="quick-icon" style="color:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><path d="M7 12V7a2 2 0 0 1 4 0"/></svg></span><span class="quick-label" id="bathQuickLabel">목욕</span></button>
-          <button class="quick-btn" data-quick="add"><span class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="quick-label">직접</span></button>
-        </div>
-      </section>
 
       <section class="card accordion-card" id="timerAccordion">
         <button class="accordion-header" id="btnToggleTimer" aria-expanded="false">
           <div class="accordion-left">
             <div class="icon-circle" style="background:var(--blue-soft);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg></div>
-            <div><div style="font-size:0.96rem;font-weight:800">실시간 수유 타이머</div><div style="font-size:0.78rem;color:var(--text-3);font-weight:600" id="timerHint">탭하여 타이머 열기</div></div>
+            <div><div style="font-size:0.96rem;font-weight:800">실시간 수유 타이머 · 빠른 기록</div><div style="font-size:0.78rem;color:var(--text-3);font-weight:600" id="timerHint">탭하여 타이머 및 빠른 기록 열기</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:8px"><span class="badge blue tnum hidden" id="timerLiveBadge">00:00</span><svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
         </button>
         <div class="accordion-body"><div class="accordion-body-inner">
-          <div class="timer-side-row">
+          <div class="timer-side-row" id="timerSideRow">
             <button class="side-pill left active" id="timerSideL">왼쪽 <span class="rec-tag hidden" id="timerRecL">권장</span></button>
             <button class="side-pill right" id="timerSideR">오른쪽 <span class="rec-tag hidden" id="timerRecR">권장</span></button>
           </div>
@@ -928,6 +1023,17 @@
             <button class="btn btn-neutral" id="btnTimerReset">초기화</button>
             <button class="btn btn-primary" id="btnTimerPlay">시작</button>
             <button class="btn btn-soft" id="btnTimerSave">저장</button>
+          </div>
+          <div class="timer-quick-divider">
+            <div class="timer-quick-caption"><span>빠른 기록</span><span>직수: 타이머 시작 · 외 항목: 확인 후 저장</span></div>
+            <div class="quick-grid">
+              <button class="quick-btn primary" data-quick="feed"><span class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="quick-label">직수</span></button>
+              <button class="quick-btn" data-quick="pee"><span class="quick-icon" style="color:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></span><span class="quick-label">소변</span></button>
+              <button class="quick-btn" data-quick="poop"><span class="quick-icon" style="color:var(--orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="6"/><path d="M9 9c1-2 5-2 6 0"/></svg></span><span class="quick-label">대변</span></button>
+              <button class="quick-btn" data-quick="pump"><span class="quick-icon" style="color:var(--purple)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="6" width="10" height="14" rx="3"/><path d="M10 3h4v3h-4z"/></svg></span><span class="quick-label">유축</span></button>
+              <button class="quick-btn" data-quick="bath" id="btnQuickBath"><span class="quick-check hidden" id="bathCheckBadge">✓</span><span class="quick-icon" style="color:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><path d="M7 12V7a2 2 0 0 1 4 0"/></svg></span><span class="quick-label" id="bathQuickLabel">목욕</span></button>
+              <button class="quick-btn" data-quick="add"><span class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="quick-label">직접</span></button>
+            </div>
           </div>
         </div></div>
       </section>
@@ -963,6 +1069,11 @@
     <main class="view" id="view-report">
       <section class="card" id="cardDayClock"></section>
       <section class="card" id="cardDayDonut"></section>
+
+      <section class="card clickable" id="cardBalance7">
+        <div class="card-head" style="margin-bottom:6px"><span class="card-q">좌우 수유 균형 (7일)</span><div style="display:flex;align-items:center;gap:6px"><span class="badge amber hidden" id="repBalanceTag">한쪽 위주</span><span class="badge gray">일자별 ›</span></div></div>
+        <div id="balanceArea"></div>
+      </section>
 
       <section class="card">
         <div class="vtl-header-row"><span class="card-q">일자별 24시간 패턴</span><button class="btn btn-sm btn-soft" id="btnEnlargeVtl">하루 상세</button></div>
@@ -1023,10 +1134,7 @@
         <div class="chart-box" id="chartIntervals"></div>
       </section>
 
-      <section class="card">
-        <div class="card-head" style="margin-bottom:6px"><span class="card-q">좌우 수유 균형 (7일)</span><span class="badge amber hidden" id="repBalanceTag">한쪽 위주</span></div>
-        <div id="balanceArea"></div>
-      </section>
+
 
       <section class="card">
         <div class="card-head" style="margin-bottom:6px"><span class="card-q">일별 유축량</span><span class="badge purple tnum" id="repPumpAvg">-</span></div>
@@ -1335,13 +1443,28 @@
       if (!raw || typeof raw !== 'object') return null;
       const date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date || '') ? raw.date : localDateStr();
       const time = /^\d{2}:\d{2}$/.test(raw.time || '') ? raw.time : '00:00';
-      const side = ['L', 'R', 'B'].includes(raw.side) ? raw.side : '';
+      const rawSide = String(raw.side || '').toUpperCase();
+      const side = ['L', 'R', 'B'].includes(rawSide) ? rawSide : '';
       const duration = Math.max(0, Number(raw.duration) || 0);
-      const isFeed = Boolean(raw.isFeed || side || duration > 0);
       const pee = Boolean(raw.pee), poop = Boolean(raw.poop), bath = Boolean(raw.bath);
       const pumpMl = Math.max(0, Number(raw.pumpMl) || 0);
+      const isFeed = Boolean(raw.isFeed || side || duration > 0);
       if (!isFeed && !pee && !poop && !bath && pumpMl <= 0) return null;
-      return { id: String(raw.id || uid()), date, time, isFeed, side: isFeed ? (side || 'L') : '', duration: isFeed ? duration : 0, leftMin: Math.max(0, Number(raw.leftMin) || 0), rightMin: Math.max(0, Number(raw.rightMin) || 0), pee, poop, bath, pumpMl, note: String(raw.note || '') };
+      return {
+        id: String(raw.id || uid()),
+        date,
+        time,
+        isFeed,
+        side: isFeed ? (side || 'L') : '',
+        duration: isFeed ? duration : 0,
+        leftMin: Math.max(0, Number(raw.leftMin) || 0),
+        rightMin: Math.max(0, Number(raw.rightMin) || 0),
+        pee,
+        poop,
+        bath,
+        pumpMl,
+        note: String(raw.note || '')
+      };
     }
     function normalizeWeight(raw, birthDate) {
       if (!raw || typeof raw !== 'object') return null;
@@ -1647,8 +1770,13 @@ async function syncStateFromSupabase(isInitial = false) {
     }
 
     /* Liquid Pill Morphing Controller (Bottom Nav & Segmented Controls) */
+    const bottomNavEl = document.querySelector('.bottom-nav');
+    const bottomNavInnerEl = document.getElementById('bottomNavInner');
+    let navCompact = false;
+    let navMorphSyncRaf = null;
+
     function updateNavPill(instant = false) {
-      const wrap = document.getElementById('bottomNavInner');
+      const wrap = bottomNavInnerEl;
       const pill = document.getElementById('navPillIndicator');
       const activeBtn = wrap?.querySelector('.nav-btn.active');
       if (!wrap || !pill || !activeBtn) return;
@@ -1660,6 +1788,83 @@ async function syncStateFromSupabase(isInitial = false) {
         pill.style.transition = '';
       }
     }
+
+    function setNavCompact(compact) {
+      if (!bottomNavEl || navCompact === compact) return;
+      navCompact = compact;
+      bottomNavEl.classList.toggle('compact', compact);
+      cancelAnimationFrame(navMorphSyncRaf);
+      const start = performance.now();
+      const syncLoop = (now) => {
+        updateNavPill(true);
+        if (now - start < 460) {
+          navMorphSyncRaf = requestAnimationFrame(syncLoop);
+        } else {
+          updateNavPill(false);
+        }
+      };
+      navMorphSyncRaf = requestAnimationFrame(syncLoop);
+    }
+
+    // Apple-style Scroll Direction & iOS Bounce Guard Controller
+    (() => {
+      let lastY = Math.max(0, window.scrollY || 0);
+      let accDelta = 0;
+      let lastDir = 0;
+      let ticking = false;
+
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          if (sheetOpenFlag) {
+            lastY = Math.max(0, window.scrollY || 0);
+            accDelta = 0;
+            return;
+          }
+          const curY = window.scrollY || 0;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+          // Top / Bottom iOS rubber-band bounce protection
+          if (curY <= 24) {
+            if (navCompact) setNavCompact(false);
+            lastY = Math.max(0, curY);
+            accDelta = 0;
+            lastDir = 0;
+            return;
+          }
+          if (maxScroll > 0 && curY >= maxScroll - 12) {
+            lastY = curY;
+            return;
+          }
+
+          const dy = curY - lastY;
+          lastY = curY;
+          if (Math.abs(dy) < 1) return;
+
+          const dir = dy > 0 ? 1 : -1;
+          if (dir !== lastDir) {
+            accDelta = 0;
+            lastDir = dir;
+          }
+          accDelta += dy;
+
+          // Scroll down >= 36px -> morph into compact 4-icon liquid glass pill
+          if (dir === 1 && accDelta >= 36 && curY > 72 && !navCompact) {
+            setNavCompact(true);
+            accDelta = 0;
+          }
+          // Scroll up >= 22px -> expand back to full pill with labels
+          else if (dir === -1 && accDelta <= -22 && navCompact) {
+            setNavCompact(false);
+            accDelta = 0;
+          }
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
 
     function syncSegmentedGliders(root = document, instant = false) {
       root.querySelectorAll('.seg-control').forEach((ctrl) => {
@@ -1838,6 +2043,7 @@ async function syncStateFromSupabase(isInitial = false) {
 
     const TAB_TITLES = { home: '홈', report: '리포트', guide: '완모 가이드', all: '전체' };
     function switchTab(tab) {
+      if (navCompact) setNavCompact(false);
       if (currentTab === tab) return;
       haptic('select'); currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -1997,7 +2203,7 @@ async function syncStateFromSupabase(isInitial = false) {
         }
       });
 
-      const filtered = [...sortedAsc].reverse().filter((r) => tlFilter === 'all' || (tlFilter === 'feed' && r.isFeed) || (tlFilter === 'diaper' && (r.pee || r.poop)) || (tlFilter === 'pump' && r.pumpMl > 0) || (tlFilter === 'bath' && r.bath));
+      const filtered = sortedAsc.filter((r) => tlFilter === 'all' || (tlFilter === 'feed' && r.isFeed) || (tlFilter === 'diaper' && (r.pee || r.poop)) || (tlFilter === 'pump' && r.pumpMl > 0) || (tlFilter === 'bath' && r.bath));
       document.getElementById('tlCountBadge').textContent = `${filtered.length}건`;
       const listEl = document.getElementById('timelineList');
       if (!filtered.length) { listEl.innerHTML = `<div class="empty-state">아직 기록이 없어요</div>`; return; }
@@ -2024,20 +2230,53 @@ async function syncStateFromSupabase(isInitial = false) {
     }
 
     document.querySelectorAll('#tlFilters .chip').forEach((c) => c.addEventListener('click', () => { haptic('select'); tlFilter = c.dataset.filter; document.querySelectorAll('#tlFilters .chip').forEach((x) => x.classList.toggle('active', x === c)); renderHome(); }));
+    function focusTimerSideSelector() {
+      const acc = document.getElementById('timerAccordion');
+      const toggleBtn = document.getElementById('btnToggleTimer');
+      if (acc && !acc.classList.contains('open')) {
+        acc.classList.add('open');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+      const sideRow = document.getElementById('timerSideRow');
+      if (sideRow) {
+        sideRow.classList.remove('side-focus-pulse');
+        void sideRow.offsetWidth;
+        sideRow.classList.add('side-focus-pulse');
+      }
+    }
+
     document.querySelectorAll('.quick-btn').forEach((btn) => btn.addEventListener('click', () => {
       const q = btn.dataset.quick;
-      if (q === 'pee' || q === 'poop' || q === 'bath') {
-        haptic('success');
-        const rec = { id: uid(), date: selectedDate, time: localTimeStr(), isFeed: false, side: '', duration: 0, leftMin: 0, rightMin: 0, pee: q === 'pee', poop: q === 'poop', bath: q === 'bath', pumpMl: 0, note: '' };
-        state.records.push(rec); saveState(); dbUpsertRecords([rec]); renderHome();
-        showToast('기록했어요', () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); dbDeleteRecord(rec.id); renderHome(); });
-      } else if (q === 'pump') openRecordSheet(null, { isFeed: false, pumpMl: 60 });
-      else openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 });
+      if (q === 'feed') {
+        haptic('medium');
+        const { total } = getTimerCurrentSplits();
+        if (!state.timer.running) {
+          if (total <= 0) state.timer.side = getNextRecommendedSide();
+          state.timer.running = true;
+          state.timer.startedAt = Date.now();
+          saveState();
+          updateTimerUI();
+          startTimerLoop();
+          showToast(`${state.timer.side === 'L' ? '왼쪽' : '오른쪽'} 수유 타이머를 시작했어요`);
+        } else {
+          showToast(`현재 ${state.timer.side === 'L' ? '왼쪽' : '오른쪽'} 수유 측정 중이에요`);
+        }
+        focusTimerSideSelector();
+      } else if (q === 'pee' || q === 'poop' || q === 'bath') {
+        haptic('light');
+        openRecordSheet(null, { isFeed: false, pee: q === 'pee', poop: q === 'poop', bath: q === 'bath' });
+      } else if (q === 'pump') {
+        haptic('light');
+        openRecordSheet(null, { isFeed: false, pumpMl: 60 });
+      } else {
+        haptic('light');
+        openRecordSheet(null, { isFeed: true, side: getNextRecommendedSide(), duration: 15 });
+      }
     }));
 
     function openRecordSheet(rec, preset = {}) {
       const isEdit = Boolean(rec);
-      const d = rec ? { ...rec } : { id: uid(), date: preset.date || selectedDate, time: preset.time || localTimeStr(), isFeed: preset.isFeed ?? true, side: preset.side || (preset.isFeed ? getNextRecommendedSide() : ''), duration: preset.duration ?? 0, leftMin: 0, rightMin: 0, pee: Boolean(preset.pee), poop: Boolean(preset.poop), bath: Boolean(preset.bath), pumpMl: preset.pumpMl ?? 0, note: '' };
+      const d = rec ? { ...rec } : { id: uid(), date: preset.date || selectedDate, time: preset.time || localTimeStr(), isFeed: preset.isFeed ?? true, side: preset.side || (preset.isFeed ? getNextRecommendedSide() : ''), duration: preset.duration ?? 0, leftMin: preset.leftMin || 0, rightMin: preset.rightMin || 0, pee: Boolean(preset.pee), poop: Boolean(preset.poop), bath: Boolean(preset.bath), pumpMl: preset.pumpMl ?? 0, note: '' };
       openSheet(isEdit ? '기록 수정' : '기록 추가', `
         <div class="field-row-2 field"><div><label>날짜</label><input type="date" class="input tnum" id="shDate" value="${esc(d.date)}" /></div><div><label>시간</label><input type="time" class="input tnum" id="shTime" value="${esc(d.time)}" /></div></div>
         <div class="field"><label>수유 방향</label><div class="seg-control" id="shSideCtrl"><button class="seg-btn ${!d.isFeed ? 'active' : ''}" data-s="">없음</button><button class="seg-btn side-l ${d.isFeed && d.side === 'L' ? 'active' : ''}" data-s="L">왼쪽</button><button class="seg-btn side-r ${d.isFeed && d.side === 'R' ? 'active' : ''}" data-s="R">오른쪽</button><button class="seg-btn ${d.isFeed && d.side === 'B' ? 'active' : ''}" data-s="B">양쪽</button></div></div>
@@ -2057,9 +2296,11 @@ async function syncStateFromSupabase(isInitial = false) {
       document.getElementById('shSave').onclick = () => {
         const dur = Math.max(0, Number(document.getElementById('shDur').value) || 0), pump = Math.max(0, Number(document.getElementById('shPump').value) || 0), isFeed = Boolean(side);
         if (!isFeed && !pee && !poop && !bath && pump <= 0) { showToast('내용을 입력하세요'); return; }
-        const saved = { id: d.id, date: document.getElementById('shDate').value || selectedDate, time: document.getElementById('shTime').value || localTimeStr(), isFeed, side, duration: isFeed ? dur : 0, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl: pump, note: document.getElementById('shNote').value.trim() };
+        const keepSplits = isFeed && side === 'B' && (d.leftMin > 0 || d.rightMin > 0);
+        const saved = { id: d.id, date: document.getElementById('shDate').value || selectedDate, time: document.getElementById('shTime').value || localTimeStr(), isFeed, side, duration: isFeed ? dur : 0, leftMin: keepSplits ? d.leftMin : 0, rightMin: keepSplits ? d.rightMin : 0, pee, poop, bath, pumpMl: pump, note: document.getElementById('shNote').value.trim() };
         if (isEdit) { const idx = state.records.findIndex((x) => x.id === d.id); if (idx >= 0) state.records[idx] = saved; }
         else state.records.push(saved);
+        if (typeof preset.onSaved === 'function') preset.onSaved();
         setSelectedDate(saved.date); saveState(); dbUpsertRecords([saved]); closeSheet(); haptic('success'); showToast('저장했어요');
       };
       if (isEdit) document.getElementById('shDelete').onclick = () => { state.records = state.records.filter((x) => x.id !== rec.id); saveState(); dbDeleteRecord(rec.id); closeSheet(); renderCurrent(); showToast('삭제했어요'); };
@@ -2078,7 +2319,7 @@ async function syncStateFromSupabase(isInitial = false) {
       document.getElementById('timerSideL').classList.toggle('active', state.timer.side === 'L');
       document.getElementById('timerSideR').classList.toggle('active', state.timer.side !== 'L');
       document.getElementById('btnTimerPlay').textContent = state.timer.running ? '일시정지' : (total > 0 ? '계속' : '시작');
-      document.getElementById('timerHint').textContent = state.timer.running ? `${state.timer.side === 'L' ? '왼쪽' : '오른쪽'} 수유 측정 중` : (total > 0 ? '일시정지됨 · 저장 가능' : '탭하여 타이머 열기');
+      document.getElementById('timerHint').textContent = state.timer.running ? `${state.timer.side === 'L' ? '왼쪽' : '오른쪽'} 수유 측정 중` : (total > 0 ? '일시정지됨 · 저장 가능' : '탭하여 타이머 및 빠른 기록 열기');
       const badge = document.getElementById('timerLiveBadge');
       badge.classList.toggle('hidden', !(state.timer.running || total >= 1)); badge.textContent = fmtClock(total);
     }
@@ -2096,13 +2337,23 @@ async function syncStateFromSupabase(isInitial = false) {
     document.getElementById('btnTimerReset').addEventListener('click', () => { haptic('rigid'); state.timer = { running: false, side: getNextRecommendedSide(), startedAt: null, leftSec: 0, rightSec: 0 }; saveState(); updateTimerUI(); startTimerLoop(); });
     document.getElementById('btnTimerSave').addEventListener('click', () => {
       const { l, r, total } = getTimerCurrentSplits(); if (total < 10) { showToast('10초 이상 측정 후 저장하세요'); return; }
+      if (state.timer.running) { commitRunningTime(); state.timer.running = false; state.timer.startedAt = null; saveState(); updateTimerUI(); startTimerLoop(); }
       const lMin = Math.round(l / 60), rMin = Math.round(r / 60);
       const side = (lMin > 0 && rMin > 0) ? 'B' : (r > l ? 'R' : 'L');
       const dur = Math.max(1, Math.round(total / 60));
-      const timerRec = { id: uid(), date: selectedDate, time: localTimeStr(), isFeed: true, side, duration: dur, leftMin: lMin, rightMin: rMin, pee: false, poop: false, bath: false, pumpMl: 0, note: '' };
-      state.records.push(timerRec);
-      state.timer = { running: false, side: (r > l ? 'L' : 'R'), startedAt: null, leftSec: 0, rightSec: 0 };
-      saveState(); dbUpsertRecords([timerRec]); updateTimerUI(); startTimerLoop(); renderHome(); haptic('success'); showToast('수유 기록했어요');
+      openRecordSheet(null, {
+        date: selectedDate,
+        time: localTimeStr(),
+        isFeed: true,
+        side,
+        duration: dur,
+        leftMin: lMin,
+        rightMin: rMin,
+        onSaved: () => {
+          state.timer = { running: false, side: (r > l ? 'L' : 'R'), startedAt: null, leftSec: 0, rightSec: 0 };
+          saveState(); updateTimerUI(); startTimerLoop();
+        }
+      });
     });
 
     /* Whiteboard OCR & Bulk */
@@ -2126,32 +2377,121 @@ async function syncStateFromSupabase(isInitial = false) {
       reader.readAsDataURL(file); e.target.value = '';
     });
     document.getElementById('btnWbClear').addEventListener('click', () => { wbImageDataUrl = ''; document.getElementById('wbPreviewBar').classList.add('hidden'); });
+    async function callGeminiVisionWithFallback(base64, mimeType, prompt) {
+      const models = Array.from(new Set([
+        state.selectedModel || DEFAULT_MODELS[0],
+        ...DEFAULT_MODELS
+      ]));
+      let lastErr = null;
+
+      for (const model of models) {
+        const controller = new AbortController();
+        const timerId = setTimeout(() => controller.abort(), 18000);
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.customApiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller.signal,
+              body: JSON.stringify({
+                generationConfig: {
+                  temperature: 0.1,
+                  responseMimeType: 'application/json'
+                },
+                contents: [{
+                  parts: [
+                    { text: prompt },
+                    { inline_data: { mime_type: mimeType, data: base64 } }
+                  ]
+                }]
+              })
+            }
+          );
+          clearTimeout(timerId);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+
+          const raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+          const cleaned = raw.replace(/```json|```/gi, '').trim();
+          const match = cleaned.match(/\[[\s\S]*\]/);
+          const parsed = JSON.parse(match ? match[0] : cleaned);
+          const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+          if (!items.length) throw new Error('빈 인식 결과');
+          return items;
+        } catch (err) {
+          clearTimeout(timerId);
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('인식 실패');
+    }
+
+    function sanitizeOcrItem(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const note = String(raw.note || '').trim();
+      const rawSide = String(raw.side || '').trim().toUpperCase();
+      let side = ['L', 'R', 'B'].includes(rawSide) ? rawSide : '';
+      let duration = Math.max(0, Number(raw.duration) || 0);
+      let isFeed = Boolean(raw.isFeed || side || duration > 0);
+      if (!side && duration <= 0) {
+        isFeed = false;
+        side = '';
+        duration = 0;
+      }
+      const pee = Boolean(raw.pee || /(^|\s|\+)(쉬|소변)(\s|$|\+)/.test(note));
+      const poop = Boolean(raw.poop || /(^|\s|\+)(똥|대변)(\s|$|\+)/.test(note));
+      const bath = Boolean(raw.bath || /(목욕|샤워|목(?!요일))/.test(note));
+      const pumpMl = Math.max(0, Number(raw.pumpMl) || 0);
+      const celsius = Number(raw.celsius) || 0;
+      return {
+        time: String(raw.time || '00:00'),
+        isFeed,
+        side: isFeed ? (side || 'L') : '',
+        duration: isFeed ? duration : 0,
+        pee,
+        poop,
+        bath,
+        pumpMl,
+        celsius,
+        note
+      };
+    }
+
     document.getElementById('btnWbAnalyze').addEventListener('click', async () => {
       if (!wbImageDataUrl) return;
       if (!state.customApiKey) { openApiSettingsSheet(); showToast('API 키를 먼저 설정하세요'); return; }
       const btn = document.getElementById('btnWbAnalyze'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
       try {
         const base64 = wbImageDataUrl.split(',')[1];
-        const prompt = `육아 화이트보드 사진에서 시간별 수유·배변·유축·목욕·체온 기록을 추출해 JSON 배열로만 응답하세요. 형식: [{"time":"HH:MM","side":"L|R|B|","duration":15,"pee":false,"poop":false,"bath":false,"pumpMl":0,"celsius":0,"note":""}]`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.selectedModel || DEFAULT_MODELS[0])}:generateContent?key=${encodeURIComponent(state.customApiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: wbImageMime, data: base64 } }] }] })
-        });
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-        const match = raw.match(/\[[\s\S]*\]/);
-        if (!match) throw new Error('파싱 실패');
-        const items = JSON.parse(match[0]);
-        if (!Array.isArray(items) || !items.length) throw new Error('항목 없음');
+        const prompt = [
+          '육아 화이트보드 사진에서 시간별 기록을 빠짐없이 추출해 JSON 배열로만 응답하세요.',
+          '규칙:',
+          '1) 수유가 없는 줄(예: "11:40 쉬", "15:07 똥", "21:00 목욕", "21:00 목")은 반드시 side:"", isFeed:false, duration:0으로 둡니다. 절대 임의로 "L"이나 "R"을 넣지 마세요.',
+          '2) (왼)/왼/왼쪽 -> side:"L", (오)/오/오른쪽 -> side:"R", (양)/양/양쪽 -> side:"B", isFeed:true.',
+          '3) 쉬/소변 -> pee:true, 똥/대변 -> poop:true, 목욕/샤워/목 -> bath:true.',
+          '4) "+"로 연결된 복합 줄(예: "01:11 8분(오) + 똥", "19:30 목욕 + 쉬")은 한 객체에 모든 항목을 함께 true/수치로 반영합니다.',
+          '형식: [{"time":"HH:MM","isFeed":false,"side":"","duration":0,"pee":false,"poop":false,"bath":false,"pumpMl":0,"celsius":0,"note":""}]'
+        ].join('\n');
+        const rawItems = await callGeminiVisionWithFallback(base64, wbImageMime, prompt);
+        const items = rawItems.map(sanitizeOcrItem).filter(Boolean);
+        if (!items.length) throw new Error('항목 없음');
         openOcrConfirmSheet(items);
-      } catch (err) { showToast('사진 인식에 실패했어요'); }
+      } catch (err) { showToast('사진 인식 실패 · 잠시 후 다시 시도하세요'); }
       finally { btn.disabled = false; btn.textContent = 'AI 분석'; }
     });
 
     function openOcrConfirmSheet(items) {
       openSheet(`인식 결과 (${items.length}건)`, `
         ${items.map((it, idx) => {
-          const label = Number(it.celsius) >= 34 ? `체온 ${it.celsius}℃` : `${it.side ? (it.side === 'L' ? '왼쪽' : it.side === 'R' ? '오른쪽' : '양쪽') + ' ' + (it.duration || 0) + '분 ' : ''}${it.pee ? '소변 ' : ''}${it.poop ? '대변 ' : ''}${it.pumpMl ? '유축 ' + it.pumpMl + 'ml ' : ''}${it.bath ? '목욕' : ''}`.trim() || '기록';
+          const parts = [];
+          if (Number(it.celsius) >= 34) parts.push(`체온 ${it.celsius}℃`);
+          if (it.isFeed && it.side) parts.push(`${it.side === 'L' ? '왼쪽' : it.side === 'R' ? '오른쪽' : '양쪽'} ${it.duration || 0}분`);
+          if (it.pee) parts.push('소변');
+          if (it.poop) parts.push('대변');
+          if (it.pumpMl) parts.push(`유축 ${it.pumpMl}ml`);
+          if (it.bath) parts.push('목욕');
+          const label = parts.join(' · ') || '기록';
           return `<label class="ocr-row"><input type="checkbox" class="ocr-check" data-oidx="${idx}" checked /><span class="tnum" style="font-weight:800;width:48px">${esc(it.time || '00:00')}</span><span style="font-size:0.86rem;font-weight:700">${esc(label)}</span></label>`;
         }).join('')}
         <div class="sheet-actions"><button class="btn btn-primary btn-block" id="btnOcrApply">선택 항목 저장</button></div>
@@ -2165,7 +2505,7 @@ async function syncStateFromSupabase(isInitial = false) {
             state.temps.push({ id: uid(), date: selectedDate, time, celsius: Math.round(Number(it.celsius) * 10) / 10, site: '귀', memo: String(it.note || '') });
             added++;
           } else {
-            const rec = normalizeRecord({ date: selectedDate, time, side: it.side, duration: it.duration, pee: it.pee, poop: it.poop, bath: it.bath, pumpMl: it.pumpMl, note: it.note });
+            const rec = normalizeRecord({ date: selectedDate, time, isFeed: it.isFeed, side: it.side, duration: it.duration, pee: it.pee, poop: it.poop, bath: it.bath, pumpMl: it.pumpMl, note: it.note });
             if (rec) { state.records.push(rec); addedRecs.push(rec); added++; }
           }
         });
@@ -2183,11 +2523,15 @@ async function syncStateFromSupabase(isInitial = false) {
           const tm = line.match(/(\d{1,2}):(\d{2})/), time = tm ? `${pad(tm[1])}:${pad(tm[2])}` : localTimeStr();
           const cMatch = line.match(/(3[4-9]\.\d|4[0-2]\.\d)/);
           if (cMatch && /체온|열|℃/.test(line)) { state.temps.push({ id: uid(), date: selectedDate, time, celsius: Number(cMatch[1]), site: '귀', memo: '' }); added++; continue; }
-          const side = /양/.test(line) ? 'B' : (/오/.test(line) ? 'R' : (/왼/.test(line) ? 'L' : ''));
+          const side = /\(양\)|양쪽|양/.test(line) ? 'B' : (/\(오\)|오른쪽|오(?![전후])/.test(line) ? 'R' : (/\(왼\)|왼쪽|왼/.test(line) ? 'L' : ''));
           const dur = Number((line.match(/(\d+)\s*분/) || [])[1] || 0);
           const pumpMl = Number((line.match(/(\d+)\s*ml/i) || [])[1] || 0);
-          const pee = /소변|소/.test(line), poop = /대변|대|똥/.test(line), bath = /목욕/.test(line);
-          if (side || dur || pumpMl || pee || poop || bath) { const bRec = { id: uid(), date: selectedDate, time, isFeed: Boolean(side || dur), side: side || 'L', duration: dur, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' }; state.records.push(bRec); addedRecs.push(bRec); added++; }
+          const pee = /소변|소|쉬/.test(line), poop = /대변|똥/.test(line), bath = /목욕|샤워/.test(line);
+          const isFeed = Boolean(side || dur > 0);
+          if (isFeed || pumpMl || pee || poop || bath) {
+            const bRec = { id: uid(), date: selectedDate, time, isFeed, side: isFeed ? (side || 'L') : '', duration: isFeed ? dur : 0, leftMin: 0, rightMin: 0, pee, poop, bath, pumpMl, note: '' };
+            state.records.push(bRec); addedRecs.push(bRec); added++;
+          }
         }
         saveState(); if (addedRecs.length) dbUpsertRecords(addedRecs); dbUpsertState(); closeSheet(); renderCurrent(); showToast(`${added}건 추가했어요`);
       };
@@ -2945,11 +3289,74 @@ async function syncStateFromSupabase(isInitial = false) {
       }).join('')}</svg>`;
     }
 
+    function getDayBalanceStats(dateStr) {
+      let lMin = 0, rMin = 0, lCnt = 0, rCnt = 0, bCnt = 0;
+      state.records.forEach((r) => {
+        if (r.date !== dateStr || !r.isFeed) return;
+        if (r.side === 'L') {
+          lMin += r.duration || 1;
+          lCnt += 1;
+        } else if (r.side === 'R') {
+          rMin += r.duration || 1;
+          rCnt += 1;
+        } else {
+          lMin += (r.leftMin || r.duration / 2 || 1);
+          rMin += (r.rightMin || r.duration / 2 || 1);
+          bCnt += 1;
+        }
+      });
+      const total = lMin + rMin;
+      const feedTotal = lCnt + rCnt + bCnt;
+      const lPct = total ? Math.round((lMin / total) * 100) : 50;
+      const rPct = total ? 100 - lPct : 50;
+      return { dateStr, lMin, rMin, total, lCnt, rCnt, bCnt, feedTotal, lPct, rPct };
+    }
+
+    function openDailyBalanceSheet() {
+      const days = getLastNDates(7, selectedDate).reverse();
+      const bal7 = get7DayBalance(selectedDate);
+      const rowsHtml = days.map((d) => {
+        const b = getDayBalanceStats(d);
+        const isSel = d === selectedDate;
+        const diff = Math.abs(b.lPct - 50);
+        const statusBadge = !b.total
+          ? '<span class="badge gray">기록 없음</span>'
+          : (diff >= 20 ? '<span class="badge amber">편중</span>' : '<span class="badge green">균형</span>');
+        const barHtml = b.total
+          ? `<div class="balance-mini-bar"><div class="balance-l" style="width:${b.lPct}%"></div><div class="balance-r" style="width:${b.rPct}%"></div></div>
+             <div class="balance-daily-sub tnum">
+               <span style="color:var(--teal)">왼 ${b.lPct}% · ${Math.round(b.lMin)}분 (${b.lCnt}회${b.bCnt ? `+양${b.bCnt}` : ''})</span>
+               <span style="color:var(--blue)">오 ${b.rPct}% · ${Math.round(b.rMin)}분 (${b.rCnt}회${b.bCnt ? `+양${b.bCnt}` : ''})</span>
+             </div>`
+          : `<div class="balance-daily-sub">수유 기록이 없어요</div>`;
+        return `<div class="balance-daily-row" style="${isSel ? 'outline:1.5px solid var(--blue);' : ''}">
+          <div class="balance-daily-top tnum">
+            <span>${fmtHeaderDate(d)}${isSel ? ' · 기준일' : ''}</span>
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:0.76rem;color:var(--text-3)">총 ${b.feedTotal}회</span>${statusBadge}</div>
+          </div>
+          ${barHtml}
+        </div>`;
+      }).join('');
+
+      openSheet('일자별 좌우 수유 균형', `
+        <div class="sheet-kv-grid">
+          <div class="sheet-kv"><div class="sheet-kv-l">7일 왼쪽</div><div class="sheet-kv-v tnum" style="color:var(--teal)">${bal7.total ? `${bal7.lPct}% (${Math.round(bal7.lMin)}분)` : '-'}</div></div>
+          <div class="sheet-kv"><div class="sheet-kv-l">7일 오른쪽</div><div class="sheet-kv-v tnum" style="color:var(--blue)">${bal7.total ? `${bal7.rPct}% (${Math.round(bal7.rMin)}분)` : '-'}</div></div>
+          <div class="sheet-kv"><div class="sheet-kv-l">다음 권장</div><div class="sheet-kv-v">${getNextRecommendedSide() === 'L' ? '왼쪽' : '오른쪽'}</div></div>
+        </div>
+        ${rowsHtml}
+      `, { expanded: true });
+    }
+
     function renderReportBalance() {
       const bal = get7DayBalance(selectedDate);
       const tag = document.getElementById('repBalanceTag');
       tag.classList.toggle('hidden', !(bal.total > 0 && Math.abs(bal.lPct - 50) >= 15));
-      document.getElementById('balanceArea').innerHTML = bal.total ? `<div class="balance-bar"><div class="balance-l" style="width:${bal.lPct}%"></div><div class="balance-r" style="width:${bal.rPct}%"></div></div><div class="balance-labels tnum"><span style="color:var(--teal)">왼쪽 ${bal.lPct}% (${Math.round(bal.lMin)}분)</span><span style="color:var(--blue)">오른쪽 ${bal.rPct}% (${Math.round(bal.rMin)}분)</span></div>` : '<div class="empty-state">최근 7일 수유 기록이 없어요</div>';
+      document.getElementById('balanceArea').innerHTML = bal.total
+        ? `<div class="balance-bar"><div class="balance-l" style="width:${bal.lPct}%"></div><div class="balance-r" style="width:${bal.rPct}%"></div></div><div class="balance-labels tnum"><span style="color:var(--teal)">왼쪽 ${bal.lPct}% (${Math.round(bal.lMin)}분)</span><span style="color:var(--blue)">오른쪽 ${bal.rPct}% (${Math.round(bal.rMin)}분)</span></div>`
+        : '<div class="empty-state">최근 7일 수유 기록이 없어요</div>';
+      const cardEl = document.getElementById('cardBalance7');
+      if (cardEl) cardEl.onclick = () => { haptic('light'); openDailyBalanceSheet(); };
     }
 
     /* PNG Export / Share */
