@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA5ZDgzYTcxNGU3YTFmNDk2MDAwNjYzZDA4ZmIyMzJlZDA3ZjU1NGEzY2UzYzE5MTkSCxIHENS1msyiFhgB%26filename%3Dindex-v13_5.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.PUKd0URXs5sFVs0eiE9wKQ&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA0OTBkMTU2ZDVjMTlhMGZkMDAwNjYzZDBiZTc0MWJmNjA3ZjU0YWM0YjUwZDc2OWQSCxIHENS1msyiFhgB%26filename%3Dindex-v13_6.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.PUKd0URXs5sFVs0eiE9wKQ&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -39,9 +39,10 @@
       --r-box: 16px;
       --r-btn: 14px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring-snappy: cubic-bezier(0.28, 1.32, 0.45, 1);
-      --spring-bouncy: cubic-bezier(0.34, 1.52, 0.56, 1);
+      --spring-snappy: cubic-bezier(0.22, 1.24, 0.36, 1);
+      --spring-bouncy: cubic-bezier(0.28, 1.42, 0.44, 1);
       --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-rebound: cubic-bezier(0.2, 1.18, 0.32, 1);
       --glass-bg: rgba(242, 244, 246, 0.74);
       --glass-nav: rgba(255, 255, 255, 0.62);
       --glass-nav-border: rgba(255, 255, 255, 0.78);
@@ -139,10 +140,16 @@
       position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
     }
 
-    .view { display: none; padding: 8px 16px 22px; will-change: transform, opacity; }
-    .view.active { display: block; animation: viewIn 0.34s var(--spring-sheet) both; }
+    .view {
+      display: none;
+      padding: 8px 16px 22px;
+      touch-action: pan-y;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .view.active { display: block; animation: viewIn 0.36s var(--spring-sheet) both; }
     @keyframes viewIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.988); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -604,10 +611,6 @@
       transition: width 0.2s var(--ease-out);
     }
     .ms-cat-title {
-      font-size: 0.78rem; font-weight: 800; color: var(--text-3);
-      margin: 12px 0 6px;
-    }
-    .ms-cat-title {
       font-size: 0.80rem; font-weight: 800; color: var(--text-3);
       margin: 16px 0 6px; letter-spacing: -0.01em;
     }
@@ -857,11 +860,13 @@
       border-radius: 30px 30px 0 0;
       max-height: 54dvh;
       display: flex; flex-direction: column;
-      transform: translate3d(0, 104%, 0) scale(0.98);
+      transform: translate3d(0, 104%, 0);
       transition: transform 0.44s var(--spring-sheet), max-height 0.42s var(--spring-sheet), border-radius 0.32s var(--ease-out);
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.14);
       padding-bottom: var(--safe-bot);
       will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     .app-frame {
       transition: transform 0.44s var(--spring-sheet), border-radius 0.44s var(--spring-sheet), filter 0.32s ease;
@@ -961,17 +966,37 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
-    .view.dragging-x { transition: none !important; }
-    .view.swipe-out-left { transform: translate3d(-44px, 0, 0) scale(0.97); opacity: 0; transition: transform 0.18s var(--ease-out), opacity 0.16s ease; }
-    .view.swipe-out-right { transform: translate3d(44px, 0, 0) scale(0.97); opacity: 0; transition: transform 0.18s var(--ease-out), opacity 0.16s ease; }
-    .view.swipe-in-from-right { animation: swipeInRight 0.34s var(--spring-snappy) both; }
-    .view.swipe-in-from-left { animation: swipeInLeft 0.34s var(--spring-snappy) both; }
+    .view.dragging-x {
+      animation: none !important;
+      transition: none !important;
+      will-change: transform, opacity;
+    }
+    .view.swipe-rebound {
+      animation: none !important;
+      transition: transform 0.42s var(--spring-rebound), opacity 0.28s var(--ease-out) !important;
+    }
+    .view.swipe-out-left {
+      animation: none !important;
+      transform: translate3d(-56px, 0, 0) scale(0.972) !important;
+      opacity: 0 !important;
+      transition: transform 0.17s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.15s ease !important;
+      pointer-events: none;
+    }
+    .view.swipe-out-right {
+      animation: none !important;
+      transform: translate3d(56px, 0, 0) scale(0.972) !important;
+      opacity: 0 !important;
+      transition: transform 0.17s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.15s ease !important;
+      pointer-events: none;
+    }
+    .view.swipe-in-from-right { animation: swipeInRight 0.38s var(--spring-snappy) both; }
+    .view.swipe-in-from-left { animation: swipeInLeft 0.38s var(--spring-snappy) both; }
     @keyframes swipeInRight {
-      from { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); }
+      from { opacity: 0; transform: translate3d(38px, 0, 0) scale(0.984); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes swipeInLeft {
-      from { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); }
+      from { opacity: 0; transform: translate3d(-38px, 0, 0) scale(0.984); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
   </style>
@@ -1797,7 +1822,7 @@ async function syncStateFromSupabase(isInitial = false) {
       const start = performance.now();
       const syncLoop = (now) => {
         updateNavPill(true);
-        if (now - start < 460) {
+        if (now - start < 480) {
           navMorphSyncRaf = requestAnimationFrame(syncLoop);
         } else {
           updateNavPill(false);
@@ -1806,12 +1831,13 @@ async function syncStateFromSupabase(isInitial = false) {
       navMorphSyncRaf = requestAnimationFrame(syncLoop);
     }
 
-    // Apple-style Scroll Direction & iOS Bounce Guard Controller
+    // Apple-style Scroll Direction & iOS Bounce Guard Controller (Hysteresis + Lock)
     (() => {
       let lastY = Math.max(0, window.scrollY || 0);
       let accDelta = 0;
       let lastDir = 0;
       let ticking = false;
+      let lastMorphTs = 0;
 
       const onScroll = () => {
         if (ticking) return;
@@ -1823,25 +1849,29 @@ async function syncStateFromSupabase(isInitial = false) {
             accDelta = 0;
             return;
           }
-          const curY = window.scrollY || 0;
+          const rawY = window.scrollY || 0;
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const curY = Math.max(0, Math.min(maxScroll, rawY));
 
           // Top / Bottom iOS rubber-band bounce protection
-          if (curY <= 24) {
-            if (navCompact) setNavCompact(false);
-            lastY = Math.max(0, curY);
+          if (curY <= 20) {
+            if (navCompact) {
+              setNavCompact(false);
+              lastMorphTs = performance.now();
+            }
+            lastY = curY;
             accDelta = 0;
             lastDir = 0;
             return;
           }
-          if (maxScroll > 0 && curY >= maxScroll - 12) {
+          if (maxScroll > 0 && rawY >= maxScroll - 8) {
             lastY = curY;
             return;
           }
 
           const dy = curY - lastY;
           lastY = curY;
-          if (Math.abs(dy) < 1) return;
+          if (Math.abs(dy) < 1.5) return;
 
           const dir = dy > 0 ? 1 : -1;
           if (dir !== lastDir) {
@@ -1850,15 +1880,20 @@ async function syncStateFromSupabase(isInitial = false) {
           }
           accDelta += dy;
 
-          // Scroll down >= 36px -> morph into compact 4-icon liquid glass pill
-          if (dir === 1 && accDelta >= 36 && curY > 72 && !navCompact) {
+          const now = performance.now();
+          if (now - lastMorphTs < 240) return;
+
+          // Scroll down >= 40px -> morph into compact 4-icon liquid glass pill
+          if (dir === 1 && accDelta >= 40 && curY > 80 && !navCompact) {
             setNavCompact(true);
             accDelta = 0;
+            lastMorphTs = now;
           }
-          // Scroll up >= 22px -> expand back to full pill with labels
-          else if (dir === -1 && accDelta <= -22 && navCompact) {
+          // Scroll up >= 26px -> expand back to full pill with labels
+          else if (dir === -1 && accDelta <= -26 && navCompact) {
             setNavCompact(false);
             accDelta = 0;
+            lastMorphTs = now;
           }
         });
       };
@@ -1899,22 +1934,26 @@ async function syncStateFromSupabase(isInitial = false) {
     }
     function hideToast() { document.getElementById('toastBar').classList.remove('show'); }
 
-    /* Apple Spring Sheet Controller with Rubber-Banding & Velocity Flick */
-    const backdrop = document.getElementById('sheetBackdrop'), sheetEl = document.getElementById('bottomSheet'), sheetTopBar = document.getElementById('sheetTopBar'), appFrameEl = document.querySelector('.app-frame');
-    let sheetOpenFlag = false, dragStartY = null, dragDeltaY = 0, dragLastY = 0, dragLastT = 0, dragVelY = 0, detentHapticFired = false;
+    /* Apple Spring Sheet Controller with Rubber-Banding, Velocity Flick & Scroll-Top Pull */
+    const backdrop = document.getElementById('sheetBackdrop'), sheetEl = document.getElementById('bottomSheet'), sheetTopBar = document.getElementById('sheetTopBar'), sheetBodyEl = document.getElementById('sheetBody'), appFrameEl = document.querySelector('.app-frame');
+    let sheetOpenFlag = false, dragStartY = null, dragDeltaY = 0, dragLastY = 0, dragLastT = 0, dragVelY = 0, detentHapticFired = false, sheetDragRaf = null, activeSheetPointerId = null;
     function openSheet(title, html, options = {}) {
       document.getElementById('sheetTitle').textContent = title;
-      const bodyEl = document.getElementById('sheetBody');
-      bodyEl.innerHTML = html; bodyEl.scrollTop = 0;
+      sheetBodyEl.innerHTML = html; sheetBodyEl.scrollTop = 0;
+      cancelAnimationFrame(sheetDragRaf);
+      dragStartY = null; activeSheetPointerId = null;
+      sheetEl.classList.remove('dragging');
       sheetEl.classList.toggle('expanded', Boolean(options.expanded));
       sheetEl.style.transform = ''; backdrop.classList.add('open'); sheetEl.classList.add('open');
       if (appFrameEl) appFrameEl.classList.add('sheet-bg-depth');
       haptic('medium');
-      requestAnimationFrame(() => syncSegmentedGliders(bodyEl, true));
+      requestAnimationFrame(() => syncSegmentedGliders(sheetBodyEl, true));
       if (!sheetOpenFlag) { sheetOpenFlag = true; try { history.pushState({ babySheet: true }, ''); } catch (e) {} }
     }
     function closeSheet(fromPopstate = false) {
       if (!sheetOpenFlag) return;
+      cancelAnimationFrame(sheetDragRaf);
+      dragStartY = null; activeSheetPointerId = null;
       sheetOpenFlag = false; sheetEl.classList.remove('dragging', 'open', 'expanded'); sheetEl.style.transform = ''; backdrop.classList.remove('open');
       if (appFrameEl) appFrameEl.classList.remove('sheet-bg-depth');
       if (!fromPopstate && history.state && history.state.babySheet) { try { history.back(); } catch (e) {} }
@@ -1922,21 +1961,22 @@ async function syncStateFromSupabase(isInitial = false) {
     window.addEventListener('popstate', () => { if (sheetOpenFlag) closeSheet(true); });
     backdrop.addEventListener('click', () => { haptic('select'); closeSheet(false); });
     document.getElementById('sheetCloseBtn').addEventListener('click', () => { haptic('select'); closeSheet(false); });
-    sheetTopBar.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      dragStartY = dragLastY = e.clientY;
+
+    function startSheetDrag(clientY, pointerId = null) {
+      dragStartY = dragLastY = clientY;
       dragLastT = performance.now();
       dragDeltaY = 0; dragVelY = 0; detentHapticFired = false;
+      activeSheetPointerId = pointerId;
       sheetEl.classList.add('dragging');
-      try { sheetTopBar.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    sheetTopBar.addEventListener('pointermove', (e) => {
+    }
+    function moveSheetDrag(clientY) {
       if (dragStartY === null) return;
       const now = performance.now();
       const dt = Math.max(1, now - dragLastT);
-      dragVelY = (e.clientY - dragLastY) / dt;
-      dragLastY = e.clientY; dragLastT = now;
-      const rawDy = e.clientY - dragStartY;
+      const instantVel = (clientY - dragLastY) / dt;
+      dragVelY = dragVelY * 0.35 + instantVel * 0.65;
+      dragLastY = clientY; dragLastT = now;
+      const rawDy = clientY - dragStartY;
       if (rawDy < 0) {
         // 위로 당길 때 iOS 러버밴드 저항 감쇠
         dragDeltaY = -Math.pow(Math.abs(rawDy), 0.68);
@@ -1945,25 +1985,73 @@ async function syncStateFromSupabase(isInitial = false) {
         }
       } else {
         dragDeltaY = rawDy;
-        if (rawDy > 68 && !detentHapticFired) {
+        if (rawDy > 72 && !detentHapticFired) {
           detentHapticFired = true; haptic('tick');
         }
       }
-      sheetEl.style.transform = `translate3d(0, ${dragDeltaY.toFixed(1)}px, 0)`;
-    });
+      cancelAnimationFrame(sheetDragRaf);
+      sheetDragRaf = requestAnimationFrame(() => {
+        if (dragStartY !== null) {
+          sheetEl.style.transform = `translate3d(0, ${dragDeltaY.toFixed(1)}px, 0)`;
+        }
+      });
+    }
     function endSheetDrag() {
       if (dragStartY === null) return;
+      cancelAnimationFrame(sheetDragRaf);
       sheetEl.classList.remove('dragging');
-      const shouldClose = dragDeltaY > 68 || dragVelY > 0.55;
+      const shouldClose = dragDeltaY > 72 || dragVelY > 0.52;
       const shouldExpand = dragDeltaY < -14 && !sheetEl.classList.contains('expanded');
-      dragStartY = null; dragDeltaY = 0; dragVelY = 0;
+      dragStartY = null; activeSheetPointerId = null; dragDeltaY = 0; dragVelY = 0;
       if (shouldClose) { haptic('select'); closeSheet(false); }
       else {
         if (shouldExpand) sheetEl.classList.add('expanded');
         sheetEl.style.transform = '';
       }
     }
-    sheetTopBar.addEventListener('pointerup', endSheetDrag); sheetTopBar.addEventListener('pointercancel', endSheetDrag);
+
+    sheetTopBar.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      startSheetDrag(e.clientY, e.pointerId);
+      try { sheetTopBar.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    sheetTopBar.addEventListener('pointermove', (e) => {
+      if (dragStartY === null || (activeSheetPointerId !== null && e.pointerId !== activeSheetPointerId)) return;
+      moveSheetDrag(e.clientY);
+    });
+    sheetTopBar.addEventListener('pointerup', endSheetDrag);
+    sheetTopBar.addEventListener('pointercancel', endSheetDrag);
+
+    // 시트 본문 최상단(scrollTop === 0)에서 아래로 당길 때도 자연스럽게 닫기 제스처 연동
+    (() => {
+      let bodyStartY = 0, bodyPulling = false;
+      sheetBodyEl.addEventListener('touchstart', (e) => {
+        if (!sheetOpenFlag || e.touches.length !== 1) { bodyPulling = false; return; }
+        if (e.target.closest('input, textarea, select')) { bodyPulling = false; return; }
+        bodyStartY = e.touches[0].clientY;
+        bodyPulling = sheetBodyEl.scrollTop <= 0;
+      }, { passive: true });
+      sheetBodyEl.addEventListener('touchmove', (e) => {
+        if (!bodyPulling || !e.touches.length) return;
+        const dy = e.touches[0].clientY - bodyStartY;
+        if (dragStartY === null) {
+          if (dy > 10 && sheetBodyEl.scrollTop <= 0) {
+            startSheetDrag(e.touches[0].clientY);
+          } else if (dy < -4) {
+            bodyPulling = false;
+          }
+        } else {
+          if (e.cancelable) e.preventDefault();
+          moveSheetDrag(e.touches[0].clientY);
+        }
+      }, { passive: false });
+      const finishBodyPull = () => {
+        bodyPulling = false;
+        if (dragStartY !== null && activeSheetPointerId === null) endSheetDrag();
+      };
+      sheetBodyEl.addEventListener('touchend', finishBodyPull, { passive: true });
+      sheetBodyEl.addEventListener('touchcancel', finishBodyPull, { passive: true });
+    })();
 
     function applyAppearance() {
       document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
@@ -2048,7 +2136,13 @@ async function syncStateFromSupabase(isInitial = false) {
       haptic('select'); currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
       updateNavPill(false);
-      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${tab}`));
+      isSwipingDate = false;
+      clearTimeout(swipeOutTimer);
+      clearTimeout(swipeInTimer);
+      document.querySelectorAll('.view').forEach((v) => {
+        resetViewMotionClasses(v);
+        v.classList.toggle('active', v.id === `view-${tab}`);
+      });
       document.getElementById('headerTitle').textContent = TAB_TITLES[tab] || '홈';
       document.getElementById('headerDateNav').classList.toggle('hidden', tab !== 'home' && tab !== 'report');
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2085,84 +2179,171 @@ async function syncStateFromSupabase(isInitial = false) {
       selectedDate = d; selectedVtlDate = d; selectedFeedDate = d; renderCurrent();
     }
 
+    let isSwipingDate = false;
+    let swipeOutTimer = null;
+    let swipeInTimer = null;
+
+    function resetViewMotionClasses(el) {
+      if (!el) return;
+      el.classList.remove('dragging-x', 'swipe-rebound', 'swipe-out-left', 'swipe-out-right', 'swipe-in-from-right', 'swipe-in-from-left');
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.willChange = '';
+    }
+
     function shiftSelectedDateWithSwipe(delta) {
+      if (isSwipingDate) return;
       const viewEl = document.getElementById(`view-${currentTab}`);
       const outCls = delta > 0 ? 'swipe-out-left' : 'swipe-out-right';
       const inCls = delta > 0 ? 'swipe-in-from-right' : 'swipe-in-from-left';
       haptic('rigid');
+      clearTimeout(swipeOutTimer);
+      clearTimeout(swipeInTimer);
       if (viewEl) {
-        viewEl.style.transform = '';
-        viewEl.style.opacity = '';
-        viewEl.classList.remove('dragging-x', 'swipe-in-from-right', 'swipe-in-from-left');
+        isSwipingDate = true;
+        viewEl.classList.remove('dragging-x', 'swipe-rebound', 'swipe-in-from-right', 'swipe-in-from-left');
         viewEl.classList.add(outCls);
-        setTimeout(() => {
+        swipeOutTimer = setTimeout(() => {
           setSelectedDate(addDays(selectedDate, delta));
+          viewEl.style.transform = '';
+          viewEl.style.opacity = '';
           viewEl.classList.remove('swipe-out-left', 'swipe-out-right');
+          void viewEl.offsetWidth;
           viewEl.classList.add(inCls);
-          setTimeout(() => viewEl.classList.remove(inCls), 360);
-        }, 125);
+          swipeInTimer = setTimeout(() => {
+            resetViewMotionClasses(viewEl);
+            isSwipingDate = false;
+          }, 390);
+        }, 145);
       } else {
         setSelectedDate(addDays(selectedDate, delta));
       }
     }
 
-    /* 120Hz Interactive Finger-Tracking Date Swipe with Threshold Detent */
+    /* 120Hz Interactive Finger-Tracking Date Swipe with Axis-Lock, Edge Guard & Spring Rebound */
     (() => {
-      let sx = 0, sy = 0, lastX = 0, lastT = 0, vx = 0, tracking = false, lockedX = false, thresholdDetent = false;
+      let sx = 0, sy = 0, lastX = 0, lastT = 0, vx = 0;
+      let tracking = false, lockedX = false, thresholdDetent = false;
+      let swipeRaf = null, reboundTimer = null, suppressClickUntil = 0;
+
+      // 가로 스와이프 직후 의도치 않은 카드/버튼 오탭 방지
+      document.addEventListener('click', (e) => {
+        if (performance.now() < suppressClickUntil) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
       const targets = ['view-home', 'view-report'].map((id) => document.getElementById(id)).filter(Boolean);
       targets.forEach((el) => {
         el.addEventListener('touchstart', (e) => {
-          if (sheetOpenFlag || e.touches.length !== 1) { tracking = false; return; }
-          if (e.target.closest('input, textarea, select, .chip-row, .sheet.open, .guide-table-wrap')) { tracking = false; return; }
-          sx = lastX = e.touches[0].clientX;
-          sy = e.touches[0].clientY;
+          if (sheetOpenFlag || isSwipingDate || e.touches.length !== 1) {
+            tracking = false;
+            return;
+          }
+          const t0 = e.touches[0];
+          // iOS Safari 좌/우 화면 엣지 제스처(뒤로가기) 영역 22px 보호
+          if (t0.clientX <= 22 || t0.clientX >= window.innerWidth - 22) {
+            tracking = false;
+            return;
+          }
+          if (e.target.closest('input, textarea, select, .chip-row, .clock-legend-row, .sheet.open, .guide-table-wrap, .clock-popover')) {
+            tracking = false;
+            return;
+          }
+          clearTimeout(reboundTimer);
+          cancelAnimationFrame(swipeRaf);
+          sx = lastX = t0.clientX;
+          sy = t0.clientY;
           lastT = performance.now();
           vx = 0; tracking = true; lockedX = false; thresholdDetent = false;
         }, { passive: true });
+
         el.addEventListener('touchmove', (e) => {
-          if (!tracking || !e.touches.length) return;
+          if (!tracking) return;
+          if (e.touches.length !== 1 || sheetOpenFlag || isSwipingDate) {
+            tracking = false;
+            if (lockedX) {
+              lockedX = false;
+              resetViewMotionClasses(el);
+            }
+            return;
+          }
           const cx = e.touches[0].clientX;
           const cy = e.touches[0].clientY;
           const dx = cx - sx;
           const dy = cy - sy;
+
           if (!lockedX) {
-            if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { tracking = false; return; }
-            if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            // 세로 스크롤 의도가 먼저 감지되면 즉시 가로 스와이프 포기
+            if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx) * 0.95) {
+              tracking = false;
+              return;
+            }
+            // 명확한 가로 이동(16px 초과 및 기울기 1.35배 이상)일 때만 축 고정
+            if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.35) {
               lockedX = true;
+              el.classList.remove('swipe-rebound', 'swipe-in-from-right', 'swipe-in-from-left');
               el.classList.add('dragging-x');
-            } else return;
+            } else {
+              return;
+            }
           }
+
+          if (e.cancelable) e.preventDefault();
+
           const now = performance.now();
-          vx = (cx - lastX) / Math.max(1, now - lastT);
+          const dt = Math.max(1, now - lastT);
+          const instantVx = (cx - lastX) / dt;
+          vx = vx * 0.35 + instantVx * 0.65;
           lastX = cx; lastT = now;
+
           // Apple 러버밴드 댐핑 곡선
-          const dampX = Math.sign(dx) * Math.min(88, Math.pow(Math.abs(dx), 0.84));
-          el.style.transform = `translate3d(${dampX.toFixed(1)}px, 0, 0)`;
-          el.style.opacity = String(Math.max(0.55, 1 - Math.abs(dampX) / 220));
-          if (Math.abs(dx) >= 62 && !thresholdDetent) {
+          const dampX = Math.sign(dx) * Math.min(92, Math.pow(Math.abs(dx), 0.84));
+          const nextOpacity = Math.max(0.58, 1 - Math.abs(dampX) / 240);
+
+          if (Math.abs(dx) >= 64 && !thresholdDetent) {
             thresholdDetent = true;
             haptic('tick');
           } else if (Math.abs(dx) < 52 && thresholdDetent) {
             thresholdDetent = false;
           }
-        }, { passive: true });
+
+          cancelAnimationFrame(swipeRaf);
+          swipeRaf = requestAnimationFrame(() => {
+            if (!lockedX) return;
+            el.style.transform = `translate3d(${dampX.toFixed(1)}px, 0, 0)`;
+            el.style.opacity = nextOpacity.toFixed(3);
+          });
+        }, { passive: false });
+
         const finishTouch = (e) => {
           if (!tracking) return;
           tracking = false;
+          cancelAnimationFrame(swipeRaf);
           if (!lockedX) return;
           lockedX = false;
+          suppressClickUntil = performance.now() + 260;
+
           const endX = e.changedTouches?.[0]?.clientX ?? lastX;
           const dx = endX - sx;
-          if (Math.abs(dx) >= 62 || Math.abs(vx) > 0.45) {
+          const passedDist = Math.abs(dx) >= 64;
+          const passedFlick = Math.abs(dx) >= 34 && Math.abs(vx) > 0.42 && Math.sign(dx) === Math.sign(vx);
+
+          if (passedDist || passedFlick) {
             shiftSelectedDateWithSwipe(dx < 0 ? 1 : -1);
           } else {
             el.classList.remove('dragging-x');
-            el.style.transition = 'transform 0.36s var(--spring-snappy), opacity 0.24s ease';
-            el.style.transform = '';
-            el.style.opacity = '';
-            setTimeout(() => { el.style.transition = ''; }, 370);
+            void el.offsetWidth;
+            el.classList.add('swipe-rebound');
+            el.style.transform = 'translate3d(0, 0, 0)';
+            el.style.opacity = '1';
+            reboundTimer = setTimeout(() => {
+              resetViewMotionClasses(el);
+            }, 430);
           }
         };
+
         el.addEventListener('touchend', finishTouch, { passive: true });
         el.addEventListener('touchcancel', finishTouch, { passive: true });
       });
