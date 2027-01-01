@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>베이비로그</title>
-  <script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA0OTBkMTU2ZDVjMTlhMGZkMDAwNjYzZDBiZTc0MWJmNjA3ZjU0YWM0YjUwZDc2OWQSCxIHENS1msyiFhgB%26filename%3Dindex-v13_6.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d46dfdc08a8842c39f1db50e91e" src="//local.adguard.org?ts=1798596747029&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.PUKd0URXs5sFVs0eiE9wKQ&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
+  <script type="text/javascript" nonce="6ef0f16d310745b68e90f7d60b1" src="//local.adguard.org?ts=1798783884480&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjBkYmYxYTc1NzczYjE0Nzk3MDAwNjYzZmNiY2NlMDc4MDA0N2Q5NTVlYjIxYjY0ZWQSCxIHENS1msyiFhgB%26filename%3Dindex-v13_10.html%26opi%3D103135050&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="6ef0f16d310745b68e90f7d60b1" src="//local.adguard.org?ts=1798783884480&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.Dh84AGgAQhTIJVr2OYK06A&amp;type=user-script"></script><link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -999,6 +999,139 @@
       from { opacity: 0; transform: translate3d(-38px, 0, 0) scale(0.984); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
+
+    /* Report 4-Tile Interactive & Visual Popup Styles (TDS + Apple Spring) */
+    #cardDayDonut .summary-tile {
+      cursor: pointer;
+      transition: transform 0.28s var(--spring-snappy), background-color 0.2s var(--ease-out);
+    }
+    #cardDayDonut .summary-tile:active {
+      transform: scale(0.95);
+      background: var(--line);
+    }
+    .viz-card {
+      background: var(--surface-sub);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      animation: vizCardRise 0.36s var(--spring-sheet) both;
+    }
+    @keyframes vizCardRise {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.975); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .viz-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .viz-title { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-1); }
+    .viz-stack-bar {
+      height: 14px; border-radius: 99px; overflow: hidden;
+      display: flex; gap: 2px; background: var(--line); margin-bottom: 10px;
+    }
+    .viz-stack-seg {
+      height: 100%; border-radius: 99px;
+      transform-origin: left center;
+      animation: barGrowX 0.52s var(--spring-snappy) both;
+    }
+    @keyframes barGrowX {
+      from { transform: scaleX(0.15); opacity: 0.4; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    .viz-legend-row {
+      display: flex; flex-wrap: wrap; gap: 10px 14px;
+      font-size: 0.78rem; font-weight: 700; color: var(--text-2);
+    }
+    .viz-leg-dot {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px;
+    }
+    .viz-list { margin-top: 4px; }
+    .viz-list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 4px; border-bottom: 1px solid var(--line);
+      font-size: 0.86rem; font-weight: 700;
+      animation: vizCardRise 0.34s var(--spring-sheet) both;
+    }
+    .viz-list-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .viz-list-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .viz-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .viz-bar-chart {
+      display: flex; align-items: flex-end; gap: 10px;
+      height: 136px; padding: 14px 4px 6px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .viz-bar-chart::-webkit-scrollbar { display: none; }
+    .viz-bar-col {
+      flex: 0 0 auto; min-width: 72px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .viz-bar-val {
+      font-size: 0.74rem; font-weight: 800; color: var(--text-2);
+      white-space: nowrap;
+    }
+    .viz-bar-col.peak .viz-bar-val { color: var(--blue); }
+    .viz-bar-fill {
+      width: 34px; border-radius: 9px 9px 5px 5px;
+      background: var(--blue-soft);
+      transform-origin: bottom center;
+      animation: barGrowY 0.48s var(--spring-bouncy) both;
+    }
+    .viz-bar-fill.peak { background: var(--blue); }
+    @keyframes barGrowY {
+      from { transform: scaleY(0.1); opacity: 0.3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .viz-bar-lbl {
+      font-size: 0.68rem; font-weight: 700; color: var(--text-3);
+      text-align: center; line-height: 1.25; white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    .viz-bar-col.peak .viz-bar-lbl { color: var(--blue); font-weight: 800; }
+    .viz-night-box {
+      background: var(--surface-sub);
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      margin-bottom: 12px;
+      animation: vizCardRise 0.36s var(--spring-sheet) both;
+    }
+    .viz-night-track {
+      position: relative; height: 34px; margin: 16px 6px 6px;
+      display: flex; align-items: center;
+    }
+    .viz-night-rail {
+      position: absolute; left: 0; right: 0; height: 5px;
+      border-radius: 99px; background: var(--line);
+    }
+    .viz-night-peak-seg {
+      position: absolute; height: 8px; border-radius: 99px;
+      background: var(--blue); opacity: 0.85;
+    }
+    .viz-night-node {
+      position: absolute; width: 10px; height: 22px; border-radius: 99px;
+      background: var(--blue); border: 2px solid var(--surface);
+      transform: translateX(-50%);
+      box-shadow: 0 2px 6px rgba(49, 130, 246, 0.24);
+      animation: badgePop 0.4s var(--spring-bouncy) both;
+    }
+    .viz-night-axis {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; font-weight: 700; color: var(--text-3);
+      margin-top: 4px;
+    }
+    .viz-rec-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; border-radius: 14px;
+      background: var(--blue-soft); color: var(--blue);
+      font-size: 0.84rem; font-weight: 800;
+      margin-bottom: 12px;
+      animation: vizCardRise 0.34s var(--spring-sheet) both;
+    }
+    .viz-delta-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; color: var(--text-2);
+      margin: 4px 2px 12px;
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1150,7 +1283,7 @@
       <section class="card">
         <div class="card-head" style="margin-bottom:6px"><span class="card-q">밤중 최장 수유 공백</span><span class="badge gray tnum" id="repNightDelta">-</span></div>
         <div class="big-stat tnum" id="repNightMax">-</div>
-        <div class="sub-stat">21:00 ~ 07:00 사이 가장 길게 쉰 시간</div>
+        <div class="sub-stat">19:00 ~ 07:00 사이 가장 길게 쉰 시간</div>
         <div class="chart-box" id="chartNightGap"></div>
       </section>
 
@@ -2091,15 +2224,15 @@ async function syncStateFromSupabase(isInitial = false) {
         const diff = (h2 * 60 + m2) - (h1 * 60 + m1);
         if (diff > longestGap.min) longestGap = { min: diff, from: feeds[i - 1].time, to: feeds[i].time };
       }
-      const nightFeedCount = feeds.filter((f) => { const hr = Number((f.time || '12:00').split(':')[0]); return hr >= 21 || hr < 7; }).length;
+      const nightFeedCount = feeds.filter((f) => { const hr = Number((f.time || '12:00').split(':')[0]); return hr >= 19 || hr < 7; }).length;
       return { dateStr, records: dayRecs, feeds, feedCount: feeds.length, feedDur, nightFeedCount, avgInterval: intervals.length ? intervals.reduce((a, b) => a + b, 0) / intervals.length : 0, maxInterval: intervals.length ? Math.max(...intervals) : 0, minInterval: intervals.length ? Math.min(...intervals) : 0, intervals, longestGap, peeCount, poopCount, diaperTotal: peeCount + poopCount, bathDone: bathRecs.length > 0, pumpMl, pumpCount: pumpRecs.length };
     }
 
     function getNightMaxGap(dateStr) {
-      const prev = addDays(dateStr, -1), startTs = toTimestamp(prev, '21:00'), endTs = toTimestamp(dateStr, '07:00'), pts = [startTs];
+      const prev = addDays(dateStr, -1), startTs = toTimestamp(prev, '19:00'), endTs = toTimestamp(dateStr, '07:00'), pts = [startTs];
       getAllFeedsSorted().forEach((f) => { if (f.ts >= startTs && f.ts <= endTs) pts.push(f.ts); });
       pts.push(endTs);
-      if (pts.length <= 2) return state.records.some((r) => r.date === dateStr || r.date === prev) ? 600 : 0;
+      if (pts.length <= 2) return state.records.some((r) => r.date === dateStr || r.date === prev) ? 720 : 0;
       let maxMin = 0;
       for (let i = 1; i < pts.length; i++) maxMin = Math.max(maxMin, (pts[i] - pts[i - 1]) / 60000);
       return Math.round(maxMin);
@@ -2842,7 +2975,7 @@ async function syncStateFromSupabase(isInitial = false) {
         const endAng = ((ovEnd - dayStartTs) / 60000 / 1440) * 360;
         const midAng = (startAng + endAng) / 2;
         const midHr = ((midAng % 360) / 360) * 24;
-        const isNight = midHr >= 21 || midHr < 7;
+        const isNight = midHr >= 19 || midHr < 7;
 
         const fromLabel = cur.date === selectedDate ? cur.time : `${fmtShortDate(cur.date)} ${cur.time}`;
         const toLabel = nxt.date === selectedDate ? nxt.time : `${fmtShortDate(nxt.date)} ${nxt.time}`;
@@ -2865,9 +2998,9 @@ async function syncStateFromSupabase(isInitial = false) {
       }
       const longestSector = sectors.find((s) => s.isLongest) || null;
 
-      // 밤 시간대 배경 링 (21:00~07:00)
+      // 밤 시간대 배경 링 (19:00~07:00)
       const nightArcSvg = [
-        `<path d="${describeDonutSector(cx, cy, R_IN, R_OUT, 315, 360)}" fill="var(--purple)" fill-opacity="0.06"/>`,
+        `<path d="${describeDonutSector(cx, cy, R_IN, R_OUT, 285, 360)}" fill="var(--purple)" fill-opacity="0.06"/>`,
         `<path d="${describeDonutSector(cx, cy, R_IN, R_OUT, 0, 105)}" fill="var(--purple)" fill-opacity="0.06"/>`
       ].join('');
 
@@ -3107,14 +3240,18 @@ async function syncStateFromSupabase(isInitial = false) {
       });
 
       const feedMin = Math.min(1440, Math.round(st.feedDur || 0));
-      const nightGapMin = Math.min(1440 - feedMin, Math.round(getNightMaxGap(selectedDate) || 0));
-      const feedPct = ((feedMin / 1440) * 100).toFixed(1);
+      const nightGapMin = Math.round(getNightMaxGap(selectedDate) || 0);
 
       const prevDate = addDays(selectedDate, -1);
-      const nightStartTs = toTimestamp(prevDate, '21:00');
+      const nightStartTs = toTimestamp(prevDate, '19:00');
       const nightEndTs = toTimestamp(selectedDate, '07:00');
+      const allSortedFeeds = getAllFeedsSorted();
+      const nightFeedsList = allSortedFeeds.filter((f) => f.ts >= nightStartTs && f.ts < nightEndTs);
+      const nightWindowCount = nightFeedsList.length;
+      const nightWindowDur = nightFeedsList.reduce((acc, f) => acc + (f.duration || 0), 0);
+
       const nightPts = [nightStartTs];
-      getAllFeedsSorted().forEach((f) => { if (f.ts >= nightStartTs && f.ts <= nightEndTs) nightPts.push(f.ts); });
+      allSortedFeeds.forEach((f) => { if (f.ts >= nightStartTs && f.ts <= nightEndTs) nightPts.push(f.ts); });
       nightPts.push(nightEndTs);
       let longestNightGap = { from: '', to: '', min: 0 };
       for (let i = 1; i < nightPts.length; i++) {
@@ -3124,32 +3261,297 @@ async function syncStateFromSupabase(isInitial = false) {
           longestNightGap = { from: `${pad(sDt.getHours())}:${pad(sDt.getMinutes())}`, to: `${pad(eDt.getHours())}:${pad(eDt.getMinutes())}`, min: diffMin };
         }
       }
-      const nightSub = longestNightGap.min ? `${longestNightGap.from}–${longestNightGap.to}` : '21:00–07:00';
+      const nightSub = longestNightGap.min ? `${longestNightGap.from}–${longestNightGap.to}` : '19:00–07:00';
+      const nightFeedSub = nightWindowDur > 0 ? `19:00–07:00 · 총 ${fmtDurationMin(nightWindowDur)}` : '19:00–07:00 기준';
 
       document.getElementById('cardDayDonut').innerHTML = `
-        <div class="card-head" style="margin-bottom:6px">
-          <span class="card-q">24시간 수유 요약</span>
-          <span class="badge blue tnum">${feedPct}%</span>
-        </div>
-        <div class="donut-hero">
-          <div class="big-stat tnum">${fmtDurationMin(feedMin)}</div>
-          <div class="sub-stat tnum">${st.feedCount}회 · 하루 24시간 중 ${feedPct}%</div>
-        </div>
-        <div class="donut-tiles-grid">
-          <div class="donut-sub-tile">
-            <div class="donut-sub-tile-top"><span>밤중 최장 공백</span><span class="dot-ind" style="background:var(--purple)"></span></div>
-            <div class="donut-sub-tile-val tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</div>
-            <div class="donut-sub-tile-sub tnum">${nightSub}</div>
-          </div>
-          <div class="donut-sub-tile">
-            <div class="donut-sub-tile-top"><span>밤중 수유 횟수</span><span class="dot-ind" style="background:var(--teal)"></span></div>
-            <div class="donut-sub-tile-val tnum">${st.nightFeedCount}회</div>
-            <div class="donut-sub-tile-sub tnum">21:00–07:00 기준</div>
-          </div>
+        <div class="summary-grid">
+          <button type="button" class="summary-tile" data-rep-tile="totalFeeds">
+            <div class="summary-tile-top"><span>총 수유 횟수</span><span class="dot-ind" style="background:var(--blue)"></span></div>
+            <div class="summary-val tnum">${st.feedCount}회</div>
+            <div class="summary-sub tnum">총 ${fmtDurationMin(feedMin)}</div>
+          </button>
+          <button type="button" class="summary-tile" data-rep-tile="avgInterval">
+            <div class="summary-tile-top"><span>평균 수유 텀</span><span class="dot-ind" style="background:var(--green)"></span></div>
+            <div class="summary-val tnum">${st.avgInterval ? fmtDurationShort(st.avgInterval) : '-'}</div>
+            <div class="summary-sub tnum">${st.intervals.length ? `최장 ${fmtDurationShort(st.maxInterval)}` : '기록 대기'}</div>
+          </button>
+          <button type="button" class="summary-tile" data-rep-tile="nightMaxGap">
+            <div class="summary-tile-top"><span>밤중 최장 공백</span><span class="dot-ind" style="background:var(--purple)"></span></div>
+            <div class="summary-val tnum">${nightGapMin ? fmtDurationMin(nightGapMin) : '-'}</div>
+            <div class="summary-sub tnum">${nightSub}</div>
+          </button>
+          <button type="button" class="summary-tile" data-rep-tile="nightFeeds">
+            <div class="summary-tile-top"><span>밤중 수유 횟수</span><span class="dot-ind" style="background:var(--teal)"></span></div>
+            <div class="summary-val tnum">${nightWindowCount}회</div>
+            <div class="summary-sub tnum">${nightFeedSub}</div>
+          </button>
         </div>
       `;
+      document.querySelectorAll('#cardDayDonut [data-rep-tile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          openReportMetricPopup(btn.dataset.repTile);
+        });
+      });
     }
 
+    function openReportMetricPopup(kind) {
+      const st = getDayStats(selectedDate);
+      const shortDate = fmtHeaderDate(selectedDate);
+      const allFeeds = getAllFeedsSorted();
+
+      if (kind === 'totalFeeds') {
+        const feeds = [...st.feeds].sort((a, b) => a.time.localeCompare(b.time));
+        let lCnt = 0, rCnt = 0, bCnt = 0, lMin = 0, rMin = 0, bMin = 0;
+        feeds.forEach((f) => {
+          const d = f.duration || 0;
+          if (f.side === 'L') { lCnt++; lMin += d; }
+          else if (f.side === 'R') { rCnt++; rMin += d; }
+          else { bCnt++; bMin += d; }
+        });
+        const totalForBar = Math.max(1, (lMin + rMin + bMin) > 0 ? (lMin + rMin + bMin) : feeds.length);
+        const lVal = (lMin + rMin + bMin) > 0 ? lMin : lCnt;
+        const rVal = (lMin + rMin + bMin) > 0 ? rMin : rCnt;
+        const bVal = (lMin + rMin + bMin) > 0 ? bMin : bCnt;
+
+        const segs = [
+          lVal > 0 ? `<div class="viz-stack-seg" style="width:${(lVal / totalForBar) * 100}%;background:var(--blue)"></div>` : '',
+          rVal > 0 ? `<div class="viz-stack-seg" style="width:${(rVal / totalForBar) * 100}%;background:var(--purple);animation-delay:60ms"></div>` : '',
+          bVal > 0 ? `<div class="viz-stack-seg" style="width:${(bVal / totalForBar) * 100}%;background:var(--orange);animation-delay:120ms"></div>` : ''
+        ].filter(Boolean).join('');
+
+        let prevMin = null;
+        const rowsHtml = feeds.length ? feeds.map((f, idx) => {
+          const [hh, mm] = (f.time || '00:00').split(':').map(Number);
+          const curMin = hh * 60 + mm;
+          const gapText = (prevMin !== null && curMin > prevMin) ? `(+${fmtDurationShort(curMin - prevMin)})` : '';
+          prevMin = curMin;
+          const sideName = f.side === 'L' ? '왼쪽 직수' : (f.side === 'R' ? '오른쪽 직수' : '양쪽 직수');
+          const dotCol = f.side === 'L' ? 'var(--blue)' : (f.side === 'R' ? 'var(--purple)' : 'var(--orange)');
+          return `
+            <div class="viz-list-row" style="animation-delay:${Math.min(idx, 8) * 35}ms">
+              <div class="viz-list-left">
+                <span class="viz-dot" style="background:${dotCol}"></span>
+                <span class="tnum" style="color:var(--text-1)">${esc(f.time)}</span>
+                <span style="color:var(--text-2);font-weight:700">${sideName} · ${f.duration || 0}분</span>
+              </div>
+              ${gapText ? `<span class="tnum" style="color:var(--red);font-size:0.80rem;font-weight:800">${gapText}</span>` : ''}
+            </div>
+          `;
+        }).join('') : '<div class="empty-state" style="padding:18px 0">오늘 수유 기록이 없어요</div>';
+
+        openSheet(`총 수유 횟수 (${st.feedCount}회)`, `
+          <div class="viz-card">
+            <div class="viz-head">
+              <span class="viz-title">${shortDate} 수유 통계 &amp; 기록</span>
+              <span class="badge gray tnum">총 ${st.feedCount}회 (${fmtDurationMin(st.feedDur)})</span>
+            </div>
+            <div class="viz-stack-bar">${segs || '<div style="width:100%;background:var(--line)"></div>'}</div>
+            <div class="viz-legend-row tnum">
+              <span><i class="viz-leg-dot" style="background:var(--blue)"></i>왼쪽 ${lCnt}회 (${lMin}분)</span>
+              <span><i class="viz-leg-dot" style="background:var(--purple)"></i>오른쪽 ${rCnt}회 (${rMin}분)</span>
+              <span><i class="viz-leg-dot" style="background:var(--orange)"></i>양쪽 ${bCnt}회 (${bMin}분)</span>
+            </div>
+          </div>
+          <div class="viz-list">${rowsHtml}</div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-primary btn-block" id="vizAddFeedBtn">+ 수유 기록 추가</button>
+          </div>
+        `, { expanded: true });
+
+        document.getElementById('vizAddFeedBtn').onclick = () => {
+          haptic('light');
+          openRecordSheet(null, { date: selectedDate, isFeed: true, side: getNextRecommendedSide(), duration: 15 });
+        };
+        return;
+      }
+
+      if (kind === 'avgInterval') {
+        const pairs = [];
+        for (let i = 1; i < allFeeds.length; i++) {
+          if (allFeeds[i].date !== selectedDate) continue;
+          const gapMin = Math.round((allFeeds[i].ts - allFeeds[i - 1].ts) / 60000);
+          if (gapMin > 10 && gapMin <= 600) {
+            pairs.push({
+              from: allFeeds[i - 1].time,
+              to: allFeeds[i].time,
+              gapMin
+            });
+          }
+        }
+        const maxPair = pairs.reduce((best, cur) => (!best || cur.gapMin > best.gapMin ? cur : best), null);
+        const minPair = pairs.reduce((best, cur) => (!best || cur.gapMin < best.gapMin ? cur : best), null);
+        const peakVal = Math.max(180, ...pairs.map((p) => p.gapMin));
+
+        const barsHtml = pairs.length ? pairs.map((p, idx) => {
+          const isPeak = maxPair && p.gapMin === maxPair.gapMin && p.from === maxPair.from;
+          const hPx = Math.max(18, Math.round((p.gapMin / peakVal) * 64));
+          return `
+            <div class="viz-bar-col ${isPeak ? 'peak' : ''}">
+              <div class="viz-bar-val tnum">${fmtDurationShort(p.gapMin)}</div>
+              <div class="viz-bar-fill ${isPeak ? 'peak' : ''}" style="height:${hPx}px;animation-delay:${idx * 45}ms"></div>
+              <div class="viz-bar-lbl tnum">${esc(p.from)}–${esc(p.to)}</div>
+            </div>
+          `;
+        }).join('') : '<div class="empty-state" style="width:100%;padding:20px 0">수유 2회 이상 기록 시 간격 그래프가 표시돼요</div>';
+
+        const prevSt = getDayStats(addDays(selectedDate, -1));
+        let deltaHtml = '';
+        if (st.avgInterval > 0 && prevSt.avgInterval > 0) {
+          const diffMin = Math.round(st.avgInterval - prevSt.avgInterval);
+          const signColor = diffMin >= 0 ? 'var(--red)' : 'var(--blue)';
+          deltaHtml = `<div class="viz-delta-row tnum">전날(${fmtDurationShort(prevSt.avgInterval)}) 대비 <strong style="color:${signColor}">${diffMin >= 0 ? '+' : ''}${diffMin}분</strong></div>`;
+        } else {
+          deltaHtml = `<div class="viz-delta-row tnum">전날 수유 간격 데이터 비교 대기 중</div>`;
+        }
+
+        openSheet(`평균 수유 텀 (${st.avgInterval ? fmtDurationShort(st.avgInterval) : '-'})`, `
+          <div class="viz-card">
+            <div class="viz-head">
+              <span class="viz-title">수유 간격 분석 (${st.avgInterval ? '평균 ' + fmtDurationMin(st.avgInterval) : '기록 대기'})</span>
+              ${maxPair ? `<span class="badge blue tnum">최장 ${fmtDurationShort(maxPair.gapMin)} · 최단 ${fmtDurationShort(minPair.gapMin)}</span>` : ''}
+            </div>
+            <div class="viz-bar-chart">${barsHtml}</div>
+            ${maxPair ? `<div style="margin-top:10px;font-size:0.86rem;font-weight:800;color:var(--text-1)" class="tnum">최장 간격: ${fmtDurationShort(maxPair.gapMin)} (${esc(maxPair.from)}–${esc(maxPair.to)})</div>` : ''}
+          </div>
+          ${deltaHtml}
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-neutral btn-block" id="vizOpenTimelineBtn">하루 상세 타임라인 보기</button>
+          </div>
+        `, { expanded: true });
+
+        document.getElementById('vizOpenTimelineBtn').onclick = () => {
+          haptic('light');
+          openEnlargedVtlSheet(selectedDate);
+        };
+        return;
+      }
+
+      if (kind === 'nightMaxGap') {
+        const prevDate = addDays(selectedDate, -1);
+        const startTs = toTimestamp(prevDate, '19:00');
+        const endTs = toTimestamp(selectedDate, '07:00');
+        const windowSpan = endTs - startTs;
+        const nightFeeds = allFeeds.filter((f) => f.ts >= startTs && f.ts <= endTs);
+
+        const pts = [startTs, ...nightFeeds.map((f) => f.ts), endTs];
+        let bestGap = { min: 0, from: '19:00', to: '07:00', startPct: 0, widthPct: 0 };
+        for (let i = 1; i < pts.length; i++) {
+          const diffMin = Math.round((pts[i] - pts[i - 1]) / 60000);
+          if (diffMin > bestGap.min) {
+            const d1 = new Date(pts[i - 1]), d2 = new Date(pts[i]);
+            bestGap = {
+              min: diffMin,
+              from: `${pad(d1.getHours())}:${pad(d1.getMinutes())}`,
+              to: `${pad(d2.getHours())}:${pad(d2.getMinutes())}`,
+              startPct: ((pts[i - 1] - startTs) / windowSpan) * 100,
+              widthPct: ((pts[i] - pts[i - 1]) / windowSpan) * 100
+            };
+          }
+        }
+
+        const nodesHtml = nightFeeds.map((f, idx) => {
+          const pct = Math.max(2, Math.min(98, ((f.ts - startTs) / windowSpan) * 100));
+          return `<div class="viz-night-node" style="left:${pct.toFixed(1)}%;animation-delay:${idx * 50}ms" title="${esc(f.time)}"></div>`;
+        }).join('');
+
+        const last7 = getLastNDates(7, selectedDate);
+        let best7 = { min: 0, date: selectedDate };
+        last7.forEach((d) => {
+          const g = getNightMaxGap(d);
+          if (g > best7.min && g < 720) best7 = { min: g, date: d };
+        });
+
+        openSheet(`밤중 최장 공백 (${bestGap.min ? fmtDurationMin(bestGap.min) : '-'})`, `
+          <div class="viz-night-box">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <div>
+                <div style="font-size:0.80rem;font-weight:700;color:var(--text-2);margin-bottom:4px">밤중 공백 분석 (19:00 - 07:00)</div>
+                <div style="font-size:1.22rem;font-weight:800;color:var(--text-1)" class="tnum">최장 공백: ${bestGap.min ? fmtDurationMin(bestGap.min) : '기록 없음'}</div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-2);margin-top:2px" class="tnum">${bestGap.min ? `(${bestGap.from} ~ ${bestGap.to})` : ''}</div>
+              </div>
+              ${bestGap.min ? `<span class="badge blue tnum">${fmtDurationShort(bestGap.min)}</span>` : ''}
+            </div>
+            <div class="viz-night-track">
+              <div class="viz-night-rail"></div>
+              ${bestGap.min > 0 ? `<div class="viz-night-peak-seg" style="left:${bestGap.startPct.toFixed(1)}%;width:${bestGap.widthPct.toFixed(1)}%"></div>` : ''}
+              ${nodesHtml}
+            </div>
+            <div class="viz-night-axis tnum">
+              <span>19:00</span>
+              <span style="color:var(--blue);font-weight:800">${bestGap.min ? `${fmtDurationShort(bestGap.min)} 최장 공백` : ''}</span>
+              <span>07:00</span>
+            </div>
+          </div>
+          <div class="viz-delta-row tnum">최근 7일 중 가장 긴 공백: <strong style="color:var(--text-1)">${best7.min ? `${fmtDurationMin(best7.min)} (${fmtShortDate(best7.date)})` : '기록 대기'}</strong></div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-neutral btn-block" id="vizScrollNightBtn">7일 밤중 공백 차트 보기</button>
+          </div>
+        `, { expanded: true });
+
+        document.getElementById('vizScrollNightBtn').onclick = () => {
+          haptic('light');
+          closeSheet();
+          setTimeout(() => {
+            const target = document.getElementById('chartNightGap')?.closest('.card');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 260);
+        };
+        return;
+      }
+
+      if (kind === 'nightFeeds') {
+        const prevDate = addDays(selectedDate, -1);
+        const startTs = toTimestamp(prevDate, '19:00');
+        const endTs = toTimestamp(selectedDate, '07:00');
+        const nightFeeds = allFeeds.filter((f) => f.ts >= startTs && f.ts < endTs);
+        const totalDur = nightFeeds.reduce((acc, f) => acc + (f.duration || 0), 0);
+        const lastFeed = allFeeds[allFeeds.length - 1];
+        const recSide = getNextRecommendedSide();
+        const recText = recSide === 'L' ? '왼쪽' : '오른쪽';
+        const prevInfo = lastFeed
+          ? `직전 ${lastFeed.side === 'L' ? '왼쪽' : lastFeed.side === 'R' ? '오른쪽' : '양쪽'} ${lastFeed.duration || 0}분`
+          : '';
+
+        const listHtml = nightFeeds.length ? nightFeeds.map((f, idx) => {
+          const sideName = f.side === 'L' ? '왼쪽 직수' : (f.side === 'R' ? '오른쪽 직수' : '양쪽 직수');
+          const dayTag = f.date !== selectedDate ? `<span class="badge gray" style="font-size:0.68rem;padding:2px 6px">${fmtShortDate(f.date)}</span>` : '';
+          return `
+            <div class="viz-list-row" style="animation-delay:${Math.min(idx, 8) * 35}ms">
+              <div class="viz-list-left">
+                <span class="viz-dot" style="background:var(--blue)"></span>
+                <span class="tnum" style="color:var(--text-1)">${esc(f.time)}</span>
+                ${dayTag}
+                <span style="color:var(--text-2);font-weight:700">${sideName} · ${f.duration || 0}분</span>
+              </div>
+            </div>
+          `;
+        }).join('') : '<div class="empty-state" style="padding:18px 0">밤중(19:00–07:00) 수유 내역이 없어요</div>';
+
+        openSheet(`밤중 수유 횟수 (${nightFeeds.length}회)`, `
+          <div class="viz-card">
+            <div class="viz-head">
+              <span class="viz-title">밤중 수유 내역 (19:00 - 07:00)</span>
+              <span class="badge gray tnum">총 ${nightFeeds.length}회 · 총 ${fmtDurationMin(totalDur)}</span>
+            </div>
+            <div class="viz-rec-banner">
+              <span>다음 추천 방향: ${recText}</span>
+              ${prevInfo ? `<span style="font-size:0.76rem;font-weight:700;opacity:0.85">${esc(prevInfo)}</span>` : ''}
+            </div>
+            <div class="viz-list">${listHtml}</div>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-primary btn-block" id="vizAddNightFeedBtn">+ 밤중 수유 기록</button>
+          </div>
+        `, { expanded: true });
+
+        document.getElementById('vizAddNightFeedBtn').onclick = () => {
+          haptic('light');
+          openRecordSheet(null, { date: selectedDate, isFeed: true, side: recSide, duration: 10 });
+        };
+      }
+    }
     function renderReport() {
       renderDayClockAndDonut();
       renderVerticalTimeline();
@@ -3164,8 +3566,8 @@ async function syncStateFromSupabase(isInitial = false) {
       if (!days.includes(selectedVtlDate)) selectedVtlDate = days[days.length - 1];
       const W = 360, H = 296, PL = 34, PR = 6, PT = 14, PB = 28, cw = W - PL - PR, ch = H - PT - PB, colW = cw / 7;
 
-      const nightY1 = PT + (21 / 24) * ch;
-      const nightH1 = (3 / 24) * ch;
+      const nightY1 = PT + (19 / 24) * ch;
+      const nightH1 = (5 / 24) * ch;
       const nightH2 = (7 / 24) * ch;
 
       const grid = [0, 6, 12, 18, 24].map((hr) => {
